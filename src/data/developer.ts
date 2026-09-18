@@ -91,7 +91,7 @@ export const projects: Project[] = [
     features: ['7 módulos de gestão integrados', 'Dashboard analítico com Recharts', 'Deploy em Vercel + Railway'],
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
     architecture: 'Frontend React + TypeScript consumindo API Node.js com PostgreSQL. Deploy do frontend na Vercel e backend/BD na Railway.',
-    repo: 'https://github.com/MatheusAnsel',
+    repo: 'https://github.com/MatheusAnsel/syre',
   },
   {
     title: 'Auditoria e remediação de segurança — Telecom',
@@ -103,7 +103,7 @@ export const projects: Project[] = [
       'Correção de IDOR e falhas de gerenciamento de sessão',
     ],
     stack: ['PHP', 'MySQL', 'bcrypt'],
-    repo: 'https://github.com/MatheusAnsel',
+    repo: 'https://github.com/MatheusAnsel/ConnectCall',
   },
   {
     title: 'Site institucional — Criador de conteúdo',
@@ -111,7 +111,7 @@ export const projects: Project[] = [
       'Site institucional em Next.js 15 para criador de conteúdo digital com mais de 3 mil seguidores, com gestão de conteúdo centralizada.',
     features: ['Next.js 15', 'Gestão de conteúdo centralizada', 'Otimização de performance'],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-    repo: 'https://github.com/MatheusAnsel',
+    repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
   },
 ];
 
