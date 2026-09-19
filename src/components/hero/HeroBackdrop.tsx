@@ -3,7 +3,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import heroPortrait from '@/assets/hero-portrait.jpg';
 
 /**
- * Fundo interativo do Hero: retrato editado + camadas que reagem ao mouse.
+ * Fundo interativo do Hero: retrato (foto original, sem retoque) + camadas que reagem ao mouse.
  * Movimento sutil, com spring, respeitando prefers-reduced-motion.
  */
 export function HeroBackdrop() {
@@ -31,8 +31,13 @@ export function HeroBackdrop() {
     return () => window.removeEventListener('mousemove', onMove);
   }, [mx, my]);
 
-  const softMask =
-    'linear-gradient(to right, transparent 2%, rgba(0,0,0,0.55) 38%, black 72%)';
+  // O retrato e uma foto real (fundo de agua e ceu), sem bordas escuras: as quatro bordas
+  // precisam esmaecer para a imagem nao aparecer como um retangulo sobre o fundo preto.
+  const portraitMask = [
+    'linear-gradient(to right, transparent 2%, rgba(0,0,0,0.55) 38%, black 72%)',
+    'linear-gradient(to left, transparent 0%, black 12%)',
+    'linear-gradient(to bottom, transparent 0%, black 16%, black 78%, transparent 100%)',
+  ].join(', ');
 
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden>
@@ -63,8 +68,13 @@ export function HeroBackdrop() {
           alt=""
           loading="eager"
           decoding="async"
-          className="h-full w-auto max-w-none object-contain opacity-40 md:opacity-60 saturate-0 contrast-110 brightness-105"
-          style={{ maskImage: softMask, WebkitMaskImage: softMask }}
+          className="h-full w-auto max-w-none object-contain opacity-50 md:opacity-75 saturate-0 contrast-110 brightness-105"
+          style={{
+            maskImage: portraitMask,
+            WebkitMaskImage: portraitMask,
+            maskComposite: 'intersect',
+            WebkitMaskComposite: 'source-in',
+          }}
         />
       </motion.div>
 
