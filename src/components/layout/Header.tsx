@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Menu, X, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
-import { developerInfo, navLinks, headerCv } from '@/Hell';
+import { developerInfo, navLinks, headerCv } from '@/content';
 import { cn } from '@/lib/utils';
 
 export function Header() {

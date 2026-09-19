@@ -3,8 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
-import { navLinks } from '@/Hell';
-import { developerInfo } from '@/data/developer';
+import { developerInfo, navLinks } from '@/content';
 
 const repos = [
   { id: 1, name: 'syre', description: 'Sistema financeiro', html_url: 'https://github.com/MatheusAnsel/syre', language: 'TypeScript', stargazers_count: 2, forks_count: 0, pushed_at: '2026-09-19T00:00:00Z', fork: false },
@@ -78,6 +77,14 @@ describe('Home', () => {
     mockGithub(false);
     renderHome();
     expect((await screen.findAllByText('syre')).length).toBeGreaterThan(0);
+  });
+
+  it('renderiza as secoes na mesma ordem do menu', () => {
+    mockGithub(true);
+    const { container } = renderHome();
+    const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
+    const menuIds = navLinks.map((l) => l.href.slice(1));
+    expect(ids.filter((id) => menuIds.includes(id))).toEqual(menuIds);
   });
 
   it('o formulario de contato exige nome, e-mail e mensagem', () => {
