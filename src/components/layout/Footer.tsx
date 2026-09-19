@@ -1,5 +1,5 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
-import { developerInfo, footerText } from '@/Hell';
+import { developerInfo, footerText } from '@/content';
 
 export function Footer() {
   const year = new Date().getFullYear();
