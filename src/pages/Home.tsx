@@ -19,6 +19,7 @@ import {
   experienceContent, githubContent, statsContent, contactContent, certificationsContent,
 } from '@/Hell';
 import { HeroBackdrop } from '@/components/hero/HeroBackdrop';
+import { buildMailto } from '@/lib/mailto';
 
 
 
@@ -126,7 +127,14 @@ function CopyEmail({ email }: { email: string }) {
   return (
     <button
       onClick={async () => {
-        try { await navigator.clipboard.writeText(email); setCopied(true); setTimeout(() => setCopied(false), 1600); } catch {}
+        try {
+          await navigator.clipboard.writeText(email);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1600);
+        } catch {
+          // Clipboard indisponivel (http, permissao negada): abre o cliente de e-mail.
+          window.location.href = `mailto:${email}`;
+        }
       }}
       className="inline-flex items-center gap-2 px-4 py-2 rounded-full surface text-sm hover:bg-secondary transition-colors min-h-11"
       aria-label="Copiar e-mail"
@@ -142,8 +150,13 @@ function ContactForm() {
   const [state, setState] = useState({ name: '', email: '', message: '' });
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const body = `Nome: ${state.name}%0D%0AE-mail: ${state.email}%0D%0A%0D%0A${encodeURIComponent(state.message)}`;
-    window.location.href = `mailto:${developerInfo.email}?subject=${encodeURIComponent(contactContent.form.subject)}&body=${body}`;
+    window.location.href = buildMailto({
+      to: developerInfo.email,
+      subject: contactContent.form.subject,
+      name: state.name,
+      email: state.email,
+      message: state.message,
+    });
   };
   return (
     <form onSubmit={onSubmit} className="mt-10 surface rounded-2xl p-6 card-shadow grid gap-4 text-left">

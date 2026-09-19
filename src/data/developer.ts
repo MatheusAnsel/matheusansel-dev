@@ -1,6 +1,6 @@
 import {
   Database, Globe, Server, Wrench, Network, ShieldCheck,
-  GraduationCap, Code2, Rocket, BookOpen, Terminal, Boxes, Briefcase, Store,
+  GraduationCap, Code2, Rocket, BookOpen, Boxes, Briefcase, Store,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import barbioPreview from '@/assets/barbio-preview.jpg';
@@ -227,5 +227,3 @@ export const trajetoria: Trajetoria[] = [
     icon: Rocket,
   },
 ];
-
-export const legacyIcons = { Code2, Terminal };
