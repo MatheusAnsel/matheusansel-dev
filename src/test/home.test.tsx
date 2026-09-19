@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
@@ -21,6 +21,8 @@ function mockGithub(ok: boolean) {
     }),
   );
 }
+
+beforeEach(() => sessionStorage.clear());
 
 const renderHome = () => render(<MemoryRouter><Home /></MemoryRouter>);
 
@@ -53,6 +55,29 @@ describe('Home', () => {
     renderHome();
     await waitFor(() => expect(document.querySelectorAll('.animate-pulse').length).toBe(0));
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+  });
+
+  it('usa o cache de sessao e nao chama a API de novo dentro do TTL', async () => {
+    mockGithub(true);
+    const first = renderHome();
+    await screen.findAllByText('syre');
+    first.unmount();
+    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
+    const calls = fetchMock.mock.calls.length;
+    renderHome();
+    expect((await screen.findAllByText('syre')).length).toBeGreaterThan(0);
+    expect(fetchMock.mock.calls.length).toBe(calls);
+  });
+
+  it('mostra dados em cache vencido quando a API recusa a chamada', async () => {
+    sessionStorage.setItem('gh:MatheusAnsel', JSON.stringify({
+      t: Date.now() - 60 * 60 * 1000,
+      u: { public_repos: 2, followers: 1, avatar_url: '', html_url: '' },
+      r: repos,
+    }));
+    mockGithub(false);
+    renderHome();
+    expect((await screen.findAllByText('syre')).length).toBeGreaterThan(0);
   });
 
   it('o formulario de contato exige nome, e-mail e mensagem', () => {

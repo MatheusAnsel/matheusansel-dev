@@ -78,7 +78,7 @@ export const featuredProject: Project = {
     'Monorepo com frontend Next.js 14 e API Express organizada em camadas (Clean Architecture / Repository Pattern), orquestração de serviços via Docker Compose.',
   challenges:
     'Estruturar o monorepo mantendo separação clara de responsabilidades, implementar autenticação JWT segura e garantir SEO técnico consistente com renderização no App Router.',
-  repo: 'https://github.com/MatheusAnsel',
+  // Sem repo publico ainda: adicione `repo` e `demo` quando o codigo for publicado.
   demo: undefined,
   featured: true,
 };

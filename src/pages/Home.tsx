@@ -91,6 +91,27 @@ interface GhRepo {
 }
 interface GhUser { public_repos: number; followers: number; avatar_url: string; html_url: string; }
 
+const GH_CACHE_TTL = 10 * 60 * 1000;
+
+function readGhCache(key: string): { t: number; u: GhUser; r: GhRepo[] } | null {
+  try {
+    const raw = sessionStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeGhCache(key: string, value: { t: number; u: GhUser; r: GhRepo[] }) {
+  try {
+    sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Storage indisponivel (modo privado, cota cheia): segue sem cache.
+  }
+}
+
+// A API publica do GitHub limita 60 requisicoes/hora por IP. O cache de sessao evita
+// gastar o limite a cada recarga e serve de reserva quando a API recusa a chamada.
 function useGithub(user: string) {
   const [repos, setRepos] = useState<GhRepo[]>([]);
   const [profile, setProfile] = useState<GhUser | null>(null);
@@ -98,16 +119,31 @@ function useGithub(user: string) {
 
   useEffect(() => {
     let active = true;
+    const key = `gh:${user}`;
+    const cached = readGhCache(key);
+    const apply = (u: GhUser, r: GhRepo[]) => {
+      if (!active) return;
+      setProfile(u);
+      setRepos(r.filter((x) => !x.fork));
+    };
+
+    if (cached && Date.now() - cached.t < GH_CACHE_TTL) {
+      apply(cached.u, cached.r);
+      setLoading(false);
+      return () => { active = false; };
+    }
+
     Promise.all([
       fetch(`https://api.github.com/users/${user}`).then((r) => r.ok ? r.json() : Promise.reject(r.status)),
       fetch(`https://api.github.com/users/${user}/repos?per_page=100&sort=updated`).then((r) => r.ok ? r.json() : Promise.reject(r.status)),
     ])
       .then(([u, r]: [GhUser, GhRepo[]]) => {
-        if (!active) return;
-        setProfile(u);
-        setRepos(r.filter((x) => !x.fork));
+        writeGhCache(key, { t: Date.now(), u, r });
+        apply(u, r);
       })
-      .catch(() => {})
+      .catch(() => {
+        if (cached) apply(cached.u, cached.r);
+      })
       .finally(() => active && setLoading(false));
     return () => { active = false; };
   }, [user]);
