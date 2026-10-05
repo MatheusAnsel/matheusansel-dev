@@ -4,7 +4,7 @@ import { developerInfo, footerText } from '@/content';
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative border-t border-border bg-background">
+    <footer className="relative z-10 border-t border-border bg-background">
       <div className="max-w-6xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <p className="text-sm text-muted-foreground">
           © {year} {developerInfo.fullName}. {footerText.copyrightSuffix}

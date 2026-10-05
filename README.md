@@ -6,7 +6,7 @@ Site: https://matheusansel-dev.vercel.app
 
 ## Stack
 
-React 18, TypeScript, Vite e Tailwind CSS 4. Testes com Vitest e Testing Library. Sem biblioteca de animação nem WebGL: o 3D usa CSS (`perspective` e `translate3d`) e os reveals usam `IntersectionObserver`.
+React 18, TypeScript, Vite e Tailwind CSS 4. Testes com Vitest e Testing Library. Three.js só no fundo 3D; o restante do 3D usa CSS (`perspective` e `translate3d`) e os reveals usam `IntersectionObserver`, sem biblioteca de animação.
 
 ## Como rodar
 
@@ -41,7 +41,9 @@ Cada evento é um `CustomEvent` `portfolio:track` no `window` e também é repas
 
 ## Decisões de performance e acessibilidade
 
-- Sem Three.js e sem Framer Motion (removido): menos JS e nenhum custo de WebGL.
+- Fundo 3D (`components/background/`): uma única nuvem de pontos que vira, conforme o scroll, camadas → banco de dados → rede → escudo → pipeline de CI → hélice. A transformação roda na GPU (shader); as formas são funções puras e testadas em `shapes.ts`. O Three.js é um chunk separado (~131 KB gzip), baixado só quando o navegador está ocioso, e nunca com `prefers-reduced-motion` ou sem WebGL. No mobile usa 900 pontos (desktop, 2600) e DPR menor; pausa com a aba oculta.
+- Framer Motion foi removido (reveals e parallax são CSS + `IntersectionObserver`).
+- Cor de destaque única: `--signal` em `src/index.css`. O fundo 3D repete o mesmo vermelho em `scene.ts` (`SIGNAL`); se mudar um, mude o outro.
 - Imagens reais em WebP com `width`/`height` (sem layout shift) e `loading="lazy"`.
 - A API do GitHub só é consultada quando a seção se aproxima da tela.
 - No mobile e em telas de toque não há inclinação nem profundidade; `prefers-reduced-motion` desliga animações, reveals e pulsos.

@@ -38,7 +38,7 @@
   --hairline: hsl(0 0% 100% / 0.08);
 
   /* Unica cor de destaque: links, CTAs, estados, linhas de conexao e elementos interativos. */
-  --signal: hsl(168 58% 62%);
+  --signal: hsl(0 80% 64%);
   --signal-foreground: hsl(0 0% 4%);
 }
 
