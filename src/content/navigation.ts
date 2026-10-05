@@ -1,5 +1,5 @@
 // -------------------------------------------------------------------------
-// NAVEGAÇÃO — Links do header e rodapé.
+// NAVEGAÇÃO — Links do header e rodapé. A ordem aqui e a ordem das secoes na Home.
 // -------------------------------------------------------------------------
 
 import { developerInfo } from './profile';
@@ -7,11 +7,11 @@ import { developerInfo } from './profile';
 export interface NavLink { name: string; href: string; }
 
 export const navLinks: NavLink[] = [
-  { name: 'Sobre',       href: '#about' },
+  { name: 'Início',      href: '#hero' },
   { name: 'Projetos',    href: '#projects' },
-  { name: 'Skills',      href: '#skills' },
+  { name: 'Stack',       href: '#stack' },
   { name: 'Experiência', href: '#experience' },
-  { name: 'GitHub',      href: '#repos' },
+  { name: 'Sobre',       href: '#about' },
   { name: 'Contato',     href: '#contact' },
 ];
 

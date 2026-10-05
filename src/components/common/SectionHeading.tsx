@@ -1,19 +1,18 @@
-import { motion } from 'framer-motion';
-import { fade } from './motion';
+import { Reveal } from './Reveal';
 
 interface SectionHeadingProps {
   eyebrow: string;
   title: string;
   description?: string;
-  align?: 'left' | 'center';
+  id?: string;
 }
 
-export function SectionHeading({ eyebrow, title, description, align = 'left' }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, description, id }: SectionHeadingProps) {
   return (
-    <motion.div {...fade} className={`max-w-2xl mb-14 ${align === 'center' ? 'mx-auto text-center' : ''}`}>
-      <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground mb-4">{eyebrow}</div>
-      <h2 className="text-4xl md:text-5xl font-semibold tracking-tight">{title}</h2>
-      {description && <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{description}</p>}
-    </motion.div>
+    <Reveal className="max-w-2xl mb-12 md:mb-16">
+      <p className="eyebrow mb-4">{eyebrow}</p>
+      <h2 id={id} className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-balance">{title}</h2>
+      {description && <p className="mt-4 text-base md:text-lg text-muted-foreground leading-relaxed">{description}</p>}
+    </Reveal>
   );
 }

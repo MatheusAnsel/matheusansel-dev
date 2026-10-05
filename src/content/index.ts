@@ -3,5 +3,7 @@
 // nao exige mexer nos componentes. Importe tudo por "@/content".
 
 export * from './profile';
+export * from './projects';
+export * from './stack';
 export * from './content';
 export * from './navigation';

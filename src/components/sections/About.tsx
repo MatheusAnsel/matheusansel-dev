@@ -1,61 +1,47 @@
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import { aboutBullets, aboutContent, developerInfo } from '@/content';
-import { SectionHeading } from '@/components/common/SectionHeading';
-import { fade } from '@/components/common/motion';
-
-const iconLink =
-  'p-2.5 rounded-lg hover:bg-secondary transition-colors min-h-11 min-w-11 inline-flex items-center justify-center';
+import { Reveal } from '@/components/common/Reveal';
+import { aboutBullets, aboutContent, workStyle } from '@/content';
+import portrait from '@/assets/projects/portrait.webp';
 
 export function About() {
   return (
-    <section id="about" className="relative py-24 md:py-32 px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading eyebrow={aboutContent.eyebrow} title={aboutContent.title} />
-        <div className="grid md:grid-cols-5 gap-8">
-          <motion.ul {...fade} className="md:col-span-3 space-y-4">
-            {aboutBullets.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex gap-4 items-start surface rounded-xl p-5 card-shadow">
-                <div className="p-2 rounded-lg bg-secondary text-foreground shrink-0">
-                  <Icon className="size-4" aria-hidden />
-                </div>
-                <p className="text-base leading-relaxed text-foreground/90">{text}</p>
-              </li>
-            ))}
-          </motion.ul>
+    <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-32 border-t border-border">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <Reveal className="lg:col-span-4 order-last lg:order-first">
+          <figure>
+            <img
+              src={portrait}
+              alt={aboutContent.portraitAlt}
+              width={720}
+              height={748}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full max-w-sm rounded-2xl border border-white/10 saturate-0 contrast-110 elevated-shadow"
+            />
+          </figure>
+        </Reveal>
 
-          <motion.aside {...fade} className="md:col-span-2">
-            <div className="surface rounded-2xl p-6 card-shadow space-y-4">
-              <div className="flex items-center gap-3 text-sm">
-                <MapPin className="size-4 text-muted-foreground" />
-                <span className="text-muted-foreground">Localização</span>
-                <span className="ml-auto font-medium text-right">{developerInfo.location}</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
-                <Mail className="size-4 text-muted-foreground" />
-                <span className="text-muted-foreground">E-mail</span>
-                <a href={`mailto:${developerInfo.email}`} className="ml-auto font-medium hover:underline truncate">
-                  {developerInfo.email}
-                </a>
-              </div>
-              <div className="flex items-center gap-3 text-sm">
-                <Phone className="size-4 text-muted-foreground" />
-                <span className="text-muted-foreground">Telefone</span>
-                <span className="ml-auto font-medium">{developerInfo.phone}</span>
-              </div>
-              <div className="pt-4 border-t hairline flex items-center gap-1">
-                <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" className={iconLink} aria-label="GitHub">
-                  <Github className="size-4" />
-                </a>
-                <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" className={iconLink} aria-label="LinkedIn">
-                  <Linkedin className="size-4" />
-                </a>
-                <a href={`mailto:${developerInfo.email}`} className={iconLink} aria-label="E-mail">
-                  <Mail className="size-4" />
-                </a>
-              </div>
-            </div>
-          </motion.aside>
+        <div className="lg:col-span-8">
+          <Reveal>
+            <p className="eyebrow mb-4">{aboutContent.eyebrow}</p>
+            <h2 id="about-title" className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-balance">{aboutContent.title}</h2>
+          </Reveal>
+
+          <ul className="mt-10 grid gap-5">
+            {aboutBullets.map(({ icon: Icon, text }, i) => (
+              <Reveal as="li" key={text} delay={i * 50} className="flex gap-4">
+                <Icon aria-hidden className="mt-1 size-5 shrink-0 text-signal" />
+                <span className="text-foreground/90 leading-relaxed">{text}</span>
+              </Reveal>
+            ))}
+          </ul>
+
+          <Reveal className="mt-14 rounded-2xl surface card-shadow p-6 md:p-8">
+            <h3 className="eyebrow mb-4">{workStyle.title}</h3>
+            <ul className="grid gap-3 text-sm md:text-base text-foreground/90 leading-relaxed list-disc pl-5 marker:text-signal">
+              {workStyle.items.map((it) => <li key={it}>{it}</li>)}
+            </ul>
+            <p className="mt-6 border-t border-border pt-5 text-sm md:text-base text-muted-foreground leading-relaxed">{workStyle.ai}</p>
+          </Reveal>
         </div>
       </div>
     </section>

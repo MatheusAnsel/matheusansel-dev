@@ -49,12 +49,13 @@ function writeCache(key: string, value: CacheEntry) {
  * requisicoes/hora por IP, entao a resposta fica 10 min no sessionStorage e o
  * cache vencido serve de reserva quando a API recusa a chamada.
  */
-export function useGithub(user: string) {
+export function useGithub(user: string, enabled = true) {
   const [repos, setRepos] = useState<GhRepo[]>([]);
   const [profile, setProfile] = useState<GhUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     const key = `gh:${user}`;
     const cached = readCache(key);
@@ -86,7 +87,7 @@ export function useGithub(user: string) {
       });
 
     return () => { active = false; };
-  }, [user]);
+  }, [user, enabled]);
 
   return { repos, profile, loading };
 }

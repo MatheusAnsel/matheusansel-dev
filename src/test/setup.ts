@@ -7,7 +7,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// jsdom nao implementa estas APIs, usadas por framer-motion e pelo layout.
+// jsdom nao implementa estas APIs, usadas pelo layout e pelos hooks de scroll.
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: (query: string) => ({
@@ -22,6 +22,19 @@ Object.defineProperty(window, 'matchMedia', {
   }),
 });
 
+// Observer que considera tudo visivel assim que e observado: reveals, secoes preguicosas
+// (GitHub) e rastreio de projeto passam a rodar nos testes.
+class ImmediateObserver {
+  constructor(private cb: IntersectionObserverCallback) {}
+  observe(target: Element) {
+    this.cb([{ isIntersecting: true, target, intersectionRatio: 1 } as IntersectionObserverEntry], this as unknown as IntersectionObserver);
+  }
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
 class NoopObserver {
   observe() {}
   unobserve() {}
@@ -30,6 +43,6 @@ class NoopObserver {
     return [];
   }
 }
-vi.stubGlobal('IntersectionObserver', NoopObserver);
+vi.stubGlobal('IntersectionObserver', ImmediateObserver);
 vi.stubGlobal('ResizeObserver', NoopObserver);
 window.scrollTo = () => {};

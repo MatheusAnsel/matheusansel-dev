@@ -1,9 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
-import { Check, Copy, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Check, Copy, Download, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { contactContent, developerInfo } from '@/content';
 import { buildMailto } from '@/lib/mailto';
-import { fade } from '@/components/common/motion';
+import { Reveal } from '@/components/common/Reveal';
 
 const inputClass =
   'bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring/60';
@@ -26,7 +25,8 @@ function CopyEmail({ email }: { email: string }) {
   return (
     <button
       onClick={copy}
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-full surface text-sm hover:bg-secondary transition-colors min-h-11"
+      data-track="contato_copiar_email"
+      className="inline-flex items-center gap-2 px-4 py-2 rounded-full surface text-sm hover:bg-secondary hover:border-signal/40 transition-colors min-h-11"
       aria-label="Copiar e-mail"
     >
       {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
@@ -51,7 +51,7 @@ function ContactForm() {
 
   const { form } = contactContent;
   return (
-    <form onSubmit={onSubmit} className="mt-10 surface rounded-2xl p-6 card-shadow grid gap-4 text-left">
+    <form onSubmit={onSubmit} data-track-form="contato" className="mt-10 surface rounded-2xl p-6 card-shadow grid gap-4 text-left">
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="grid gap-2 text-sm">
           <span className="text-muted-foreground">{form.name}</span>
@@ -68,9 +68,9 @@ function ContactForm() {
       </label>
       <button
         type="submit"
-        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary-glow transition-colors min-h-11"
+        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
       >
-        <Mail className="size-4" /> {form.submit}
+        <Mail aria-hidden className="size-4" /> {form.submit}
       </button>
     </form>
   );
@@ -78,14 +78,14 @@ function ContactForm() {
 
 export function Contact() {
   const secondary =
-    'inline-flex items-center gap-2 px-5 py-3 rounded-full surface font-medium hover:bg-secondary transition-colors min-h-11';
+    'inline-flex items-center gap-2 px-5 py-3 rounded-full surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
   return (
-    <section id="contact" className="relative py-24 md:py-32 px-6 lg:px-8 border-t border-border overflow-hidden">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-24 md:py-32 px-6 lg:px-8 border-t border-border overflow-hidden">
       <div className="absolute inset-0" style={{ background: 'var(--gradient-fade)' }} />
       <div className="relative max-w-3xl mx-auto text-center">
-        <motion.div {...fade}>
-          <div className="text-xs uppercase tracking-[0.24em] text-muted-foreground mb-4">{contactContent.eyebrow}</div>
-          <h2 className="text-4xl md:text-6xl font-semibold tracking-tight">
+        <Reveal>
+          <p className="eyebrow mb-4">{contactContent.eyebrow}</p>
+          <h2 id="contact-title" className="text-4xl md:text-6xl font-semibold tracking-tight">
             {contactContent.titlePrefix}
             <span className="text-muted-foreground/70">{contactContent.titleHighlight}</span>
             {contactContent.titleSuffix}
@@ -95,16 +95,22 @@ export function Contact() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${developerInfo.email}`}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary-glow transition-colors min-h-11"
+              data-track="contato_email"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
             >
-              <Mail className="size-4" /> {developerInfo.email}
+              <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>
             <CopyEmail email={developerInfo.email} />
-            <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" className={secondary}>
-              <Linkedin className="size-4" /> {contactContent.buttons.linkedin.label}
+            <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="contato_linkedin" className={secondary}>
+              <Linkedin aria-hidden className="size-4" /> {contactContent.buttons.linkedin.label}
+              <span className="sr-only"> (abre em nova aba)</span>
             </a>
-            <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" className={secondary}>
-              <Github className="size-4" /> {contactContent.buttons.github.label}
+            <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" data-track="contato_github" className={secondary}>
+              <Github aria-hidden className="size-4" /> {contactContent.buttons.github.label}
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+            <a href={developerInfo.cvUrl} download data-track="contato_cv" className={secondary}>
+              <Download aria-hidden className="size-4" /> {contactContent.buttons.cv.label}
             </a>
           </div>
 
@@ -114,7 +120,7 @@ export function Contact() {
           </div>
 
           <ContactForm />
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

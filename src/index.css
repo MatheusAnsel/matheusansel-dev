@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Developer Portfolio — All Black premium theme
- * Inspired by Apple / C6 Bank. Dark-only. HSL tokens.
+/* Portfolio V3 — preto com uma unica cor de destaque (--signal). Somente tema escuro.
+ * 3D = CSS perspective + translate3d (sem WebGL). Todo movimento respeita prefers-reduced-motion.
  */
 
 :root {
@@ -36,6 +36,10 @@
   --surface: hsl(0 0% 7% / 0.7);
   --surface-border: hsl(0 0% 100% / 0.07);
   --hairline: hsl(0 0% 100% / 0.08);
+
+  /* Unica cor de destaque: links, CTAs, estados, linhas de conexao e elementos interativos. */
+  --signal: hsl(168 58% 62%);
+  --signal-foreground: hsl(0 0% 4%);
 }
 
 .dark { color-scheme: dark; }
@@ -61,6 +65,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -68,11 +74,13 @@
 
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 }
 
 @layer base {
   * { @apply border-border; }
-  html { scroll-behavior: smooth; }
+  html { scroll-padding-top: 5.5rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
@@ -83,7 +91,7 @@
     letter-spacing: -0.025em;
   }
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--signal);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -110,4 +118,130 @@
     opacity: 0.03;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' seed='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* V3: tipografia tecnica, reveals, camadas 3D e linhas de conexao     */
+/* ------------------------------------------------------------------ */
+
+@layer utilities {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: hsl(0 0% 66%);
+  }
+  .mono { font-family: var(--font-mono); }
+  .text-balance { text-wrap: balance; }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, hsl(0 0% 100% / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 60% at 50% 35%, black, transparent 78%);
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 35%, black, transparent 78%);
+  }
+}
+
+/* Reveal: entrada unica, so opacity + translate (barato, sem layout shift). */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms);
+}
+[data-reveal][data-visible] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cena 3D: perspectiva no pai, inclinacao no filho (--rx/--ry vem do cursor). */
+.scene { perspective: 1400px; }
+.tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Camada em profundidade (--z em px). */
+.layer { transform: translateZ(calc(var(--z, 0) * 1px)); }
+
+/* Linha de conexao entre camadas, com um pulso descendo (a "requisicao"). */
+.spine {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.14));
+}
+.spine::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--signal);
+  opacity: 0;
+  animation: spine-pulse 2.6s ease-in-out infinite var(--sd, 0s);
+}
+@keyframes spine-pulse {
+  0% { transform: translateY(-2px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(1.25rem); opacity: 0; }
+}
+
+/* Trilho vertical que se preenche com o scroll (--p do useScrollProgress). */
+.rail { position: relative; }
+.rail::before,
+.rail::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.rail::before { background: hsl(0 0% 100% / 0.1); }
+.rail::after {
+  background: var(--signal);
+  transform-origin: top;
+  transform: scaleY(clamp(0, calc((var(--p, 0.5) - 0.15) * 1.6), 1));
+}
+
+/* Profundidade dos screenshots (parallax por scroll, --p). */
+.depth {
+  transform: translate3d(calc((0.5 - var(--p, 0.5)) * var(--dx, 0) * 1px), calc((0.5 - var(--p, 0.5)) * var(--dy, 0) * 1px), 0)
+    rotateY(calc((0.5 - var(--p, 0.5)) * var(--ry, 0) * 1deg));
+  will-change: transform;
+}
+
+.pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Mobile e toque: sem inclinacao nem profundidade; a hierarquia continua pela ordem e pelas linhas. */
+@media (max-width: 1023px), (hover: none) {
+  .tilt, .layer, .depth { transform: none !important; }
+  .scene { perspective: none; }
+}
+
+/* Reduzir movimento: tudo aparece direto e nada se move. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  [data-reveal] { opacity: 1; transform: none; }
+  .tilt, .layer, .depth { transform: none !important; }
+  .spine::after, .pulse-dot { animation: none; opacity: 0.8; }
+  .rail::after { transform: none; }
 }

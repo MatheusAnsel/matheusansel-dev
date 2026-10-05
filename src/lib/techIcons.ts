@@ -2,8 +2,8 @@ import type { IconType } from 'react-icons';
 import {
   SiDocker, SiExpress, SiFramer, SiGit, SiGithub, SiGithubactions, SiJsonwebtokens,
   SiLinux, SiMysql, SiNestjs, SiNextdotjs, SiNodedotjs, SiPhp, SiPostgresql, SiPrisma,
-  SiRabbitmq, SiRailway, SiReact, SiRedis, SiSwagger, SiTailwindcss, SiTypescript,
-  SiVercel, SiVitest, SiZod,
+  SiRabbitmq, SiReact, SiRedis, SiRender, SiShopify, SiSupabase, SiSwagger, SiTailwindcss,
+  SiTypescript, SiVercel, SiVitest, SiWhatsapp, SiZod,
 } from 'react-icons/si';
 import { FaAws, FaCubes, FaLayerGroup, FaLock, FaShieldAlt } from 'react-icons/fa';
 
@@ -36,7 +36,10 @@ export const techIcons: Record<string, TechIcon> = {
   'GitHub Actions': { Icon: SiGithubactions, color: '#2088FF' },
   'Linux': { Icon: SiLinux, color: '#FCC624' },
   'Vercel': { Icon: SiVercel, color: '#FFFFFF' },
-  'Railway': { Icon: SiRailway, color: '#B4A9FF' },
+  'Render': { Icon: SiRender, color: '#46E3B7' },
+  'Supabase': { Icon: SiSupabase, color: '#3ECF8E' },
+  'Shopify Storefront API': { Icon: SiShopify, color: '#7AB55C' },
+  'WhatsApp Cloud API': { Icon: SiWhatsapp, color: '#25D366' },
   'AWS (fundamentos)': { Icon: FaAws, color: '#FF9900' },
   'bcrypt': { Icon: FaLock, color: '#34D399' },
   'Rate limiting': { Icon: FaShieldAlt, color: '#F87171' },

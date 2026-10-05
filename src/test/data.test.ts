@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  aboutBullets, certifications, developerInfo, education, experience,
-  featuredProject, navLinks, projects, skills,
+  aboutBullets, certifications, developerInfo, education, experience, navLinks, projects,
+  qualityStats, securityStages, stackLayers, stackRelations, timeline, workStyle,
 } from '@/content';
 import { techIcons } from '@/lib/techIcons';
 
@@ -12,7 +12,6 @@ const root = resolve(__dirname, '../..');
 // Repositorios publicos da conta no GitHub. Se um projeto apontar para outro nome,
 // o link publicado no portfolio quebra (404) para quem visita.
 const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'streamer-landing-page', 'Ecanbuy', 'ConnectCall'];
-const allProjects = [featuredProject, ...projects];
 
 describe('dados do portfolio', () => {
   it('e-mail e links sociais sao validos', () => {
@@ -26,55 +25,137 @@ describe('dados do portfolio', () => {
   });
 
   it('todo link de repositorio aponta para um repositorio publico existente', () => {
-    allProjects.forEach((p) => {
+    projects.forEach((p) => {
       if (!p.repo) return;
       const name = p.repo.replace('https://github.com/MatheusAnsel/', '');
       expect(PUBLIC_REPOS, p.title).toContain(name);
     });
   });
 
-  it('demos usam https e titulos nao se repetem', () => {
-    allProjects.forEach((p) => {
+  it('projetos seguem a ordem de prioridade pedida', () => {
+    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'jotajogadbd', 'ecanbuy', 'telecall', 'barbearia']);
+  });
+
+  it('demos usam https, ids e titulos nao se repetem e cada projeto traz arquitetura ou achados', () => {
+    projects.forEach((p) => {
       if (p.demo) expect(p.demo, p.title).toMatch(/^https:\/\//);
-      expect(p.stack.length).toBeGreaterThan(0);
-      expect(p.features.length).toBeGreaterThan(0);
+      expect(p.stack.length, p.title).toBeGreaterThan(0);
+      expect(p.points.length, p.title).toBeGreaterThan(0);
+      expect(Boolean(p.layers?.length || p.findings?.length), p.title).toBe(true);
     });
-    expect(new Set(allProjects.map((p) => p.title)).size).toBe(allProjects.length);
+    expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
+    expect(new Set(projects.map((p) => p.title)).size).toBe(projects.length);
   });
 
-  it('o projeto em destaque sem imagem traz destaques numericos para preencher o painel', () => {
-    if (!featuredProject.image) expect(featuredProject.highlights?.length).toBeGreaterThanOrEqual(2);
+  it('capturas so existem quando sao reais: todas tem alt, dimensoes e o arquivo no repositorio', () => {
+    projects.forEach((p) => {
+      (p.shots ?? []).forEach((s) => {
+        expect(s.alt.length, p.title).toBeGreaterThan(10);
+        expect(s.width && s.height, p.title).toBeTruthy();
+        expect(s.src, p.title).toMatch(/\.webp$/);
+      });
+      if (p.shots?.length) expect(p.shotKind, p.title).toBeDefined();
+    });
   });
 
-  it('skills nao tem itens duplicados dentro da mesma categoria', () => {
-    skills.forEach((s) => expect(new Set(s.items).size).toBe(s.items.length));
+  it('o projeto de codigo privado e apresentado como nao publico e sem link de repositorio', () => {
+    const b = projects.find((p) => p.id === 'barbearia')!;
+    expect(b.repo).toBeUndefined();
+    expect(b.status.toLowerCase()).toContain('não público');
   });
 
-  it('tecnologias de projetos e skills de marca tem icone mapeado quando ha icone conhecido', () => {
+  it('a demo do Telecall (AWS) saiu do ar e nao e usada', () => {
+    expect(projects.find((p) => p.id === 'telecall')!.demo).toBeUndefined();
+  });
+
+  it('tecnologias de marca exibidas tem icone mapeado', () => {
     const branded = ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Prisma', 'PHP', 'MySQL'];
-    const shown = new Set([...skills.flatMap((s) => s.items), ...allProjects.flatMap((p) => p.stack)]);
+    const shown = new Set(projects.flatMap((p) => p.stack));
     branded.filter((b) => shown.has(b)).forEach((b) => expect(techIcons[b], b).toBeDefined());
   });
 
   it('links do menu sao ancoras', () => {
     navLinks.forEach((l) => expect(l.href).toMatch(/^#[\w-]+$/));
   });
+
+  it('timeline cobre 2019, 2022-2024, 2024+ e 2026', () => {
+    expect(timeline.map((t) => t.year)).toEqual(['2019', '2022–2024', '2024+', '2026']);
+  });
+});
+
+describe('Stack (arquitetura viva)', () => {
+  const nodes = stackLayers.flatMap((l) => l.nodes);
+  const ids = new Set(nodes.map((n) => n.id));
+  const projectIds = new Set(projects.map((p) => p.id));
+
+  it('ids de tecnologia sao unicos e cada uma tem ao menos um projeto que a comprova', () => {
+    expect(ids.size).toBe(nodes.length);
+    nodes.forEach((n) => {
+      expect(n.usedIn.length, n.label).toBeGreaterThan(0);
+      n.usedIn.forEach((p) => expect(projectIds.has(p), `${n.label} -> ${p}`).toBe(true));
+    });
+  });
+
+  it('toda conexao liga duas tecnologias que existem', () => {
+    stackRelations.forEach(([a, b]) => {
+      expect(ids.has(a), a).toBe(true);
+      expect(ids.has(b), b).toBe(true);
+      expect(a).not.toBe(b);
+    });
+  });
+
+  it('segue as cinco camadas pedidas', () => {
+    expect(stackLayers.map((l) => l.id)).toEqual(['frontend', 'apis', 'dados', 'seguranca', 'infra']);
+  });
+
+  it('a camada de seguranca cobre os conceitos pedidos', () => {
+    const labels = stackLayers.flatMap((l) => l.nodes.map((n) => n.label.toLowerCase())).join(' ');
+    ['bcrypt', 'rate limiting', 'helmet', 'cors', 'rls', 'hmac', 'sql injection', 'idor', 'jwt'].forEach((c) => {
+      expect(labels, c).toContain(c);
+    });
+    expect(securityStages.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('usa a infraestrutura real: Render e Supabase, nunca Railway', () => {
+    const corpus = JSON.stringify({ stackLayers, projects }).toLowerCase();
+    expect(corpus).not.toContain('railway');
+    expect(corpus).toContain('render');
+    expect(corpus).toContain('supabase');
+  });
 });
 
 describe('coerencia com LinkedIn e GitHub', () => {
-  const corpus = JSON.stringify({ aboutBullets, experience, education, certifications, developerInfo, allProjects });
+  const corpus = JSON.stringify({ aboutBullets, experience, education, certifications, developerInfo, projects, workStyle });
+  const lower = corpus.toLowerCase();
 
   it('nao usa a palavra "freelancer" (o perfil usa "Autonomo")', () => {
-    expect(corpus.toLowerCase()).not.toContain('freelancer');
+    expect(lower).not.toContain('freelancer');
   });
 
   it('nao afirma clientes em financas ou telecom (Syre e Telecall nao foram entregas a clientes)', () => {
-    expect(corpus.toLowerCase()).not.toMatch(/clientes? (reais )?(em|de) (serviços, )?finanças/);
-    expect(corpus.toLowerCase()).not.toContain('telecomunicações');
+    expect(lower).not.toMatch(/clientes? (reais )?(em|de) (serviços, )?finanças/);
+    expect(lower).not.toContain('telecomunicações');
+  });
+
+  it('nao se apresenta acima do proprio nivel', () => {
+    ['sênior', 'senior', 'especialista', 'arquiteto de software', 'software architect'].forEach((w) => {
+      expect(lower, w).not.toContain(w);
+    });
+  });
+
+  it('nao usa metricas de efeito sem evidencia', () => {
+    ['99%', '10x', 'enterprise', 'cobertura de'].forEach((w) => expect(lower, w).not.toContain(w));
+  });
+
+  it('o numero de testes do Syre e coerente (231 back-end + 17 front-end = 248)', () => {
+    expect(qualityStats.parts.reduce((s, p) => s + p.value, 0)).toBe(qualityStats.total);
+    expect(qualityStats.total).toBe(248);
+    expect(projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes('248'))).toBe(true);
   });
 
   it('o cargo do hero e o mesmo do perfil do GitHub', () => {
-    expect(developerInfo.role).toContain('Desenvolvedor Full Stack Júnior');
+    expect(developerInfo.role).toBe('Desenvolvedor Full Stack');
+    expect(developerInfo.stackLine).toEqual(['Node.js', 'TypeScript', 'React', 'PostgreSQL']);
   });
 
   it('inclui o reconhecimento da NASA e a formacao pela UNISUAM', () => {
@@ -82,9 +163,9 @@ describe('coerencia com LinkedIn e GitHub', () => {
     expect(education.institution).toContain('UNISUAM');
   });
 
-  it('cobre os dois projetos listados no LinkedIn (oficina e barbearia)', () => {
-    const titles = allProjects.map((p) => p.title.toLowerCase());
-    expect(titles.some((t) => t.includes('oficina'))).toBe(true);
-    expect(titles.some((t) => t.includes('barbearia'))).toBe(true);
+  it('a mensagem sobre IA deixa claro que as decisoes tecnicas continuam sendo dele', () => {
+    expect(workStyle.ai).toMatch(/arquitetura/);
+    expect(workStyle.ai).toMatch(/segurança/);
+    expect(workStyle.ai).toMatch(/testes/);
   });
 });

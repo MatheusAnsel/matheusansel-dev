@@ -1,21 +1,24 @@
 import { Hero } from '@/components/sections/Hero';
-import { About } from '@/components/sections/About';
 import { Projects } from '@/components/sections/Projects';
-import { Skills } from '@/components/sections/Skills';
+import { StackMap } from '@/components/stack/StackMap';
+import { SecurityLayer } from '@/components/stack/SecurityLayer';
+import { Quality } from '@/components/stack/Quality';
 import { Experience } from '@/components/sections/Experience';
-import { GithubActivity } from '@/components/sections/GithubActivity';
+import { About } from '@/components/sections/About';
 import { Contact } from '@/components/sections/Contact';
 
-// Ordem das secoes = ordem do menu (src/content/navigation.ts).
+// Ordem = ordem do menu (src/content/navigation.ts). Seguranca e Testes ficam dentro do bloco
+// "Stack", com ancoras proprias (#security e #quality).
 export default function Home() {
   return (
     <div className="relative">
       <Hero />
-      <About />
       <Projects />
-      <Skills />
+      <StackMap />
+      <SecurityLayer />
+      <Quality />
       <Experience />
-      <GithubActivity />
+      <About />
       <Contact />
     </div>
   );
