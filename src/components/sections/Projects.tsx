@@ -1,6 +1,6 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { ProjectStage } from '@/components/projects/ProjectStage';
-import { projects, projectsContent } from '@/content';
+import { projects, projectsContent, syncedAt } from '@/content';
 
 export function Projects() {
   return (
@@ -27,6 +27,12 @@ export function Projects() {
             ))}
           </ol>
         </nav>
+        {syncedAt && (
+          <p className="mono -mt-6 mb-10 text-xs text-muted-foreground">
+            {projectsContent.syncedLabel}{' '}
+            <time dateTime={syncedAt}>{new Date(syncedAt).toLocaleDateString('pt-BR')}</time>.
+          </p>
+        )}
       </div>
       {projects.map((p, i) => (
         <ProjectStage key={p.id} project={p} index={i} total={projects.length} />

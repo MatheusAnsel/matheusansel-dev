@@ -5,5 +5,7 @@
 export * from './profile';
 export * from './projects';
 export * from './stack';
+export * from './sync';
+export { syncedAt } from './projects';
 export * from './content';
 export * from './navigation';

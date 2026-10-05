@@ -14,9 +14,11 @@
 
     /* Linting */
     "strict": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "scripts"]
 }

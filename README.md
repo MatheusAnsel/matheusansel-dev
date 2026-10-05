@@ -39,6 +39,28 @@ Cada evento é um `CustomEvent` `portfolio:track` no `window` e também é repas
 `data-track="<id>"`: hero, projetos, GitHub, LinkedIn, e-mail, CV), `project_view`, `scroll_depth`
 (25, 50, 75 e 100) e `engagement_time`. Para comparar com a V2, ligue o mesmo provedor nas duas.
 
+## Sincronização com os READMEs do GitHub
+
+Os projetos acompanham os READMEs dos repositórios sozinhos. A Action `.github/workflows/sync-projects.yml`
+roda a cada 6 horas (e pelo botão "Run workflow"), lê o README e os metadados de cada repositório listado
+em `src/content/sync.ts` e grava o resultado em `src/content/projects.synced.json`. Se algo mudou, ela roda
+tipos, lint, testes e build e só então publica em `main` (a Vercel faz o deploy). Se a validação falhar,
+nada é publicado e o GitHub avisa por e-mail.
+
+- **Sincronizado:** descrição (primeiro parágrafo do README), tecnologias (badges, seção Stack/Tecnologias e
+  tópicos, só nomes da lista `KNOWN_TECH`), link de demo (campo Website do repositório), tabela de achados do
+  Telecall e contagem de testes do Syre ("N testes no total / Os X do backend / Os Y do frontend", só vale se a soma bater).
+- **Não sincronizado (editorial, em `src/content/projects.ts`):** arquitetura em camadas, pontos de engenharia,
+  status e capturas de tela. Se o README mudar muito, revise esses textos.
+- **Proteções:** emojis são removidos, HTML não passa, campo inválido ou vazio é descartado e o site usa o valor
+  anterior, e o Telecall nunca recebe demo (a demonstração na AWS saiu do ar). A Barbearia não é sincronizada
+  porque o repositório não é público.
+- **Rodar na hora:** `npm run sync:projects` (com `GITHUB_TOKEN` para evitar o limite de requisições).
+- **Atualização instantânea (opcional):** para atualizar assim que o README for editado, em cada repositório de
+  projeto crie um workflow que envie `repository_dispatch` com `event_type: readme-updated` a este repositório,
+  usando um token com acesso só ao `matheusansel-dev` guardado como secret. Sem isso vale o intervalo de 6 horas.
+- **Novo projeto:** adicione-o em `src/content/projects.ts` e em `src/content/sync.ts`.
+
 ## Decisões de performance e acessibilidade
 
 - Fundo 3D (`components/background/`): uma única nuvem de pontos que vira, conforme o scroll, camadas → banco de dados → rede → escudo → pipeline de CI → hélice. A transformação roda na GPU (shader); as formas são funções puras e testadas em `shapes.ts`. O Three.js é um chunk separado (~131 KB gzip), baixado só quando o navegador está ocioso, e nunca com `prefers-reduced-motion` ou sem WebGL. No mobile usa 900 pontos (desktop, 2600) e DPR menor; pausa com a aba oculta.

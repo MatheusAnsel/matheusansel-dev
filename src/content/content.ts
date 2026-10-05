@@ -1,6 +1,7 @@
 // Textos visiveis das secoes e rotulos de botoes.
 
 import { developerInfo } from './profile';
+import { qualityStats } from './stack';
 
 export const heroContent = {
   eyebrow: developerInfo.availability,
@@ -14,7 +15,7 @@ export const heroContent = {
     { label: 'Back-end', text: 'APIs REST com JWT, rate limiting e camadas', href: '#stack' },
     { label: 'Banco de dados', text: 'PostgreSQL com triggers, migrations e RLS', href: '#stack' },
     { label: 'Segurança', text: 'Auditoria e correção de SQL Injection e IDOR', href: '#security' },
-    { label: 'Testes', text: '248 testes automatizados no Syre, com CI', href: '#quality' },
+    { label: 'Testes', text: `${qualityStats.total} testes automatizados no Syre, com CI`, href: '#quality' },
   ],
   layersLabel: 'Camadas de um sistema completo: frontend, API, segurança, dados e infraestrutura',
 };
@@ -25,6 +26,7 @@ export const projectsContent = {
   description:
     'Cada projeto mostra a arquitetura por trás da tela: o que roda onde, como é protegido e como é testado. O código está no GitHub sempre que é público.',
   indexLabel: 'Ir para o projeto',
+  syncedLabel: 'Descrições, tecnologias e links sincronizados com os READMEs do GitHub em',
   labels: {
     architecture: 'Arquitetura',
     engineering: 'Pontos de engenharia',

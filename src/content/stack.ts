@@ -1,3 +1,5 @@
+import { syncedTests } from './synced';
+
 // "Como eu construo": cada tecnologia aparece com a prova de onde foi usada (ids de `projects`).
 // Nada aqui e nivel de habilidade; so uso comprovado nos READMEs dos projetos.
 
@@ -156,11 +158,13 @@ export const securityStages: SecurityStage[] = [
   },
 ];
 
+// Numeros do README do Syre (sincronizados); se faltarem, valem os ultimos conferidos a mao.
+const t = syncedTests ?? { total: 248, backend: 231, frontend: 17 };
 export const qualityStats = {
-  total: 248,
+  total: t.total,
   parts: [
-    { value: 231, label: 'testes de back-end, contra PostgreSQL real' },
-    { value: 17, label: 'testes de front-end, com Testing Library' },
+    { value: t.backend, label: 'testes de back-end, contra PostgreSQL real' },
+    { value: t.frontend, label: 'testes de front-end, com Testing Library' },
   ],
   source: 'Syre, conforme o README do repositório',
 };

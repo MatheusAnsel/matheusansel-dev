@@ -3,6 +3,8 @@ import syreVendas from '@/assets/projects/syre-vendas.webp';
 import oficinaDashboard from '@/assets/projects/oficina-dashboard.webp';
 import oficinaOs from '@/assets/projects/oficina-os.webp';
 import barbioPreview from '@/assets/projects/barbio-preview.webp';
+import { synced, syncedTests, testsPoint } from './synced';
+import { syncSources } from './sync';
 
 // Fonte: README de cada repositorio (e, para a Barbearia, que e privada, o LinkedIn e o
 // README do perfil). Ordem = prioridade pedida: Oficina, Syre, JotaJogaDBD, EcanBuy, Telecall, Barbearia.
@@ -46,7 +48,7 @@ export interface Project {
   note?: string;
 }
 
-export const projects: Project[] = [
+const baseProjects: Project[] = [
   {
     id: 'oficina',
     title: 'Sistema para Oficina Mecânica',
@@ -206,3 +208,30 @@ export const projects: Project[] = [
     shotsCaption: 'Prévia real do site. O código não é público.',
   },
 ];
+
+/**
+ * Aplica por cima do texto escrito aqui o que foi sincronizado do README (descricao, tecnologias,
+ * demo, achados e contagem de testes). Sem dado sincronizado, vale o que esta acima.
+ * Arquitetura, pontos de engenharia, status e capturas continuam sendo editoriais.
+ */
+function applySynced(p: Project): Project {
+  const s = synced.projects[p.id];
+  if (!s) return p;
+  const source = syncSources.find((x) => x.id === p.id);
+  return {
+    ...p,
+    pitch: s.pitch ?? p.pitch,
+    stack: s.stack?.length ? s.stack : p.stack,
+    demo: source?.demo === 'homepage' ? (s.demo ?? p.demo) : p.demo,
+    findings: s.findings?.length ? s.findings : p.findings,
+    points:
+      p.id === 'syre' && syncedTests
+        ? p.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: testsPoint(syncedTests) } : pt))
+        : p.points,
+  };
+}
+
+export const projects: Project[] = baseProjects.map(applySynced);
+
+/** Data da ultima atualizacao dos dados vindos do GitHub (vazia se nunca sincronizou). */
+export const syncedAt = synced.generatedAt;

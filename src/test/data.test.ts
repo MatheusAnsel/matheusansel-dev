@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  aboutBullets, certifications, developerInfo, education, experience, navLinks, projects,
+  aboutBullets, certifications, developerInfo, education, experience, heroContent, navLinks, projects,
   qualityStats, securityStages, stackLayers, stackRelations, timeline, workStyle,
 } from '@/content';
 import { techIcons } from '@/lib/techIcons';
@@ -147,10 +147,11 @@ describe('coerencia com LinkedIn e GitHub', () => {
     ['99%', '10x', 'enterprise', 'cobertura de'].forEach((w) => expect(lower, w).not.toContain(w));
   });
 
-  it('o numero de testes do Syre e coerente (231 back-end + 17 front-end = 248)', () => {
+  it('o numero de testes do Syre e coerente (back-end + front-end = total) em todo o site', () => {
     expect(qualityStats.parts.reduce((s, p) => s + p.value, 0)).toBe(qualityStats.total);
-    expect(qualityStats.total).toBe(248);
-    expect(projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes('248'))).toBe(true);
+    const t = String(qualityStats.total);
+    expect(projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(t))).toBe(true);
+    expect(heroContent.proof.some((x) => x.text.includes(t))).toBe(true);
   });
 
   it('o cargo do hero e o mesmo do perfil do GitHub', () => {

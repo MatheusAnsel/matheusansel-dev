@@ -1,0 +1,64 @@
+name: Sincronizar projetos com os READMEs
+
+# Mantem descricao, tecnologias, link de demo, achados do Telecall e numero de testes do Syre
+# iguais aos READMEs dos repositorios. Se algo mudar, valida (tipos, lint, testes e build) e
+# publica em main; a Vercel faz o deploy sozinha. Se a validacao falhar, nada e publicado.
+on:
+  schedule:
+    - cron: '17 */6 * * *' # a cada 6 horas
+  workflow_dispatch: # botao "Run workflow" na aba Actions
+  repository_dispatch: # opcional: um repo de projeto pode avisar na hora (veja o README)
+    types: [readme-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Ler os READMEs
+        run: npx vite-node scripts/sync-projects.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Algo mudou?
+        id: diff
+        run: |
+          if git diff --quiet -- src/content/projects.synced.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validar antes de publicar
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
+
+      - name: Publicar em main
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          # Mesmo e-mail noreply da conta: a Vercel so faz deploy de commits de um usuario conhecido.
+          git config user.name "Matheus Ansel"
+          git config user.email "165593182+MatheusAnsel@users.noreply.github.com"
+          git add src/content/projects.synced.json
+          git commit -m "chore(sync): atualiza projetos a partir dos READMEs do GitHub"
+          git push
