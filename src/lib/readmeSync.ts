@@ -37,6 +37,12 @@ export const KNOWN_TECH: [string, RegExp][] = [
   ['TypeScript', /typescript/i],
   ['Node.js', /node\.?js/i],
   ['Express', /\bexpress\b/i],
+  ['NestJS', /nestjs/i],
+  ['JavaScript', /javascript/i],
+  ['Python', /\bpython\b/i],
+  ['Java', /\bjava\b/i],
+  ['Zod', /\bzod\b/i],
+  ['Swagger/OpenAPI', /swagger|openapi/i],
   ['PostgreSQL', /postgres(ql)?/i],
   ['MySQL', /mysql/i],
   ['PHP', /\bphp\b/i],
@@ -201,4 +207,95 @@ export function buildEntry(
   if (opts.findings && parsed.findings.length) entry.findings = parsed.findings;
   if (opts.tests && parsed.tests) entry.tests = parsed.tests;
   return entry;
+}
+
+// ---------------------------------------------------------------------------
+// Descoberta automatica de repositorios publicos novos
+// ---------------------------------------------------------------------------
+
+export interface RepoInfo {
+  name: string;
+  full_name: string;
+  private: boolean;
+  fork: boolean;
+  archived: boolean;
+  language: string | null;
+  homepage: string | null;
+  topics?: string[];
+  created_at: string;
+}
+
+export interface DiscoveryRules {
+  /** repositorios que nunca entram (nome ou dono/nome) */
+  ignore: string[];
+  /** topico do GitHub que esconde um repositorio do portfolio */
+  optOutTopic: string;
+  /** limite de repositorios descobertos exibidos */
+  max: number;
+  /** nome do repositorio de perfil (README do perfil), que nao e projeto */
+  profileRepo: string;
+}
+
+export interface DiscoveredProject {
+  id: string;
+  repo: string;
+  title: string;
+  pitch: string;
+  status: string;
+  stack: string[];
+  demo?: string;
+  language?: string;
+  createdAt: string;
+  readme?: string;
+}
+
+/** Entra na descoberta: publico, proprio, nao e fork/arquivado/perfil/ignorado/ja curado/opt-out. */
+export function isDiscoverable(repo: RepoInfo, rules: DiscoveryRules, curatedRepos: string[]): boolean {
+  if (repo.private || repo.fork || repo.archived) return false;
+  const name = repo.name.toLowerCase();
+  const full = repo.full_name.toLowerCase();
+  if (name === rules.profileRepo.toLowerCase()) return false;
+  if (rules.ignore.some((i) => [name, full].includes(i.toLowerCase()))) return false;
+  if (curatedRepos.some((c) => c.toLowerCase() === full)) return false;
+  if ((repo.topics ?? []).includes(rules.optOutTopic)) return false;
+  return true;
+}
+
+export function slugify(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** "> **Status: Fase 1 em andamento.**" no README vira o status exibido; senao, neutro. */
+export function parseStatus(md: string): string | undefined {
+  const m = md.match(/^>\s*\*\*\s*Status\s*:\s*(.+?)\.?\s*\*\*/im);
+  if (!m) return undefined;
+  const t = cleanText(m[1]);
+  return t ? capText(t, 48) : undefined;
+}
+
+export const DEFAULT_STATUS = 'Repositório público';
+
+/** Monta o projeto descoberto; sem descricao suficiente no README, nao aparece (devolve undefined). */
+export function buildDiscovered(repo: RepoInfo, md: string): DiscoveredProject | undefined {
+  const parsed = parseReadme(md, repo.topics ?? []);
+  if (!parsed.pitch || parsed.pitch.length < 40) return undefined;
+  const fallback = repo.name.replace(/[-_]+/g, ' ');
+  const title = capText(parsed.title || fallback, 70);
+  const stack = extractStack(parsed.techText).slice(0, 12);
+  return {
+    id: slugify(repo.name) || 'projeto',
+    repo: repo.full_name,
+    title,
+    pitch: capText(parsed.pitch, 420),
+    status: parseStatus(md) ?? DEFAULT_STATUS,
+    stack,
+    demo: normalizeDemo(repo.homepage),
+    language: repo.language ?? undefined,
+    createdAt: repo.created_at,
+  };
 }

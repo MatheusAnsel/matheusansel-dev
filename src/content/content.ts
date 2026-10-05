@@ -39,6 +39,15 @@ export const projectsContent = {
   },
 };
 
+export const moreProjectsContent = {
+  eyebrow: 'Mais projetos',
+  title: 'Outros repositórios públicos.',
+  description:
+    'Repositórios públicos novos entram aqui automaticamente, com descrição, tecnologias e links tirados do README. Os projetos acima são os que detalhei por completo.',
+  demo: 'Ver publicado',
+  repo: 'Ver código',
+};
+
 export const stackContent = {
   eyebrow: 'Stack',
   title: 'Como eu construo.',

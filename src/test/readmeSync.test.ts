@@ -166,3 +166,107 @@ describe('arquivo sincronizado publicado (src/content/projects.synced.json)', ()
     expect(point.text).toContain(String(t.total));
   });
 });
+
+// ---------------------------------------------------------------------------
+// Descoberta automatica de repositorios
+// ---------------------------------------------------------------------------
+import { buildDiscovered, isDiscoverable, parseStatus, slugify, type RepoInfo } from '@/lib/readmeSync';
+import { discovered } from '@/content';
+import { discovery } from '@/content/sync';
+
+const repo = (over: Partial<RepoInfo> = {}): RepoInfo => ({
+  name: 'novo-projeto',
+  full_name: 'MatheusAnsel/novo-projeto',
+  private: false,
+  fork: false,
+  archived: false,
+  language: 'TypeScript',
+  homepage: null,
+  topics: [],
+  created_at: '2026-10-05T00:00:00Z',
+  ...over,
+});
+const rules = { ignore: ['lixo'], optOutTopic: 'portfolio-ignore', max: 12, profileRepo: 'MatheusAnsel' };
+const curated = ['MatheusAnsel/syre'];
+
+describe('isDiscoverable', () => {
+  it('aceita repositorio publico, proprio e novo', () => {
+    expect(isDiscoverable(repo(), rules, curated)).toBe(true);
+  });
+  it('recusa privado, fork e arquivado', () => {
+    expect(isDiscoverable(repo({ private: true }), rules, curated)).toBe(false);
+    expect(isDiscoverable(repo({ fork: true }), rules, curated)).toBe(false);
+    expect(isDiscoverable(repo({ archived: true }), rules, curated)).toBe(false);
+  });
+  it('recusa o repositorio do perfil e os ignorados (sem diferenciar maiusculas)', () => {
+    expect(isDiscoverable(repo({ name: 'matheusansel', full_name: 'MatheusAnsel/matheusansel' }), rules, curated)).toBe(false);
+    expect(isDiscoverable(repo({ name: 'Lixo', full_name: 'MatheusAnsel/Lixo' }), rules, curated)).toBe(false);
+  });
+  it('recusa o que ja e um projeto curado', () => {
+    expect(isDiscoverable(repo({ name: 'syre', full_name: 'matheusansel/SYRE' }), rules, curated)).toBe(false);
+  });
+  it('o topico portfolio-ignore esconde o repositorio', () => {
+    expect(isDiscoverable(repo({ topics: ['react', 'portfolio-ignore'] }), rules, curated)).toBe(false);
+  });
+});
+
+describe('buildDiscovered', () => {
+  const md = `# Meu App: gestão de estoque
+
+> **Status: Fase 1 em andamento.** Ja existe a API.
+
+Aplicativo web para controlar o estoque de uma loja pequena, com cadastro de produtos e alertas de reposição.
+
+## Stack
+- Next.js, Prisma e PostgreSQL
+`;
+  it('monta titulo, descricao, status, stack e demo a partir do README e do repo', () => {
+    const d = buildDiscovered(repo({ homepage: 'meuapp.vercel.app', topics: ['docker'] }), md)!;
+    expect(d.title).toBe('Meu App: gestão de estoque');
+    expect(d.pitch).toMatch(/^Aplicativo web para controlar o estoque/);
+    expect(d.status).toBe('Fase 1 em andamento');
+    expect(d.stack).toEqual(['Next.js', 'Prisma', 'PostgreSQL', 'Docker']);
+    expect(d.demo).toBe('https://meuapp.vercel.app/');
+    expect(d.id).toBe('novo-projeto');
+    expect(d.language).toBe('TypeScript');
+  });
+  it('sem linha de status usa um status neutro', () => {
+    expect(buildDiscovered(repo(), md.replace(/> \*\*Status.*\n/, ''))!.status).toBe('Repositório público');
+  });
+  it('README sem descricao util nao publica o projeto ainda', () => {
+    expect(buildDiscovered(repo(), '# X\n\n## Instalacao\n- npm i')).toBeUndefined();
+  });
+  it('sem titulo no README usa o nome do repositorio', () => {
+    expect(buildDiscovered(repo({ name: 'meu-app-legal' }), 'Aplicativo muito legal para organizar tarefas pessoais e metas semanais.')!.title).toBe('meu app legal');
+  });
+  it('demo invalido e descartado e emojis saem do texto', () => {
+    const d = buildDiscovered(repo({ homepage: 'javascript:alert(1)' }), '# 🚀 App\n\nSistema ✅ completo para gerenciar clientes, pedidos e entregas de uma loja.')!;
+    expect(d.demo).toBeUndefined();
+    expect(d.title).toBe('App');
+    expect(d.pitch).toBe('Sistema completo para gerenciar clientes, pedidos e entregas de uma loja.');
+  });
+  it('parseStatus e slugify', () => {
+    expect(parseStatus('> **Status: Beta.**')).toBe('Beta');
+    expect(parseStatus('sem status')).toBeUndefined();
+    expect(slugify('Sistema Para Ação!')).toBe('sistema-para-acao');
+  });
+});
+
+describe('repositorios descobertos publicados (projects.synced.json)', () => {
+  it('nenhum repetido nem igual a um projeto curado, e todos publicos do dono', () => {
+    const curatedRepos = syncSources.map((s) => s.repo.toLowerCase());
+    const seen = new Set<string>();
+    discovered.forEach((d) => {
+      expect(seen.has(d.repo), d.repo).toBe(false);
+      seen.add(d.repo);
+      expect(curatedRepos, d.repo).not.toContain(d.repo.toLowerCase());
+      expect(d.repo.startsWith(`${discovery.owner}/`), d.repo).toBe(true);
+      expect(d.repo.toLowerCase(), d.repo).not.toBe(`${discovery.owner}/${discovery.profileRepo}`.toLowerCase());
+      expect(d.pitch.length, d.repo).toBeGreaterThanOrEqual(40);
+      expect(d.pitch + d.title + d.status, d.repo).not.toMatch(/[\p{Extended_Pictographic}<>]/u);
+      if (d.demo) expect(d.demo, d.repo).toMatch(/^https:\/\//);
+      d.stack.forEach((t) => expect(KNOWN_TECH.map(([n]) => n), `${d.repo}: ${t}`).toContain(t));
+    });
+    expect(discovered.length).toBeLessThanOrEqual(discovery.max);
+  });
+});

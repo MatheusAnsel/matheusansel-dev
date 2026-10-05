@@ -7,5 +7,6 @@ export * from './projects';
 export * from './stack';
 export * from './sync';
 export { syncedAt } from './projects';
+export { discovered } from './synced';
 export * from './content';
 export * from './navigation';

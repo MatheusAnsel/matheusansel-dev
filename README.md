@@ -59,7 +59,14 @@ nada é publicado e o GitHub avisa por e-mail.
 - **Atualização instantânea (opcional):** para atualizar assim que o README for editado, em cada repositório de
   projeto crie um workflow que envie `repository_dispatch` com `event_type: readme-updated` a este repositório,
   usando um token com acesso só ao `matheusansel-dev` guardado como secret. Sem isso vale o intervalo de 6 horas.
-- **Novo projeto:** adicione-o em `src/content/projects.ts` e em `src/content/sync.ts`.
+- **Novos repositórios (automático):** todo repositório **público** novo da conta entra na seção "Mais projetos" na
+  próxima sincronização, com título e descrição do README, tecnologias (badges, seção Stack e tópicos), status (linha
+  `> **Status: ...**` do README, ou "Repositório público"), linguagem, link do código e a demo, se o campo Website estiver
+  preenchido. Ficam de fora forks, arquivados, o repositório do perfil, os já curados, os listados em `discovery.ignore`
+  (`src/content/sync.ts`) e qualquer um com o tópico `portfolio-ignore` no GitHub. Um repositório só aparece quando o README
+  tem um parágrafo de apresentação. Se virar privado, for arquivado ou apagado, sai sozinho. Os mais novos vêm primeiro.
+- **Promover um projeto a destaque:** adicione-o em `src/content/projects.ts` (arquitetura, pontos de engenharia, capturas) e
+  em `src/content/sync.ts`; ele deixa de aparecer em "Mais projetos".
 
 ## Decisões de performance e acessibilidade
 

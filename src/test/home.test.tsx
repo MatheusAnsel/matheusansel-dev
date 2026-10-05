@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
-import { developerInfo, navLinks, projects, stackLayers } from '@/content';
+import { developerInfo, discovered, navLinks, projects, stackLayers } from '@/content';
 
 const repos = [
   { id: 1, name: 'syre', description: 'Sistema financeiro', html_url: 'https://github.com/MatheusAnsel/syre', language: 'TypeScript', stargazers_count: 2, forks_count: 0, pushed_at: '2026-09-19T00:00:00Z', fork: false },
@@ -50,6 +50,20 @@ describe('Home', () => {
     const { container } = renderHome();
     navLinks.forEach(({ href }) => {
       expect(container.querySelector(href), href).not.toBeNull();
+    });
+  });
+
+  it('mostra os repositorios descobertos automaticamente, com links seguros', () => {
+    mockGithub(true);
+    const { container } = renderHome();
+    const section = container.querySelector<HTMLElement>('[aria-labelledby="more-projects-title"]');
+    if (!discovered.length) return expect(section).toBeNull();
+    expect(section).not.toBeNull();
+    discovered.forEach((d) => {
+      const code = section!.querySelector<HTMLAnchorElement>(`a[href="https://github.com/${d.repo}"]`);
+      expect(code, d.repo).not.toBeNull();
+      expect(code!.rel).toContain('noreferrer');
+      expect(within(section!).getByText(d.title)).toBeInTheDocument();
     });
   });
 

@@ -8,8 +8,11 @@
  * - So reescreve o arquivo se algum dado extraido mudou (sem commits vazios).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { buildEntry, parseReadme, type SyncedProject } from '../src/lib/readmeSync';
-import { syncSources } from '../src/content/sync';
+import {
+  buildDiscovered, buildEntry, isDiscoverable, parseReadme,
+  type DiscoveredProject, type RepoInfo, type SyncedProject,
+} from '../src/lib/readmeSync';
+import { discovery, syncSources } from '../src/content/sync';
 
 const OUT = new URL('../src/content/projects.synced.json', import.meta.url);
 const API = 'https://api.github.com';
@@ -17,6 +20,7 @@ const API = 'https://api.github.com';
 interface SyncFile {
   generatedAt: string;
   projects: Record<string, SyncedProject & { readme?: string }>;
+  discovered?: DiscoveredProject[];
 }
 
 const headers: Record<string, string> = {
@@ -65,16 +69,59 @@ for (const src of syncSources) {
   }
 }
 
+// --- Descoberta de repositorios publicos novos ---------------------------------------------
+let discovered: DiscoveredProject[] = previous.discovered ?? [];
+try {
+  const all: RepoInfo[] = [];
+  for (let page = 1; page <= 3; page++) {
+    const batch = await gh<RepoInfo[]>(`/users/${discovery.owner}/repos?type=owner&per_page=100&sort=created&page=${page}`);
+    all.push(...batch);
+    if (batch.length < 100) break;
+  }
+  const curated = syncSources.map((s) => s.repo);
+  const candidates = all
+    .filter((r) => isDiscoverable(r, discovery, curated))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, discovery.max);
+
+  const found: DiscoveredProject[] = [];
+  for (const repo of candidates) {
+    try {
+      const [md, meta] = await Promise.all([
+        gh<string>(`/repos/${repo.full_name}/readme`, 'application/vnd.github.raw+json'),
+        gh<{ sha: string }>(`/repos/${repo.full_name}/readme`),
+      ]);
+      const entry = buildDiscovered(repo, md);
+      if (entry) {
+        found.push({ ...entry, readme: meta.sha.slice(0, 7) });
+        console.log(`novo ${repo.name}`);
+      } else {
+        console.log(`pula ${repo.name}  (README sem descricao suficiente)`);
+      }
+    } catch (e) {
+      const old = (previous.discovered ?? []).find((d) => d.repo === repo.full_name);
+      if (old) found.push(old);
+      console.warn(`FALHA descoberta ${repo.name}: ${(e as Error).message}${old ? ' (mantido o anterior)' : ''}`);
+    }
+  }
+  discovered = found;
+} catch (e) {
+  console.warn(`FALHA ao listar repositorios: ${(e as Error).message} (mantida a lista anterior)`);
+}
+
 if (failures === syncSources.length) {
   console.error('Nenhum projeto pode ser sincronizado.');
   process.exit(1);
 }
 
-const changed = syncSources.some((s) => strip(next[s.id] ?? {}) !== strip(previous.projects[s.id] ?? {}));
+const stripDiscovered = (d: DiscoveredProject[] = []) => JSON.stringify(d.map(({ readme: _r, ...rest }) => rest));
+const changed =
+  syncSources.some((s) => strip(next[s.id] ?? {}) !== strip(previous.projects[s.id] ?? {})) ||
+  stripDiscovered(discovered) !== stripDiscovered(previous.discovered);
 if (!changed) {
   console.log('Nada mudou nos READMEs: arquivo mantido.');
 } else {
-  const out: SyncFile = { generatedAt: new Date().toISOString(), projects: next };
+  const out: SyncFile = { generatedAt: new Date().toISOString(), projects: next, discovered };
   writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
   console.log('projects.synced.json atualizado.');
 }

@@ -28,3 +28,18 @@ export const syncSources: SyncSource[] = [
   { id: 'ecanbuy', repo: 'MatheusAnsel/Ecanbuy', demo: 'homepage' },
   { id: 'telecall', repo: 'MatheusAnsel/ConnectCall', demo: 'none', findings: true },
 ];
+
+/**
+ * Descoberta automatica: todo repositorio PUBLICO novo da conta aparece em "Mais projetos"
+ * na proxima sincronizacao (a cada 6 horas), com descricao, tecnologias e links tirados do README.
+ * Fora: forks, arquivados, o repositorio do perfil, os ja curados acima, os de `ignore` e
+ * qualquer um com o topico do GitHub `portfolio-ignore`. Repositorio sem descricao util no README
+ * so aparece depois que o README tiver um paragrafo de apresentacao.
+ */
+export const discovery = {
+  owner: 'MatheusAnsel',
+  profileRepo: 'MatheusAnsel',
+  ignore: [] as string[],
+  optOutTopic: 'portfolio-ignore',
+  max: 12,
+};

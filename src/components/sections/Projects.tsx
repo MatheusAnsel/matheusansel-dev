@@ -1,4 +1,5 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
+import { MoreProjects } from '@/components/projects/MoreProjects';
 import { ProjectStage } from '@/components/projects/ProjectStage';
 import { projects, projectsContent, syncedAt } from '@/content';
 
@@ -37,6 +38,7 @@ export function Projects() {
       {projects.map((p, i) => (
         <ProjectStage key={p.id} project={p} index={i} total={projects.length} />
       ))}
+      <MoreProjects />
     </section>
   );
 }
