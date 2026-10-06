@@ -3,8 +3,9 @@ import { useReducedMotion } from '@/hooks/useMotionPrefs';
 
 /**
  * Fundo 3D (Three.js) que se transforma conforme o scroll. Puramente decorativo (aria-hidden,
- * sem eventos de ponteiro). O Three.js so e baixado depois que a pagina fica ociosa e nunca
- * quando o visitante pediu menos movimento, ou o navegador nao tem WebGL.
+ * sem eventos de ponteiro). O Three.js so e baixado depois que a pagina fica ociosa, e nao e
+ * baixado se o navegador nao tem WebGL. Com "reduzir movimento" o fundo aparece PARADO (um unico
+ * quadro, sem animacao): a preferencia e sobre movimento, nao sobre ocultar a decoracao.
  */
 export function TechBackdrop() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -12,7 +13,7 @@ export function TechBackdrop() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (reduced || typeof WebGLRenderingContext === 'undefined') return;
+    if (typeof WebGLRenderingContext === 'undefined') return;
     let cancelled = false;
     let dispose: (() => void) | undefined;
 
@@ -21,7 +22,7 @@ export function TechBackdrop() {
         .then((m) => {
           if (cancelled || !ref.current) return;
           const mobile = window.matchMedia('(max-width: 767px)').matches;
-          dispose = m.createScene(ref.current, { mobile });
+          dispose = m.createScene(ref.current, { mobile, still: reduced });
           setReady(true);
         })
         .catch(() => {

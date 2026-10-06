@@ -43,6 +43,11 @@ const smooth = (x: number) => x * x * (3 - 2 * x);
 export interface SceneOptions {
   /** Menos pontos e DPR menor em telas pequenas. */
   mobile: boolean;
+  /**
+   * Modo parado (prefers-reduced-motion): desenha UM quadro da primeira forma e so redesenha ao
+   * redimensionar. Sem loop de animacao, sem transformacao no scroll, sem rotacao, sem cursor.
+   */
+  still?: boolean;
 }
 
 /**
@@ -51,7 +56,7 @@ export interface SceneOptions {
  * A transformacao roda toda na GPU (shader); o JS so atualiza um numero por frame.
  * Devolve a funcao de limpeza.
  */
-export function createScene(canvas: HTMLCanvasElement, { mobile }: SceneOptions): () => void {
+export function createScene(canvas: HTMLCanvasElement, { mobile, still = false }: SceneOptions): () => void {
   const count = mobile ? 900 : 2600;
   const shapes = buildAll(count);
 
@@ -104,9 +109,21 @@ export function createScene(canvas: HTMLCanvasElement, { mobile }: SceneOptions)
     const wide = camera.aspect > 1.15;
     points.position.set(wide ? 1.55 : 0, wide ? 0 : 0.6, 0);
     points.scale.setScalar(wide ? 1 : 0.75);
+    if (still) renderer.render(scene, camera);
   };
+  if (still) points.rotation.set(-0.2, 0.6, 0);
   resize();
   window.addEventListener('resize', resize);
+
+  if (still) {
+    return () => {
+      window.removeEventListener('resize', resize);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.forceContextLoss();
+    };
+  }
 
   // Pointer (so mouse): inclinacao sutil da forma.
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
