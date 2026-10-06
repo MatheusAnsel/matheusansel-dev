@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-05T21:14:23.285Z",
+  "generatedAt": "2026-10-06T06:28:32.097Z",
   "projects": {
     "oficina": {
       "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
@@ -100,6 +100,22 @@
     }
   },
   "discovered": [
+    {
+      "id": "brasil-econ-dashboard",
+      "repo": "MatheusAnsel/brasil-econ-dashboard",
+      "title": "brasil-econ-dashboard",
+      "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
+      "status": "Repositório público",
+      "stack": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "language": "TypeScript",
+      "createdAt": "2026-10-06T02:06:22Z",
+      "readme": "085bc8a"
+    },
     {
       "id": "itsm",
       "repo": "MatheusAnsel/ITSM",
