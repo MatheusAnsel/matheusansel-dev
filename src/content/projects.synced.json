@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-06T06:28:32.097Z",
+  "generatedAt": "2026-10-07T23:10:31.743Z",
   "projects": {
     "oficina": {
       "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
@@ -20,7 +20,7 @@
       "readme": "0ed33a0"
     },
     "syre": {
-      "pitch": "Sistema de controle financeiro full-stack — clientes, fornecedores, estoque, vendas e contas a receber, com autenticação JWT e API REST própria.",
+      "pitch": "Sistema de controle financeiro full-stack — clientes, fornecedores, estoque, vendas e contas a receber, com autenticação JWT (refresh token e perfis de acesso) e API REST documentada em OpenAPI.",
       "stack": [
         "TypeScript",
         "React",
@@ -28,19 +28,20 @@
         "Express",
         "PostgreSQL",
         "JWT",
+        "Docker",
+        "Swagger/OpenAPI",
         "Vite",
         "bcrypt",
         "Vercel",
-        "Render",
-        "Supabase"
+        "Render"
       ],
       "demo": "https://syre-six.vercel.app/",
       "tests": {
-        "total": 248,
-        "backend": 231,
-        "frontend": 17
+        "total": 280,
+        "backend": 255,
+        "frontend": 25
       },
-      "readme": "f5b2682"
+      "readme": "4ea6ba7"
     },
     "jotajogadbd": {
       "pitch": "Projeto real, entregue a cliente: landing page institucional para o streamer de Dead by Daylight JotaJogaDBD, construída em colaboração com Marina Barbs.",
