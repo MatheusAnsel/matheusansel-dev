@@ -1,5 +1,7 @@
 # matheusansel-dev
 
+[![CI](https://github.com/MatheusAnsel/matheusansel-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/MatheusAnsel/matheusansel-dev/actions/workflows/ci.yml)
+
 Portfólio pessoal de Matheus Ansel (V3): projetos como experiências com a arquitetura à mostra, stack como mapa de conexões, camada de segurança, testes, trajetória e contato.
 
 Site: https://matheusansel-dev.vercel.app
@@ -112,4 +114,4 @@ Ao adicionar um projeto com link de repositório, inclua o nome dele em `PUBLIC_
 
 ## Deploy
 
-O deploy é feito na Vercel a cada push na branch `main` (as demais branches geram preview). Antes de abrir um PR, rode `npm run typecheck && npm run lint && npm test && npm run build`.
+O deploy é feito na Vercel a cada push na branch `main` (as demais branches geram preview). Antes de abrir um PR, rode `npm run typecheck && npm run lint && npm test && npm run build`. O CI (`.github/workflows/ci.yml`) repete esses quatro passos, mais `npm audit` das dependências de produção, em todo push na `main` e em todo pull request.
