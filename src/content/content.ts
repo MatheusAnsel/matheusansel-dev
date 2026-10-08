@@ -96,7 +96,6 @@ export const githubContent = {
 export const aboutContent = {
   eyebrow: 'Sobre',
   title: 'Aplicações web completas, do banco de dados à interface.',
-  portraitAlt: 'Matheus Ansel em foto de formatura',
 };
 
 export const contactContent = {

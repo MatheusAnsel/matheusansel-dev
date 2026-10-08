@@ -1,26 +1,11 @@
 import { Reveal } from '@/components/common/Reveal';
 import { aboutBullets, aboutContent, workStyle } from '@/content';
-import portrait from '@/assets/projects/portrait.webp';
 
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-32 border-t border-border">
       <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <Reveal className="lg:col-span-4 order-last lg:order-first">
-          <figure>
-            <img
-              src={portrait}
-              alt={aboutContent.portraitAlt}
-              width={720}
-              height={748}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full max-w-sm rounded-2xl border border-white/10 saturate-0 contrast-110 elevated-shadow"
-            />
-          </figure>
-        </Reveal>
-
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-12 max-w-3xl">
           <Reveal>
             <p className="eyebrow mb-4">{aboutContent.eyebrow}</p>
             <h2 id="about-title" className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-balance">{aboutContent.title}</h2>
