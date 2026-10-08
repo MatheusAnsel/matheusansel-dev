@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-07T23:10:31.743Z",
+  "generatedAt": "2026-10-08T13:40:03.321Z",
   "projects": {
     "oficina": {
       "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
@@ -108,14 +108,16 @@
       "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
       "status": "Repositório público",
       "stack": [
+        "Docker",
+        "Swagger/OpenAPI",
         "Next.js",
         "Node.js",
         "PostgreSQL",
         "TypeScript"
       ],
-      "language": "TypeScript",
+      "language": "HTML",
       "createdAt": "2026-10-06T02:06:22Z",
-      "readme": "085bc8a"
+      "readme": "a5d9ce3"
     },
     {
       "id": "itsm",
