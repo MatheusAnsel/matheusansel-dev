@@ -3,6 +3,10 @@ import syreVendas from '@/assets/projects/syre-vendas.webp';
 import oficinaDashboard from '@/assets/projects/oficina-dashboard.webp';
 import oficinaOs from '@/assets/projects/oficina-os.webp';
 import barbioPreview from '@/assets/projects/barbio-preview.webp';
+import jotaHero from '@/assets/projects/jotajogadbd-hero.webp';
+import jotaAgenda from '@/assets/projects/jotajogadbd-agenda.webp';
+import ecanbuyHome from '@/assets/projects/ecanbuy-home.webp';
+import ecanbuyProdutos from '@/assets/projects/ecanbuy-produtos.webp';
 import { synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
 
@@ -135,6 +139,12 @@ const baseProjects: Project[] = [
       { tag: 'Produto', text: 'Seções implementadas na ordem do briefing do cliente.' },
     ],
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    shotKind: 'desktop',
+    shots: [
+      { src: jotaHero, alt: 'Início do site JotaJogaDBD, com título em laranja sobre fundo preto, botões Assistir Agora e Entrar no Discord e o streamer à direita', width: 1200, height: 750 },
+      { src: jotaAgenda, alt: 'Seção Agenda de Lives do site JotaJogaDBD, com seis cartões de dias da semana e horário das 18h', width: 1200, height: 750 },
+    ],
+    shotsCaption: 'Capturas reais do site publicado.',
     repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
     demo: 'https://streamer-landing-page-sigma.vercel.app',
   },
@@ -158,6 +168,12 @@ const baseProjects: Project[] = [
       { tag: 'Produto', text: 'Modo demonstração com catálogo local, para desenvolver a interface sem a Shopify configurada.' },
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Shopify Storefront API'],
+    shotKind: 'desktop',
+    shots: [
+      { src: ecanbuyHome, alt: 'Página inicial da EcanBuy com chamada Vista o seu ritmo e um tênis ilustrado ao fundo', width: 1200, height: 750 },
+      { src: ecanbuyProdutos, alt: 'Listagem de produtos da EcanBuy com filtros por categoria e cartões com preço', width: 1200, height: 750 },
+    ],
+    shotsCaption: 'Capturas reais da loja em modo demonstração, com o catálogo local do repositório.',
     repo: 'https://github.com/MatheusAnsel/Ecanbuy',
     demo: 'https://ecanbuy.vercel.app/',
   },
