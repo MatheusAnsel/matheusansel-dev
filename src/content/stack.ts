@@ -159,7 +159,7 @@ export const securityStages: SecurityStage[] = [
 ];
 
 // Numeros do README do Syre (sincronizados); se faltarem, valem os ultimos conferidos a mao.
-const t = syncedTests ?? { total: 248, backend: 231, frontend: 17 };
+const t = syncedTests ?? { total: 280, backend: 255, frontend: 25 };
 export const qualityStats = {
   total: t.total,
   parts: [
