@@ -1,30 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLiteMode } from '@/hooks/useLiteMode';
-import { useReducedMotion } from '@/hooks/useMotionPrefs';
+import { usePrefersReducedMotion, useReducedMotion } from '@/hooks/useMotionPrefs';
 import { setTier } from '@/lib/perf';
-import { createStill2d } from './still2d';
+import { createAnimated2d, createStill2d } from './still2d';
 
 /**
  * Fundo decorativo (aria-hidden, sem eventos de ponteiro) que se transforma conforme o scroll.
  *
  * - Com GPU: cena Three.js (WebGL). O Three.js so e baixado depois que a pagina fica ociosa.
  *   Se os primeiros quadros forem lentos, o site muda sozinho para o modo leve.
- * - Sem aceleracao de hardware (modo leve): os mesmos pontos desenhados uma unica vez num canvas
- *   2D, sem WebGL e sem loop de animacao. O Three.js nem e baixado.
+ * - Sem aceleracao de hardware (modo leve): os mesmos pontos num canvas 2D, sem WebGL (o Three.js
+ *   nem e baixado). As formas se transformam no scroll e giram devagar (~30 quadros por segundo).
+ *   Se a maquina nao aguentar, ou com "reduzir movimento", fica um unico quadro parado.
  * - Com "reduzir movimento" e GPU: a cena WebGL aparece parada (um unico quadro).
  */
 export function TechBackdrop() {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const lite = useLiteMode();
   const [ready, setReady] = useState(false);
+  const [tooSlow, setTooSlow] = useState(false);
 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
 
     if (lite) {
-      const dispose = createStill2d(canvas);
+      const animate = !prefersReduced && !tooSlow;
+      const dispose = animate ? createAnimated2d(canvas, { onSlow: () => setTooSlow(true) }) : createStill2d(canvas);
       setReady(true);
       return () => {
         dispose();
@@ -63,7 +67,7 @@ export function TechBackdrop() {
       dispose?.();
       setReady(false);
     };
-  }, [reduced, lite]);
+  }, [reduced, prefersReduced, lite, tooSlow]);
 
   return (
     <canvas

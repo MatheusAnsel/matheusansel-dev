@@ -23,5 +23,8 @@ export const useReducedMotion = () => {
   return media || lite;
 };
 
+/** So a preferencia do sistema "reduzir movimento", sem contar o modo leve. */
+export const usePrefersReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
+
 /** Mouse de verdade (hover + ponteiro preciso). Em toque nao ha efeito de cursor. */
 export const useFinePointer = () => useMedia('(hover: hover) and (pointer: fine)');

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { currentTier, isSoftwareRendering, perfOverride, setTier, subscribeTier } from '@/lib/perf';
-import { projectShape } from '@/components/background/still2d';
+import { morphPositions, projectShape } from '@/components/background/still2d';
 import { buildShape } from '@/components/background/shapes';
 
 /** Documento de mentira cujo canvas devolve o contexto WebGL indicado (ou nenhum). */
@@ -83,5 +83,28 @@ describe('fundo 2D estatico', () => {
     const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     expect(mean(projectShape(shape, 16 / 9).map((p) => p.x))).toBeGreaterThan(0.2);
     expect(Math.abs(mean(projectShape(shape, 0.5).map((p) => p.x)))).toBeLessThan(0.2);
+  });
+});
+
+describe('fundo 2D animado', () => {
+  const a = buildShape('layers', 300);
+  const b = buildShape('network', 300);
+
+  it('mix 0 reproduz a forma de origem e mix 1 a de destino', () => {
+    const out = new Float32Array(a.length);
+    morphPositions(a, b, 0, out).forEach((v, i) => expect(v).toBeCloseTo(a[i], 5));
+    morphPositions(a, b, 1, out).forEach((v, i) => expect(v).toBeCloseTo(b[i], 5));
+  });
+
+  it('no meio da transformacao os pontos saem do lugar e continuam finitos', () => {
+    const out = morphPositions(a, b, 0.5, new Float32Array(a.length));
+    expect(Array.from(out).every(Number.isFinite)).toBe(true);
+    expect(Array.from(out).some((v, i) => Math.abs(v - a[i]) > 0.05)).toBe(true);
+  });
+
+  it('rotacao diferente muda a projecao', () => {
+    const p0 = projectShape(a, 16 / 9, 0.6, -0.2);
+    const p1 = projectShape(a, 16 / 9, 1.4, -0.2);
+    expect(p0.some((p, i) => Math.abs(p.x - p1[i].x) > 0.01)).toBe(true);
   });
 });
