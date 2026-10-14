@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-14T05:00:21.046Z",
+  "generatedAt": "2026-10-14T17:17:45.502Z",
   "projects": {
     "oficina": {
       "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
@@ -124,7 +124,7 @@
       "repo": "MatheusAnsel/ITSM",
       "title": "ITSM: Sistema de Gestão de Chamados e Ativos de TI",
       "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de ativos (equipamentos) e medir o atendimento por SLA, com dashboard gerencial e trilha de auditoria.",
-      "status": "a API cobre todo o escopo planejado, exceto…",
+      "status": "escopo completo",
       "stack": [
         "Docker",
         "NestJS",
@@ -135,7 +135,7 @@
       ],
       "language": "TypeScript",
       "createdAt": "2026-10-01T21:08:10Z",
-      "readme": "03261a7"
+      "readme": "d5fa4c6"
     }
   ]
 }
