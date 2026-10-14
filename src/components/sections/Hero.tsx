@@ -17,6 +17,10 @@ const heroLayers: Layer[] = [
 const secondary =
   'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
 
+// GitHub e LinkedIn sao ligacoes secundarias: icones de 44 px, que tambem estao no menu e no rodape.
+const iconLink =
+  'inline-flex items-center justify-center size-11 rounded-md text-muted-foreground hover:text-signal hover:bg-secondary transition-colors';
+
 export function Hero() {
   const { ctas, proof } = heroContent;
   return (
@@ -53,17 +57,17 @@ export function Hero() {
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={secondary}>
-                <Github aria-hidden className="size-4" /> {ctas.github.label}
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-              <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={secondary}>
-                <Linkedin aria-hidden className="size-4" /> {ctas.linkedin.label}
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
               <a href={ctas.cv.href} download data-track="hero_cv" className={secondary}>
                 <Download aria-hidden className="size-4" /> {ctas.cv.label}
               </a>
+              <span className="flex items-center gap-1 sm:ml-1">
+                <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label} (abre em nova aba)`}>
+                  <Github aria-hidden className="size-5" />
+                </a>
+                <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={iconLink} aria-label={`${ctas.linkedin.label} (abre em nova aba)`}>
+                  <Linkedin aria-hidden className="size-5" />
+                </a>
+              </span>
             </Reveal>
           </div>
 
@@ -72,9 +76,14 @@ export function Hero() {
           </div>
         </div>
 
-        <Reveal as="ul" delay={120} className="mt-14 md:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <Reveal
+          as="ul"
+          delay={120}
+          aria-label="Resumo do que entrego"
+          className="hide-scrollbar mt-12 md:mt-20 -mx-6 px-6 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:mx-0 sm:px-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4"
+        >
           {proof.map((item) => (
-            <li key={item.label}>
+            <li key={item.label} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <a
                 href={item.href}
                 className="group block h-full rounded-lg surface px-4 py-3.5 hover:border-signal/40 transition-colors"
