@@ -9,7 +9,7 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="relative py-24 md:py-32 border-t border-border">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <SectionHeading id="experience-title" eyebrow={experienceContent.eyebrow} title={experienceContent.title} description={experienceContent.description} />
+        <SectionHeading id="experience-title" title={experienceContent.title} description={experienceContent.description} />
 
         <ol ref={railRef} className="rail grid gap-10 pl-6 md:pl-10">
           {timeline.map((t, i) => (
@@ -27,7 +27,7 @@ export function Experience() {
             <h3 className="eyebrow mb-5">{experienceContent.detailsTitle}</h3>
             <ul className="grid gap-4">
               {experience.map((e) => (
-                <Reveal as="li" key={e.title} className="surface rounded-xl px-5 py-4">
+                <Reveal as="li" key={e.title} className="surface rounded-lg px-5 py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h4 className="font-medium">{e.title}</h4>
                     <span className="mono text-xs text-muted-foreground">{e.period}</span>
@@ -38,7 +38,7 @@ export function Experience() {
                   </ul>
                 </Reveal>
               ))}
-              <Reveal as="li" className="surface rounded-xl px-5 py-4">
+              <Reveal as="li" className="surface rounded-lg px-5 py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <h4 className="font-medium">{education.title}</h4>
                   <span className="mono text-xs text-muted-foreground">{education.period}</span>

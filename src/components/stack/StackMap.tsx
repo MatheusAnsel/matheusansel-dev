@@ -67,13 +67,13 @@ export function StackMap() {
   return (
     <section id="stack" aria-labelledby="stack-title" className="relative pt-24 md:pt-32 border-t border-border mt-16 md:mt-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <SectionHeading id="stack-title" eyebrow={stackContent.eyebrow} title={stackContent.title} description={stackContent.description} />
+        <SectionHeading id="stack-title" title={stackContent.title} description={stackContent.description} />
 
         <div ref={railRef} className="rail pl-5 md:pl-8">
           <div ref={boxRef} className="relative grid gap-4">
 
             {stackLayers.map((layer, i) => (
-              <Reveal key={layer.id} delay={i * 60} className="relative grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8 rounded-xl surface px-4 py-4 md:px-6 md:py-5">
+              <Reveal key={layer.id} delay={i * 60} className="relative grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8 rounded-lg surface px-4 py-4 md:px-6 md:py-5">
                 <div>
                   <h3 className="eyebrow !text-foreground/90">
                     <span className="text-signal tabular-nums mr-2">{String(i + 1).padStart(2, '0')}</span>
@@ -131,7 +131,7 @@ export function StackMap() {
           </div>
         </div>
 
-        <div aria-live="polite" className="mt-6 min-h-[8.5rem] rounded-xl border border-dashed border-border px-5 py-4">
+        <div aria-live="polite" className="mt-6 min-h-[8.5rem] rounded-lg border border-dashed border-border px-5 py-4">
           {info ? (
             <div className="grid gap-3 sm:grid-cols-[1fr_1fr] sm:gap-8">
               <div>
@@ -167,7 +167,7 @@ export function StackMap() {
           <span className="eyebrow">{studying.label}</span>
           {studying.items.map((s) => (
             <span key={s.label} className="text-muted-foreground">
-              <span className="mono text-foreground/90">{s.label}</span> — {s.note}
+              <span className="mono text-foreground/90">{s.label}</span>: {s.note}
             </span>
           ))}
         </Reveal>

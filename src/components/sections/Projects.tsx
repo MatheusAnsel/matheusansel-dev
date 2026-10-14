@@ -9,7 +9,6 @@ export function Projects() {
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <SectionHeading
           id="projects-title"
-          eyebrow={projectsContent.eyebrow}
           title={projectsContent.title}
           description={projectsContent.description}
         />
@@ -19,7 +18,7 @@ export function Projects() {
               <li key={p.id}>
                 <a
                   href={`#project-${p.id}`}
-                  className="inline-flex items-center gap-2 rounded-full surface px-3.5 py-2 text-sm hover:border-signal/40 hover:text-signal transition-colors min-h-11"
+                  className="inline-flex items-center gap-2 rounded-md surface px-3.5 py-2 text-sm hover:border-signal/40 hover:text-signal transition-colors min-h-11"
                 >
                   <span className="mono text-xs text-signal tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   {p.title.split(' — ')[0]}

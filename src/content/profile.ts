@@ -1,6 +1,3 @@
-import { Award, Briefcase, Code2, GraduationCap, ShieldCheck } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-
 // Fonte do conteudo: README do perfil no GitHub (MatheusAnsel/MatheusAnsel), os READMEs dos
 // repositorios dos projetos e o perfil do LinkedIn. Se algo mudar la, atualize aqui.
 // Regra do projeto: nada de metrica, tecnologia ou experiencia que nao exista nessas fontes.
@@ -13,8 +10,8 @@ export const developerInfo = {
   role: 'Desenvolvedor Full Stack',
   stackLine: ['Node.js', 'TypeScript', 'React', 'PostgreSQL'],
   heroIntro:
-    'Construo aplicações web completas, do banco de dados à interface, com APIs REST autenticadas e código organizado em camadas. Tecnólogo em Análise e Desenvolvimento de Sistemas, atuo de forma autônoma desde 2024.',
-  location: 'Rio de Janeiro, RJ — Brasil (aberto a remoto)',
+    'Faço aplicações web do banco de dados à interface, com API REST autenticada, código em camadas e testes. Sou tecnólogo em Análise e Desenvolvimento de Sistemas e trabalho de forma autônoma desde 2024.',
+  location: 'Rio de Janeiro, RJ, Brasil (aberto a remoto)',
   email: 'contato.matheusansel@gmail.com',
   phone: '+55 (21) 98691-9858',
   availability: 'Busco minha primeira posição formal: Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior',
@@ -27,17 +24,12 @@ export const developerInfo = {
   },
 };
 
-export interface AboutItem {
-  icon: LucideIcon;
-  text: string;
-}
-
-export const aboutBullets: AboutItem[] = [
-  { icon: Code2, text: 'Desenvolvo aplicações web completas, do banco de dados à interface, com APIs REST autenticadas e código organizado em camadas.' },
-  { icon: Briefcase, text: 'Atuo de forma autônoma como desenvolvedor desde 2024 e presto suporte técnico de TI desde 2019.' },
-  { icon: ShieldCheck, text: 'Reviso segurança de aplicações na prática: no projeto Telecall corrigi SQL Injection, senhas em texto puro, IDOR e falhas de sessão.' },
-  { icon: Award, text: 'Galactic Problem Solver no NASA International Space Apps Challenge 2024.' },
-  { icon: GraduationCap, text: 'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês avançado.' },
+export const aboutBullets: string[] = [
+  'Trabalho com Node.js, TypeScript, React e PostgreSQL. Já entreguei sites e sistemas para uma oficina mecânica, uma barbearia e um criador de conteúdo.',
+  'Sou desenvolvedor autônomo desde 2024 e faço suporte técnico de TI desde 2019.',
+  'No Telecall, um projeto acadêmico em PHP, corrigi SQL Injection, senhas em texto puro, IDOR e falhas de sessão.',
+  'Galactic Problem Solver no NASA International Space Apps Challenge de 2024.',
+  'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês avançado.',
 ];
 
 /** Como trabalho: so o que os READMEs dos projetos comprovam, mais a posicao sobre IA. */
@@ -49,7 +41,7 @@ export const workStyle = {
     'Quando encontro um bug, ele vira teste de regressão e entra no histórico do projeto.',
   ],
   ai:
-    'Uso IA como ferramenta de desenvolvimento para ganhar produtividade, mas continuo responsável pela arquitetura, implementação, debugging, segurança, testes e decisões técnicas.',
+    'Uso IA como ferramenta de desenvolvimento. As decisões de arquitetura e segurança, os testes, a implementação e o debugging são meus.',
 };
 
 export interface Experience {
@@ -61,7 +53,7 @@ export interface Experience {
 
 export const experience: Experience[] = [
   {
-    title: 'Desenvolvedor Full Stack — Autônomo',
+    title: 'Desenvolvedor Full Stack (autônomo)',
     period: 'jan/2024 – atual',
     description: 'Sites e sistemas web sob demanda, do banco de dados ao deploy.',
     items: [
@@ -71,13 +63,13 @@ export const experience: Experience[] = [
     ],
   },
   {
-    title: 'Suporte técnico de TI — Autônomo',
+    title: 'Suporte técnico de TI (autônomo)',
     period: '2019 – atual',
     description: 'Atendimento prático de manutenção e diagnóstico.',
     items: ['Manutenção, montagem e diagnóstico de hardware e software', 'Instalação e configuração de equipamentos'],
   },
   {
-    title: 'Comércio digital — Autônomo',
+    title: 'Comércio digital (autônomo)',
     period: 'dez/2019 – atual',
     description: 'Operação de comércio digital, com gestão de comunidade online como voluntário (fev/2023 – dez/2024).',
     items: ['Atendimento ao cliente', 'Controle de estoque e vendas online', 'Moderação e organização de conteúdo'],
@@ -86,7 +78,7 @@ export const experience: Experience[] = [
 
 export const education = {
   title: 'Tecnologia em Análise e Desenvolvimento de Sistemas',
-  institution: 'UNISUAM — Centro Universitário Augusto Motta',
+  institution: 'UNISUAM - Centro Universitário Augusto Motta',
   period: 'jun/2022 – dez/2024',
 };
 

@@ -44,8 +44,8 @@ export function Header() {
       <div className="max-w-6xl mx-auto px-4 lg:px-6">
         <div
           className={cn(
-            'relative flex items-center justify-between rounded-full pl-5 pr-2 py-2 transition-colors duration-300',
-            isScrolled ? 'surface card-shadow' : 'bg-transparent',
+            'relative flex items-center justify-between rounded-md pl-4 pr-2 py-2 transition-colors duration-300',
+            isScrolled ? 'bg-background/95 border border-border' : 'bg-transparent border border-transparent',
           )}
         >
           <a href="#hero" className="font-display font-semibold tracking-tight text-sm sm:text-base">
@@ -61,7 +61,7 @@ export function Header() {
                   href={l.href}
                   aria-current={current ? 'location' : undefined}
                   className={cn(
-                    'px-3 py-1.5 rounded-full text-sm transition-colors',
+                    'px-3 py-1.5 rounded-md text-sm transition-colors',
                     current ? 'text-signal' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
@@ -76,7 +76,7 @@ export function Header() {
               href={headerCv.href}
               download
               data-track="header_cv"
-              className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full surface text-sm hover:border-signal/40 transition-colors min-h-11"
+              className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-md surface text-sm hover:border-signal/40 transition-colors min-h-11"
             >
               <Download aria-hidden className="size-4" />
               {headerCv.label}
@@ -84,7 +84,7 @@ export function Header() {
             <a
               href="#contact"
               data-track="header_contato"
-              className="inline-flex items-center px-4 py-2 rounded-full bg-signal text-signal-foreground text-sm font-semibold hover:brightness-110 transition min-h-11"
+              className="inline-flex items-center px-4 py-2 rounded-md bg-signal text-signal-foreground text-sm font-semibold hover:brightness-110 transition min-h-11"
             >
               Contato
             </a>
@@ -108,7 +108,7 @@ export function Header() {
         </div>
 
         {open && (
-          <nav id="menu-mobile" aria-label="Mobile" className="md:hidden mt-2 surface rounded-2xl p-3 card-shadow flex flex-col">
+          <nav id="menu-mobile" aria-label="Mobile" className="md:hidden mt-2 surface rounded-lg p-3 card-shadow flex flex-col">
             {navLinks.map((l) => (
               <a
                 key={l.href}

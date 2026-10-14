@@ -11,7 +11,7 @@ import { projectsContent, type Project } from '@/content';
 const { labels } = projectsContent;
 
 const external =
-  'inline-flex items-center gap-2 px-5 py-3 rounded-full font-medium transition min-h-11';
+  'inline-flex items-center gap-2 px-5 py-3 rounded-md font-medium transition min-h-11';
 
 interface Props {
   project: Project;
@@ -55,7 +55,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
               <h3 id={titleId} className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-balance">{p.title}</h3>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="eyebrow">{p.kicker}</span>
-                <span className="mono text-[0.6875rem] px-2 py-0.5 rounded-full border border-signal/40 text-signal">{p.status}</span>
+                <span className="mono text-[0.6875rem] px-2 py-0.5 rounded-md border border-signal/40 text-signal">{p.status}</span>
               </div>
               <p className="mt-5 text-muted-foreground leading-relaxed">{p.pitch}</p>
             </Reveal>
@@ -127,7 +127,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
               <h4 className="eyebrow mb-4">{labels.findingsTitle}</h4>
               <ul className="grid gap-3">
                 {p.findings.map((f, i) => (
-                  <Reveal as="li" key={f.before} delay={i * 70} className="surface card-shadow rounded-xl px-4 py-3.5 sm:px-5">
+                  <Reveal as="li" key={f.before} delay={i * 70} className="surface card-shadow rounded-lg px-4 py-3.5 sm:px-5">
                     <p className="text-sm text-muted-foreground">
                       <span className="sr-only">{labels.before}: </span>
                       <span aria-hidden className="mono mr-2 text-[0.6875rem] uppercase tracking-wide">{labels.before}</span>

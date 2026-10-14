@@ -42,17 +42,17 @@ export function ProjectShots({ project }: { project: Project }) {
       {shotKind === 'desktop' && (
         <div className="relative pb-[16%]">
           <div className="depth w-[88%]" style={{ '--dx': -20, '--dy': -12, '--ry': 6 } as Vars}>
-            <div className={cn(frame, 'rounded-xl')}>{img(0, '')}</div>
+            <div className={cn(frame, 'rounded-lg')}>{img(0, '')}</div>
           </div>
           <div className="depth absolute bottom-0 right-0 w-[68%]" style={{ '--dx': 36, '--dy': 20, '--ry': 6 } as Vars}>
-            <div className={cn(frame, 'rounded-xl shadow-2xl')}>{img(1, '')}</div>
+            <div className={cn(frame, 'rounded-lg shadow-2xl')}>{img(1, '')}</div>
           </div>
         </div>
       )}
 
       {shotKind === 'single' && (
         <div className="depth" style={{ '--dx': -14, '--ry': 5 } as Vars}>
-          <div className={cn(frame, 'rounded-xl')}>{img(0, '')}</div>
+          <div className={cn(frame, 'rounded-lg')}>{img(0, '')}</div>
         </div>
       )}
 

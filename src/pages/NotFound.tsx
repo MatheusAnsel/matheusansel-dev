@@ -14,7 +14,7 @@ const NotFound = () => (
       </div>
       <Link
         to="/"
-        className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-12"
+        className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-12"
       >
         <ArrowLeft aria-hidden className="size-5 transition-transform group-hover:-translate-x-1" />
         Voltar ao início

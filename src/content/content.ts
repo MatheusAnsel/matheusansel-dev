@@ -21,10 +21,9 @@ export const heroContent = {
 };
 
 export const projectsContent = {
-  eyebrow: 'Projetos',
-  title: 'Sistemas reais, com a engenharia à mostra.',
+  title: 'Projetos',
   description:
-    'Cada projeto mostra a arquitetura por trás da tela: o que roda onde, como é protegido e como é testado. O código está no GitHub sempre que é público.',
+    'Cada projeto traz a arquitetura, a forma como é protegido e como é testado. O código fica no GitHub quando é público.',
   indexLabel: 'Ir para o projeto',
   syncedLabel: 'Descrições, tecnologias e links sincronizados com os READMEs do GitHub em',
   labels: {
@@ -40,52 +39,45 @@ export const projectsContent = {
 };
 
 export const moreProjectsContent = {
-  eyebrow: 'Mais projetos',
-  title: 'Outros repositórios públicos.',
+  title: 'Outros repositórios públicos',
   description:
-    'Repositórios públicos novos entram aqui automaticamente, com descrição, tecnologias e links tirados do README. Os projetos acima são os que detalhei por completo.',
+    'Repositórios públicos novos entram aqui sozinhos, com descrição, tecnologias e links tirados do README. Os projetos acima são os que detalhei.',
   demo: 'Ver publicado',
   repo: 'Ver código',
 };
 
 export const stackContent = {
-  eyebrow: 'Stack',
-  title: 'Como eu construo.',
+  title: 'Stack',
   description:
-    'Em vez de uma lista de logos, as camadas de um sistema e as conexões entre elas. Passe o mouse (ou toque) em uma tecnologia para ver onde ela foi usada e com o que se conecta.',
+    'As tecnologias que uso, agrupadas por camada. Selecione uma para ver em quais projetos foi usada e com o que se conecta.',
   hint: 'Selecione uma tecnologia para ver onde foi usada.',
   usedIn: 'Usado em',
   connectsWith: 'Conecta com',
 };
 
 export const securityContent = {
-  eyebrow: 'Segurança',
-  title: 'Camada de segurança.',
+  title: 'Segurança',
   description:
-    'O caminho de uma requisição até o banco e onde cada proteção foi aplicada de verdade nos meus projetos. Não desenvolvo só telas.',
+    'O caminho de uma requisição até o banco e onde apliquei cada proteção nos meus projetos.',
   telecallLink: { label: 'Ver a auditoria do Telecall', href: '#project-telecall' },
 };
 
 export const qualityContent = {
-  eyebrow: 'Testes e qualidade',
-  title: 'O que eu desenvolvo, eu testo.',
-  description:
-    'Os números abaixo vêm dos READMEs dos repositórios. Não uso porcentagem de cobertura como argumento.',
+  title: 'Testes',
+  description: 'Os números abaixo vêm dos READMEs dos repositórios.',
   ciLabel: 'Pipeline de CI',
 };
 
 export const experienceContent = {
-  eyebrow: 'Experiência',
-  title: 'Trajetória.',
+  title: 'Experiência',
   description: 'Do suporte técnico ao desenvolvimento de sistemas completos.',
   detailsTitle: 'Atuação e formação',
   certificationsTitle: 'Certificações e reconhecimento',
 };
 
 export const githubContent = {
-  eyebrow: 'GitHub',
-  title: 'Atividade no GitHub.',
-  description: 'Repositórios públicos e atividade recente, carregados direto do meu perfil.',
+  title: 'GitHub',
+  description: 'Repositórios públicos e atividade recente do meu perfil.',
   topLanguagesLabel: 'Linguagens mais utilizadas',
   recentLabel: 'Atualizados recentemente',
   emptyState: 'Não foi possível carregar os repositórios agora. Veja o perfil no GitHub.',
@@ -94,15 +86,11 @@ export const githubContent = {
 };
 
 export const aboutContent = {
-  eyebrow: 'Sobre',
-  title: 'Aplicações web completas, do banco de dados à interface.',
+  title: 'Sobre mim',
 };
 
 export const contactContent = {
-  eyebrow: 'Contato',
-  titlePrefix: 'Vamos ',
-  titleHighlight: 'conversar',
-  titleSuffix: '.',
+  title: 'Contato',
   description: 'Aberto a oportunidades como Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior.',
   form: {
     name: 'Seu nome',

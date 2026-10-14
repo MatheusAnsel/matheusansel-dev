@@ -26,7 +26,7 @@ function CopyEmail({ email }: { email: string }) {
     <button
       onClick={copy}
       data-track="contato_copiar_email"
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-full surface text-sm hover:bg-secondary hover:border-signal/40 transition-colors min-h-11"
+      className="inline-flex items-center gap-2 px-4 py-2 rounded-md surface text-sm hover:bg-secondary hover:border-signal/40 transition-colors min-h-11"
       aria-label="Copiar e-mail"
     >
       {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
@@ -51,7 +51,7 @@ function ContactForm() {
 
   const { form } = contactContent;
   return (
-    <form onSubmit={onSubmit} data-track-form="contato" className="mt-10 surface rounded-2xl p-6 card-shadow grid gap-4 text-left">
+    <form onSubmit={onSubmit} data-track-form="contato" className="mt-10 surface rounded-lg p-6 card-shadow grid gap-4 text-left">
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="grid gap-2 text-sm">
           <span className="text-muted-foreground">{form.name}</span>
@@ -68,7 +68,7 @@ function ContactForm() {
       </label>
       <button
         type="submit"
-        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
+        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
       >
         <Mail aria-hidden className="size-4" /> {form.submit}
       </button>
@@ -78,17 +78,13 @@ function ContactForm() {
 
 export function Contact() {
   const secondary =
-    'inline-flex items-center gap-2 px-5 py-3 rounded-full surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
+    'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative py-24 md:py-32 px-6 lg:px-8 border-t border-border overflow-hidden">
-      <div className="absolute inset-0" style={{ background: 'var(--gradient-fade)' }} />
       <div className="relative max-w-3xl mx-auto text-center">
         <Reveal>
-          <p className="eyebrow mb-4">{contactContent.eyebrow}</p>
           <h2 id="contact-title" className="text-4xl md:text-6xl font-semibold tracking-tight">
-            {contactContent.titlePrefix}
-            <span className="text-muted-foreground/70">{contactContent.titleHighlight}</span>
-            {contactContent.titleSuffix}
+            {contactContent.title}
           </h2>
           <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{contactContent.description}</p>
 
@@ -96,7 +92,7 @@ export function Contact() {
             <a
               href={`mailto:${developerInfo.email}`}
               data-track="contato_email"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
             >
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>

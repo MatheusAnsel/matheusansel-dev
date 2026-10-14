@@ -88,7 +88,7 @@ const baseProjects: Project[] = [
     kicker: 'Sistema de controle financeiro',
     status: 'Publicado',
     pitch:
-      'Estudo de caso real, feito para chegar à produção e não só rodar localmente: clientes, fornecedores, estoque, vendas e contas a receber, com API REST própria e autenticação JWT.',
+      'Sistema de controle financeiro feito para ir à produção: clientes, fornecedores, estoque, vendas e contas a receber, com API REST própria e autenticação JWT.',
     layersLabel: 'Arquitetura',
     layers: [
       { label: 'Frontend', tech: ['React 18', 'TypeScript', 'Vite', 'Recharts'], note: 'Dashboard, sete módulos e tratamento de erro da API.' },

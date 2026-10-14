@@ -7,20 +7,18 @@ export function About() {
       <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-12 max-w-3xl">
           <Reveal>
-            <p className="eyebrow mb-4">{aboutContent.eyebrow}</p>
             <h2 id="about-title" className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-balance">{aboutContent.title}</h2>
           </Reveal>
 
-          <ul className="mt-10 grid gap-5">
-            {aboutBullets.map(({ icon: Icon, text }, i) => (
-              <Reveal as="li" key={text} delay={i * 50} className="flex gap-4">
-                <Icon aria-hidden className="mt-1 size-5 shrink-0 text-signal" />
-                <span className="text-foreground/90 leading-relaxed">{text}</span>
+          <ul className="mt-10 grid gap-4 list-disc pl-5 marker:text-signal">
+            {aboutBullets.map((text, i) => (
+              <Reveal as="li" key={text} delay={i * 50} className="text-foreground/90 leading-relaxed">
+                {text}
               </Reveal>
             ))}
           </ul>
 
-          <Reveal className="mt-14 rounded-2xl surface card-shadow p-6 md:p-8">
+          <Reveal className="mt-14 rounded-lg surface card-shadow p-6 md:p-8">
             <h3 className="eyebrow mb-4">{workStyle.title}</h3>
             <ul className="grid gap-3 text-sm md:text-base text-foreground/90 leading-relaxed list-disc pl-5 marker:text-signal">
               {workStyle.items.map((it) => <li key={it}>{it}</li>)}

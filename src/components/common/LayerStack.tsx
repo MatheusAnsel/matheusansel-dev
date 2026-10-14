@@ -36,7 +36,7 @@ export function LayerStack({ layers, label, variant = 'project', scope, classNam
               <Reveal delay={i * 90}>
                 <div
                   className={cn(
-                    'surface card-shadow rounded-xl border-l-2 border-l-signal/60',
+                    'surface card-shadow rounded-lg border-l-2 border-l-signal/60',
                     variant === 'hero' ? 'px-4 py-3' : 'px-4 py-3.5 sm:px-5',
                   )}
                 >

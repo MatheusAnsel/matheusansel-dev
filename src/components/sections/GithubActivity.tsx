@@ -22,17 +22,16 @@ export function GithubActivity() {
     <div id="repos" ref={ref} className="mt-24 md:mt-32 border-t border-border pt-16">
       <div>
         <Reveal className="max-w-2xl mb-10">
-          <p className="eyebrow mb-4">{githubContent.eyebrow}</p>
           <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{githubContent.title}</h3>
           <p className="mt-3 text-muted-foreground leading-relaxed">{githubContent.description}</p>
         </Reveal>
 
         {langs.length > 0 && (
-          <Reveal className="surface rounded-2xl p-6 card-shadow mb-10">
+          <Reveal className="surface rounded-lg p-6 card-shadow mb-10">
             <div className="eyebrow mb-4">{githubContent.topLanguagesLabel}</div>
             <div className="flex flex-wrap gap-2">
               {langs.map(([lang, count]) => (
-                <span key={lang} className="text-sm px-3 py-1.5 rounded-full bg-secondary border border-border">
+                <span key={lang} className="text-sm px-3 py-1.5 rounded-md bg-secondary border border-border">
                   {lang} <span className="text-muted-foreground">· {count}</span>
                 </span>
               ))}
@@ -42,7 +41,7 @@ export function GithubActivity() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {loading && Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="surface rounded-xl p-5 card-shadow animate-pulse h-36" />
+            <div key={i} className="surface rounded-lg p-5 card-shadow animate-pulse h-36" />
           ))}
           {!loading && topRepos.length === 0 && (
             <p className="text-muted-foreground col-span-full">{githubContent.emptyState}</p>
@@ -55,7 +54,7 @@ export function GithubActivity() {
               target="_blank"
               rel="noreferrer"
               delay={i * 40}
-              className="group surface rounded-xl p-5 card-shadow hover:bg-secondary/50 hover:border-signal/40 transition-colors"
+              className="group surface rounded-lg p-5 card-shadow hover:bg-secondary/50 hover:border-signal/40 transition-colors"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Github className="size-4" />
@@ -81,7 +80,7 @@ export function GithubActivity() {
         {recentRepos.length > 0 && (
           <div className="mt-10">
             <div className="eyebrow mb-3">{githubContent.recentLabel}</div>
-            <ul className="surface rounded-2xl divide-y divide-border card-shadow">
+            <ul className="surface rounded-lg divide-y divide-border card-shadow">
               {recentRepos.map((r) => (
                 <li key={r.id} className="flex items-center justify-between px-5 py-3 text-sm gap-4">
                   <a href={r.html_url} target="_blank" rel="noreferrer" className="font-mono truncate hover:underline">
@@ -102,7 +101,7 @@ export function GithubActivity() {
             data-track="github_perfil_completo"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-full surface font-medium hover:bg-secondary transition-all min-h-11"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary transition-all min-h-11"
           >
             <Github className="size-4" /> {githubContent.profileButton.label}
             <ArrowUpRight className="size-4" />

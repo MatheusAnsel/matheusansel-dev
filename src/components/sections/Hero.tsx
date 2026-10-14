@@ -15,28 +15,23 @@ const heroLayers: Layer[] = [
 ];
 
 const secondary =
-  'inline-flex items-center gap-2 px-5 py-3 rounded-full surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
+  'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
 
 export function Hero() {
   const { ctas, proof } = heroContent;
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div aria-hidden className="grid-lines absolute inset-0 pointer-events-none" />
-      <div aria-hidden className="absolute inset-0 pointer-events-none" style={{ background: 'var(--gradient-fade)' }} />
 
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8 pt-28 pb-14 md:pt-36 md:pb-20">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="inline-flex items-start gap-2.5 px-3 py-1.5 mb-7 rounded-2xl surface text-xs sm:text-[0.8125rem] text-muted-foreground leading-snug max-w-xl">
-                <span aria-hidden className="pulse-dot mt-1 size-2 shrink-0 rounded-full bg-signal" />
-                {heroContent.eyebrow}
-              </p>
+              <p className="mb-7 text-sm text-muted-foreground leading-snug max-w-xl">{heroContent.eyebrow}</p>
             </Reveal>
 
             <Reveal delay={60}>
               <h1 id="hero-title" className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.02]">
-                {developerInfo.firstName} <span className="text-muted-foreground/70">{developerInfo.lastName}</span>
+                {developerInfo.firstName} {developerInfo.lastName}
               </h1>
             </Reveal>
 
@@ -53,7 +48,7 @@ export function Hero() {
               <a
                 href={ctas.projects.href}
                 data-track="hero_explorar_projetos"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-12"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-12"
               >
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -82,7 +77,7 @@ export function Hero() {
             <li key={item.label}>
               <a
                 href={item.href}
-                className="group block h-full rounded-xl surface px-4 py-3.5 hover:border-signal/40 transition-colors"
+                className="group block h-full rounded-lg surface px-4 py-3.5 hover:border-signal/40 transition-colors"
               >
                 <span className="eyebrow group-hover:!text-signal transition-colors">{item.label}</span>
                 <span className="mt-1.5 block text-sm text-foreground/90 leading-snug">{item.text}</span>

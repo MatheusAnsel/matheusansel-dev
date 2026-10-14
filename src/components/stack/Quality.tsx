@@ -7,10 +7,10 @@ export function Quality() {
   return (
     <section id="quality" aria-labelledby="quality-title" className="relative pt-24 md:pt-32 pb-24 md:pb-32">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <SectionHeading id="quality-title" eyebrow={qualityContent.eyebrow} title={qualityContent.title} description={qualityContent.description} />
+        <SectionHeading id="quality-title" title={qualityContent.title} description={qualityContent.description} />
 
         <div className="grid lg:grid-cols-12 gap-6">
-          <Reveal className="lg:col-span-4 surface card-shadow rounded-2xl p-6 md:p-8">
+          <Reveal className="lg:col-span-4 surface card-shadow rounded-lg p-6 md:p-8">
             <p className="mono text-6xl md:text-7xl font-semibold tracking-tight text-signal tabular-nums">{qualityStats.total}</p>
             <p className="mt-2 text-lg">testes automatizados</p>
             <dl className="mt-6 grid gap-3 text-sm">
@@ -26,7 +26,7 @@ export function Quality() {
 
           <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-3 content-start">
             {qualityTools.map((t, i) => (
-              <Reveal as="li" key={t.name} delay={i * 50} className="rounded-xl surface px-4 py-4">
+              <Reveal as="li" key={t.name} delay={i * 50} className="rounded-lg surface px-4 py-4">
                 <p className="mono text-sm text-foreground">{t.name}</p>
                 <p className="mt-1.5 text-sm text-muted-foreground leading-snug">{t.what}</p>
                 <p className="eyebrow mt-3">{t.where}</p>
