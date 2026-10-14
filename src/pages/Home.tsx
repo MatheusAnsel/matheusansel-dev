@@ -7,8 +7,9 @@ import { Experience } from '@/components/sections/Experience';
 import { About } from '@/components/sections/About';
 import { Contact } from '@/components/sections/Contact';
 
-// Ordem = ordem do menu (src/content/navigation.ts). Seguranca e Testes ficam dentro do bloco
-// "Stack", com ancoras proprias (#security e #quality).
+// Ordem = ordem do menu (src/content/navigation.ts). Seguranca e Testes ficam dentro de "Como
+// construo" (#stack), com ancoras proprias (#security e #quality). "Sobre" vem antes de
+// "Experiencia": os fatos que mais pesam para quem avalia aparecem antes da linha do tempo.
 export default function Home() {
   return (
     <div className="relative">
@@ -17,8 +18,8 @@ export default function Home() {
       <StackMap />
       <SecurityLayer />
       <Quality />
-      <Experience />
       <About />
+      <Experience />
       <Contact />
     </div>
   );

@@ -2,14 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { developerInfo, navLinks, headerCv } from '@/content';
+import { developerInfo, navLinks, navSectionIds, navHrefFor, headerCv } from '@/content';
 import { cn } from '@/lib/utils';
-
-const sectionIds = navLinks.map((l) => l.href.slice(1));
 
 export function Header() {
   const { isScrolled } = useScrollPosition();
-  const active = useActiveSection(sectionIds);
+  const activeHref = navHrefFor(useActiveSection(navSectionIds));
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLDivElement>(null);
 
@@ -54,7 +52,7 @@ export function Header() {
 
           <nav aria-label="Principal" className="hidden md:flex items-center gap-1">
             {navLinks.filter((l) => l.href !== '#contact').map((l) => {
-              const current = active === l.href.slice(1);
+              const current = activeHref === l.href;
               return (
                 <a
                   key={l.href}
@@ -114,7 +112,7 @@ export function Header() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                aria-current={active === l.href.slice(1) ? 'location' : undefined}
+                aria-current={activeHref === l.href ? 'location' : undefined}
                 className="px-4 py-3 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-secondary aria-[current=location]:text-signal"
               >
                 {l.name}
