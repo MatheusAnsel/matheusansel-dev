@@ -227,3 +227,27 @@
   .spine::after { animation: none; opacity: 0.8; }
   .rail::after { transform: none; }
 }
+
+/* Modo leve (sem aceleracao de hardware, definido em src/lib/perf.ts): mesmas regras de reduzir
+ * movimento, mais o fim das sombras e dos desfoques, que sao caros quando a CPU desenha tudo. */
+:root[data-perf="lite"] {
+  --shadow-card: none;
+  --shadow-elevated: none;
+}
+:root[data-perf="lite"] *,
+:root[data-perf="lite"] *::before,
+:root[data-perf="lite"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+:root[data-perf="lite"] [data-reveal] { opacity: 1; transform: none; }
+:root[data-perf="lite"] .tilt,
+:root[data-perf="lite"] .layer,
+:root[data-perf="lite"] .depth { transform: none !important; will-change: auto; }
+:root[data-perf="lite"] .scene { perspective: none; }
+:root[data-perf="lite"] .spine::after { animation: none; opacity: 0.8; }
+:root[data-perf="lite"] .rail::after { transform: none; }
+:root[data-perf="lite"] .animate-pulse { animation: none; }
