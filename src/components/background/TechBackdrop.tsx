@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLiteMode } from '@/hooks/useLiteMode';
+import { useBackdropPause } from '@/hooks/useBackdropPause';
 import { usePrefersReducedMotion, useReducedMotion } from '@/hooks/useMotionPrefs';
 import { setTier } from '@/lib/perf';
 import { createAnimated2d, createStill2d } from './still2d';
@@ -16,7 +17,9 @@ import { createAnimated2d, createStill2d } from './still2d';
  */
 export function TechBackdrop() {
   const ref = useRef<HTMLCanvasElement>(null);
-  const reduced = useReducedMotion();
+  const [paused] = useBackdropPause();
+  // Parado quando o sistema pede menos movimento, no modo leve (sem GPU) ou quando o visitante pausa.
+  const reduced = useReducedMotion() || paused;
   const prefersReduced = usePrefersReducedMotion();
   const lite = useLiteMode();
   const [ready, setReady] = useState(false);
@@ -27,7 +30,7 @@ export function TechBackdrop() {
     if (!canvas) return;
 
     if (lite) {
-      const animate = !prefersReduced && !tooSlow;
+      const animate = !prefersReduced && !paused && !tooSlow;
       const dispose = animate ? createAnimated2d(canvas, { onSlow: () => setTooSlow(true) }) : createStill2d(canvas);
       setReady(true);
       return () => {
@@ -67,12 +70,13 @@ export function TechBackdrop() {
       dispose?.();
       setReady(false);
     };
-  }, [reduced, prefersReduced, lite, tooSlow]);
+  }, [reduced, prefersReduced, paused, lite, tooSlow]);
 
   return (
     <canvas
-      // Um canvas que ja recebeu contexto WebGL nao aceita contexto 2D: cada modo tem o seu.
-      key={lite ? 'canvas-2d' : 'canvas-webgl'}
+      // Um canvas que ja recebeu contexto WebGL nao aceita contexto 2D, e um contexto WebGL perdido
+      // nao volta: cada modo (e cada pausa/retomada com GPU) ganha um canvas novo.
+      key={lite ? 'canvas-2d' : `canvas-webgl-${reduced ? 'parado' : 'animado'}`}
       ref={ref}
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 h-full w-full transition-opacity duration-1000"
