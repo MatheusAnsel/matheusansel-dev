@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { useLiteMode } from './useLiteMode';
 
 function useMedia(query: string): boolean {
   return useSyncExternalStore(
@@ -12,8 +13,15 @@ function useMedia(query: string): boolean {
   );
 }
 
-/** Visitante pediu menos movimento: desligamos tudo que nao seja essencial. */
-export const useReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
+/**
+ * Visitante pediu menos movimento ou esta sem aceleracao de hardware (modo leve): desligamos
+ * tudo que nao seja essencial.
+ */
+export const useReducedMotion = () => {
+  const media = useMedia('(prefers-reduced-motion: reduce)');
+  const lite = useLiteMode();
+  return media || lite;
+};
 
 /** Mouse de verdade (hover + ponteiro preciso). Em toque nao ha efeito de cursor. */
 export const useFinePointer = () => useMedia('(hover: hover) and (pointer: fine)');

@@ -48,6 +48,11 @@ export interface SceneOptions {
    * redimensionar. Sem loop de animacao, sem transformacao no scroll, sem rotacao, sem cursor.
    */
   still?: boolean;
+  /**
+   * Chamado uma vez se os primeiros quadros forem lentos (menos de ~25 quadros por segundo),
+   * o que acontece em maquinas sem aceleracao de hardware que o navegador nao denunciou.
+   */
+  onSlow?: () => void;
 }
 
 /**
@@ -56,7 +61,7 @@ export interface SceneOptions {
  * A transformacao roda toda na GPU (shader); o JS so atualiza um numero por frame.
  * Devolve a funcao de limpeza.
  */
-export function createScene(canvas: HTMLCanvasElement, { mobile, still = false }: SceneOptions): () => void {
+export function createScene(canvas: HTMLCanvasElement, { mobile, still = false, onSlow }: SceneOptions): () => void {
   const count = mobile ? 900 : 2600;
   const shapes = buildAll(count);
 
@@ -142,6 +147,15 @@ export function createScene(canvas: HTMLCanvasElement, { mobile, still = false }
   let raf = 0;
   let running = true;
 
+  // Teste de desempenho: ignora os primeiros quadros (compilacao do shader) e mede os seguintes.
+  const WARMUP_FRAMES = 12;
+  const PROBE_FRAMES = 40;
+  const SLOW_MS = 40;
+  let probeSeen = 0;
+  let probeSum = 0;
+  let probeCount = 0;
+  let probing = Boolean(onSlow);
+
   const loadSegment = (i: number) => {
     segment = i;
     (from.array as Float32Array).set(shapes[i]);
@@ -152,8 +166,24 @@ export function createScene(canvas: HTMLCanvasElement, { mobile, still = false }
 
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const elapsed = now - last;
+    const dt = Math.min(0.05, elapsed / 1000);
     last = now;
+
+    if (probing && elapsed < 500) {
+      probeSeen += 1;
+      if (probeSeen > WARMUP_FRAMES) {
+        probeSum += elapsed;
+        probeCount += 1;
+        if (probeCount >= PROBE_FRAMES) {
+          probing = false;
+          if (probeSum / probeCount > SLOW_MS) {
+            onSlow?.();
+            return;
+          }
+        }
+      }
+    }
 
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const target = (max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0) * segments;
