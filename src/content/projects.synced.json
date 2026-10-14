@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-11T22:03:36.750Z",
+  "generatedAt": "2026-10-14T05:00:21.046Z",
   "projects": {
     "oficina": {
       "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
@@ -17,7 +17,7 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "d9c000a"
+      "readme": "f430796"
     },
     "syre": {
       "pitch": "Sistema de controle financeiro full-stack — clientes, fornecedores, estoque, vendas e contas a receber, com autenticação JWT (refresh token e perfis de acesso) e API REST documentada em OpenAPI.",
@@ -41,7 +41,7 @@
         "backend": 255,
         "frontend": 25
       },
-      "readme": "2502eb4"
+      "readme": "dc22c5a"
     },
     "jotajogadbd": {
       "pitch": "Projeto real, entregue a cliente: landing page institucional para o streamer de Dead by Daylight JotaJogaDBD, construída em colaboração com Marina Barbs.",
@@ -53,7 +53,7 @@
         "Framer Motion"
       ],
       "demo": "https://streamer-landing-page-sigma.vercel.app/",
-      "readme": "d75b302"
+      "readme": "355cc30"
     },
     "ecanbuy": {
       "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
@@ -65,7 +65,7 @@
         "Shopify Storefront API"
       ],
       "demo": "https://ecanbuy.vercel.app/",
-      "readme": "6420afa"
+      "readme": "cef7b89"
     },
     "telecall": {
       "pitch": "Aplicação corporativa de comunicação — projeto acadêmico revisitado e submetido a uma auditoria completa de segurança.",
@@ -97,7 +97,7 @@
           "after": "Validação de propriedade do recurso antes de editar/excluir"
         }
       ],
-      "readme": "028040d"
+      "readme": "b0e249f"
     }
   },
   "discovered": [
@@ -124,7 +124,7 @@
       "repo": "MatheusAnsel/ITSM",
       "title": "ITSM: Sistema de Gestão de Chamados e Ativos de TI",
       "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de ativos (equipamentos) e medir o atendimento por SLA, com dashboard gerencial e trilha de auditoria.",
-      "status": "Fase 1 (fundação) em andamento",
+      "status": "a API cobre todo o escopo planejado, exceto…",
       "stack": [
         "Docker",
         "NestJS",
@@ -135,7 +135,7 @@
       ],
       "language": "TypeScript",
       "createdAt": "2026-10-01T21:08:10Z",
-      "readme": "a20f55a"
+      "readme": "03261a7"
     }
   ]
 }
