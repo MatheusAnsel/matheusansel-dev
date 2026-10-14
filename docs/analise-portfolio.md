@@ -2,6 +2,19 @@
 
 Branch: `docs/analise-melhorias-portfolio`. Este documento não altera o site: é uma análise com propostas para você escolher o que entra.
 
+## Status (14/10/2026)
+
+Já implementado na `main`:
+
+- Menu em quatro destinos, com Segurança, Testes e Experiência agrupados (resumo, itens 3 e 4; seção 3).
+- Topo mais leve: GitHub e LinkedIn como ícones, cartões de prova rolando no celular (item 3).
+- Botão "Pausar animação do fundo" no rodapé (item 5; seção 23).
+- Fontes hospedadas no próprio site, sem Google Fonts (item 7; seção 9).
+- Valor de reserva dos testes do Syre atualizado para 280, e CSS `.noise` removido (seções 1 e 15).
+- Fundo animado também no modo leve, sem aceleração de hardware.
+
+Ainda pendente: formulário de contato com envio real (item 1), promoção do ITSM e do brasil-econ-dashboard (item 2), pré-renderização da Home (item 6), demo somente leitura do Syre (item 8), papel nas colaborações (item 9) e revisão do telefone exposto (item 10). As seções que pedem informação sua estão marcadas como **Preencher**.
+
 ## Como ler este documento
 
 - **Base da análise:** li o código-fonte e o conteúdo do site (`src/content`, seções, `index.html`, CSS, sitemap, workflows). Não abri o site renderizado em um navegador, então qualquer ponto de aparência marcado com "verificar" precisa de uma checagem visual sua.
