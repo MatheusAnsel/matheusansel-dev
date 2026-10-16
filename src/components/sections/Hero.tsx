@@ -30,7 +30,10 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="mb-7 text-sm text-muted-foreground leading-snug max-w-xl">{heroContent.eyebrow}</p>
+              <p className="mb-7 inline-flex max-w-xl items-start gap-2.5 rounded-lg border border-signal/30 bg-signal/5 px-3.5 py-2 text-sm leading-snug text-foreground/90 md:text-[0.9375rem]">
+                <span aria-hidden className="mt-[0.4rem] size-1.5 shrink-0 rounded-full bg-signal" />
+                {heroContent.eyebrow}
+              </p>
             </Reveal>
 
             <Reveal delay={60}>
@@ -68,6 +71,17 @@ export function Hero() {
                   <Linkedin aria-hidden className="size-5" />
                 </a>
               </span>
+            </Reveal>
+
+            <Reveal delay={280}>
+              <a
+                href={ctas.cvEn.href}
+                download
+                data-track="hero_cv_en"
+                className="mt-3 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 decoration-border hover:text-signal hover:decoration-signal transition-colors"
+              >
+                {ctas.cvEn.label}
+              </a>
             </Reveal>
           </div>
 

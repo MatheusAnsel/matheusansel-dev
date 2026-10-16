@@ -3,6 +3,10 @@ import { MoreProjects } from '@/components/projects/MoreProjects';
 import { ProjectStage } from '@/components/projects/ProjectStage';
 import { projects, projectsContent, syncedAt } from '@/content';
 
+// Os dois primeiros sao os de maior peso (cliente real em producao e o sistema com 280 testes) e
+// ficam abertos por inteiro; os demais viram cartoes curtos com o detalhe recolhido.
+const FEATURED = 2;
+
 export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative pt-24 md:pt-32">
@@ -35,7 +39,7 @@ export function Projects() {
         )}
       </div>
       {projects.map((p, i) => (
-        <ProjectStage key={p.id} project={p} index={i} total={projects.length} />
+        <ProjectStage key={p.id} project={p} index={i} total={projects.length} compact={i >= FEATURED} />
       ))}
       <MoreProjects />
     </section>

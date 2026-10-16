@@ -13,7 +13,9 @@ Já implementado na `main`:
 - Valor de reserva dos testes do Syre atualizado para 280, e CSS `.noise` removido (seções 1 e 15).
 - Fundo animado também no modo leve, sem aceleração de hardware.
 
-Ainda pendente: formulário de contato com envio real (item 1), promoção do ITSM e do brasil-econ-dashboard (item 2), pré-renderização da Home (item 6), demo somente leitura do Syre (item 8), papel nas colaborações (item 9) e revisão do telefone exposto (item 10). As seções que pedem informação sua estão marcadas como **Preencher**.
+Implementado na branch `melhorias-recrutador` (15/10/2026): pré-renderização da Home no build (item 6), prova no topo, cartões compactos para os projetos 3 a 6 e CV em inglês.
+
+Ainda pendente: formulário de contato com envio real (item 1), promoção do ITSM e do brasil-econ-dashboard (item 2), demo somente leitura do Syre (item 8), papel nas colaborações (item 9) e revisão do telefone exposto (item 10). As seções que pedem informação sua estão marcadas como **Preencher**.
 
 ## Como ler este documento
 
