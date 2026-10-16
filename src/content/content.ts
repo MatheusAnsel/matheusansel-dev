@@ -10,12 +10,14 @@ export const heroContent = {
     github: { label: 'Ver GitHub', href: developerInfo.socials.github },
     linkedin: { label: 'LinkedIn', href: developerInfo.socials.linkedin },
     cv: { label: 'Baixar CV', href: developerInfo.cvUrl },
+    cvEn: { label: 'CV em inglês (PDF)', href: developerInfo.cvEnUrl },
   },
+  // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [
-    { label: 'Back-end', text: 'APIs REST com JWT, rate limiting e camadas', href: '#stack' },
-    { label: 'Banco de dados', text: 'PostgreSQL com triggers, migrations e RLS', href: '#stack' },
-    { label: 'Segurança', text: 'Auditoria e correção de SQL Injection e IDOR', href: '#security' },
+    { label: 'Em produção', text: 'Sistema de gestão e atendimento por WhatsApp numa oficina mecânica real', href: '#project-oficina' },
     { label: 'Testes', text: `${qualityStats.total} testes automatizados no Syre, com CI`, href: '#quality' },
+    { label: 'Segurança', text: 'Auditoria e correção de SQL Injection e IDOR', href: '#security' },
+    { label: 'Back-end', text: 'APIs REST com JWT e rate limiting; PostgreSQL com migrations e RLS', href: '#stack' },
   ],
   layersLabel: 'Camadas de um sistema completo: frontend, API, segurança, dados e infraestrutura',
 };
@@ -35,6 +37,8 @@ export const projectsContent = {
     before: 'Antes',
     after: 'Depois',
     findingsTitle: 'Achados e correções',
+    details: 'Ver arquitetura e pontos de engenharia',
+    detailsFindings: 'Ver achados e correções',
   },
 };
 
@@ -103,6 +107,7 @@ export const contactContent = {
     linkedin: { label: 'LinkedIn' },
     github: { label: 'GitHub' },
     cv: { label: 'Baixar CV' },
+    cvEn: { label: 'CV em inglês' },
     copyEmail: { label: 'Copiar e-mail', copied: 'Copiado!' },
   },
 };

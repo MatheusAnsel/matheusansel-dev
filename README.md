@@ -22,7 +22,8 @@ npm run dev        # servidor local em http://localhost:8080
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção em `dist/` |
+| `npm run build` | Build de produção em `dist/` e pré-renderização da Home no HTML (`scripts/prerender.ts`) |
+| `npm run build:spa` | Só o build do Vite, sem pré-renderizar |
 | `npm run preview` | Serve o build localmente |
 | `npm run typecheck` | Verificação de tipos |
 | `npm run lint` | ESLint |

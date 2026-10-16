@@ -1,4 +1,7 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+
+// No servidor (pre-render do build) useLayoutEffect nao faz nada e gera aviso; la usamos useEffect.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
@@ -30,7 +33,7 @@ export function StackMap() {
   const related = useMemo(() => (active ? neighbours(active) : []), [active]);
   const focusSet = useMemo(() => new Set(active ? [active, ...related] : []), [active, related]);
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     if (!active || !boxRef.current) {
       setLines([]);
       return;

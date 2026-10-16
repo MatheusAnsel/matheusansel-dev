@@ -16,6 +16,7 @@ export const developerInfo = {
   phone: '+55 (21) 98691-9858',
   availability: 'Busco minha primeira posição formal: Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior',
   cvUrl: '/cv-matheus-ansel.pdf',
+  cvEnUrl: '/cv-matheus-ansel-en.pdf',
   socials: {
     github: 'https://github.com/MatheusAnsel',
     githubUser: 'MatheusAnsel',
