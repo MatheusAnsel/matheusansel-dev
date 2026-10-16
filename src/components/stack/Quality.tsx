@@ -10,18 +10,18 @@ export function Quality() {
         <SectionHeading id="quality-title" title={qualityContent.title} description={qualityContent.description} />
 
         <div className="grid lg:grid-cols-12 gap-6">
-          <Reveal className="lg:col-span-4 surface card-shadow rounded-lg p-6 md:p-8">
-            <p className="mono text-6xl md:text-7xl font-semibold tracking-tight text-signal tabular-nums">{qualityStats.total}</p>
+          <Reveal className="lg:col-span-4 surface rounded-md p-6 md:p-8">
+            <p className="font-display text-6xl md:text-7xl font-semibold tracking-tight text-foreground tabular-nums">{qualityStats.total}</p>
             <p className="mt-2 text-lg">testes automatizados</p>
             <dl className="mt-6 grid gap-3 text-sm">
               {qualityStats.parts.map((p) => (
                 <div key={p.label} className="flex gap-3">
-                  <dt className="mono w-10 shrink-0 text-foreground tabular-nums">{p.value}</dt>
+                  <dt className="w-10 shrink-0 font-medium text-foreground tabular-nums">{p.value}</dt>
                   <dd className="text-muted-foreground leading-snug">{p.label}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mono mt-6 text-xs text-muted-foreground">Fonte: {qualityStats.source}.</p>
+            <p className="mt-6 text-sm text-muted-foreground">Fonte: {qualityStats.source}.</p>
           </Reveal>
 
           <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-3 content-start">

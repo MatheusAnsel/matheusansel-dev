@@ -30,10 +30,7 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
             <Reveal>
-              <p className="mb-7 inline-flex max-w-xl items-start gap-2.5 rounded-lg border border-signal/30 bg-signal/5 px-3.5 py-2 text-sm leading-snug text-foreground/90 md:text-[0.9375rem]">
-                <span aria-hidden className="mt-[0.4rem] size-1.5 shrink-0 rounded-full bg-signal" />
-                {heroContent.eyebrow}
-              </p>
+              <p className="mb-6 max-w-xl text-base leading-snug text-muted-foreground">{heroContent.eyebrow}</p>
             </Reveal>
 
             <Reveal delay={60}>
@@ -44,7 +41,7 @@ export function Hero() {
 
             <Reveal delay={120}>
               <p className="mt-5 text-xl md:text-2xl text-foreground/90">{developerInfo.role}</p>
-              <p className="mono mt-2 text-sm md:text-base text-signal">{developerInfo.stackLine.join(' · ')}</p>
+              <p className="mt-2 text-base text-muted-foreground">{developerInfo.stackLine.join(' · ')}</p>
             </Reveal>
 
             <Reveal delay={180}>
@@ -100,10 +97,10 @@ export function Hero() {
             <li key={item.label} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <a
                 href={item.href}
-                className="group block h-full rounded-lg surface px-4 py-3.5 hover:border-signal/40 transition-colors"
+                className="group block h-full border-t border-border pt-4 pr-2 hover:border-signal/60 transition-colors"
               >
                 <span className="eyebrow group-hover:!text-signal transition-colors">{item.label}</span>
-                <span className="mt-1.5 block text-sm text-foreground/90 leading-snug">{item.text}</span>
+                <span className="mt-2 block text-[0.9375rem] text-foreground/90 leading-snug">{item.text}</span>
               </a>
             </li>
           ))}

@@ -106,7 +106,7 @@ export function Header() {
         </div>
 
         {open && (
-          <nav id="menu-mobile" aria-label="Mobile" className="md:hidden mt-2 surface rounded-lg p-3 card-shadow flex flex-col">
+          <nav id="menu-mobile" aria-label="Mobile" className="md:hidden mt-2 surface rounded-lg p-3 flex flex-col">
             {navLinks.map((l) => (
               <a
                 key={l.href}

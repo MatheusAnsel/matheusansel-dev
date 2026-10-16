@@ -18,7 +18,7 @@ export function About() {
             ))}
           </ul>
 
-          <Reveal className="mt-14 rounded-lg surface card-shadow p-6 md:p-8">
+          <Reveal className="mt-14 rounded-lg surface p-6 md:p-8">
             <h3 className="eyebrow mb-4">{workStyle.title}</h3>
             <ul className="grid gap-3 text-sm md:text-base text-foreground/90 leading-relaxed list-disc pl-5 marker:text-signal">
               {workStyle.items.map((it) => <li key={it}>{it}</li>)}

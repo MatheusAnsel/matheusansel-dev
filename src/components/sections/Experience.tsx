@@ -15,7 +15,7 @@ export function Experience() {
           {timeline.map((t, i) => (
             <Reveal as="li" key={t.year} delay={i * 60} className="relative">
               <span aria-hidden className="absolute -left-[1.72rem] md:-left-[2.72rem] top-1.5 size-2.5 rounded-full bg-background ring-2 ring-signal" />
-              <p className="mono text-sm text-signal tabular-nums">{t.year}</p>
+              <p className="text-sm font-medium text-signal tabular-nums">{t.year}</p>
               <h3 className="mt-1 text-xl md:text-2xl font-semibold tracking-tight">{t.title}</h3>
               <p className="mt-2 max-w-2xl text-muted-foreground leading-relaxed">{t.text}</p>
             </Reveal>
@@ -30,7 +30,7 @@ export function Experience() {
                 <Reveal as="li" key={e.title} className="surface rounded-lg px-5 py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h4 className="font-medium">{e.title}</h4>
-                    <span className="mono text-xs text-muted-foreground">{e.period}</span>
+                    <span className="text-sm text-muted-foreground">{e.period}</span>
                   </div>
                   <p className="mt-1.5 text-sm text-muted-foreground">{e.description}</p>
                   <ul className="mt-3 grid gap-1 text-sm text-foreground/85 list-disc pl-5 marker:text-signal">
@@ -41,7 +41,7 @@ export function Experience() {
               <Reveal as="li" className="surface rounded-lg px-5 py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <h4 className="font-medium">{education.title}</h4>
-                  <span className="mono text-xs text-muted-foreground">{education.period}</span>
+                  <span className="text-sm text-muted-foreground">{education.period}</span>
                 </div>
                 <p className="mt-1.5 text-sm text-muted-foreground">{education.institution}</p>
               </Reveal>
@@ -57,7 +57,7 @@ export function Experience() {
                     <span className="text-foreground/90">{c.title}</span>
                     <span className="block text-muted-foreground">{c.issuer}</span>
                   </span>
-                  {c.year && <span className="mono shrink-0 text-xs text-muted-foreground">{c.year}</span>}
+                  {c.year && <span className="shrink-0 text-sm text-muted-foreground">{c.year}</span>}
                 </Reveal>
               ))}
             </ul>

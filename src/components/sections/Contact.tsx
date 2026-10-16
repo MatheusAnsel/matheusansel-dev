@@ -51,7 +51,7 @@ function ContactForm() {
 
   const { form } = contactContent;
   return (
-    <form onSubmit={onSubmit} data-track-form="contato" className="mt-10 surface rounded-lg p-6 card-shadow grid gap-4 text-left">
+    <form onSubmit={onSubmit} data-track-form="contato" className="mt-10 surface rounded-lg p-6 grid gap-4 text-left">
       <div className="grid sm:grid-cols-2 gap-4">
         <label className="grid gap-2 text-sm">
           <span className="text-muted-foreground">{form.name}</span>

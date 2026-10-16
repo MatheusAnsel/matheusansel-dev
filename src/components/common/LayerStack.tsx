@@ -20,7 +20,7 @@ interface LayerStackProps {
  * prefers-reduced-motion; a informacao continua toda no HTML como uma lista ordenada.
  */
 export function LayerStack({ layers, label, variant = 'project', scope, className }: LayerStackProps) {
-  const ref = usePointerTilt<HTMLDivElement>(variant === 'hero' ? 9 : 5, scope);
+  const ref = usePointerTilt<HTMLDivElement>(variant === 'hero' ? 3 : 2, scope);
   const step = variant === 'hero' ? 22 : 12;
 
   return (
@@ -36,14 +36,11 @@ export function LayerStack({ layers, label, variant = 'project', scope, classNam
               <Reveal delay={i * 90}>
                 <div
                   className={cn(
-                    'surface card-shadow rounded-lg border-l-2 border-l-signal/60',
+                    'surface rounded-md',
                     variant === 'hero' ? 'px-4 py-3' : 'px-4 py-3.5 sm:px-5',
                   )}
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="mono text-xs text-signal tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                    <h4 className="eyebrow !text-foreground/90">{layer.label}</h4>
-                  </div>
+                  <h4 className="eyebrow !text-foreground/90">{layer.label}</h4>
                   <p className={cn('mono mt-1.5 text-foreground/90', variant === 'hero' ? 'text-[0.8125rem]' : 'text-sm')}>
                     {layer.tech.join(' · ')}
                   </p>
