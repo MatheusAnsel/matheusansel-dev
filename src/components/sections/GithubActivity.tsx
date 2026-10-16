@@ -27,7 +27,7 @@ export function GithubActivity() {
         </Reveal>
 
         {langs.length > 0 && (
-          <Reveal className="surface rounded-lg p-6 card-shadow mb-10">
+          <Reveal className="surface rounded-lg p-6 mb-10">
             <div className="eyebrow mb-4">{githubContent.topLanguagesLabel}</div>
             <div className="flex flex-wrap gap-2">
               {langs.map(([lang, count]) => (
@@ -41,7 +41,7 @@ export function GithubActivity() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {loading && Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="surface rounded-lg p-5 card-shadow animate-pulse h-36" />
+            <div key={i} className="surface rounded-lg p-5 animate-pulse h-36" />
           ))}
           {!loading && topRepos.length === 0 && (
             <p className="text-muted-foreground col-span-full">{githubContent.emptyState}</p>
@@ -54,7 +54,7 @@ export function GithubActivity() {
               target="_blank"
               rel="noreferrer"
               delay={i * 40}
-              className="group surface rounded-lg p-5 card-shadow hover:bg-secondary/50 hover:border-signal/40 transition-colors"
+              className="group surface rounded-lg p-5 hover:bg-secondary/50 hover:border-signal/40 transition-colors"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Github className="size-4" />
@@ -80,7 +80,7 @@ export function GithubActivity() {
         {recentRepos.length > 0 && (
           <div className="mt-10">
             <div className="eyebrow mb-3">{githubContent.recentLabel}</div>
-            <ul className="surface rounded-lg divide-y divide-border card-shadow">
+            <ul className="surface rounded-lg divide-y divide-border">
               {recentRepos.map((r) => (
                 <li key={r.id} className="flex items-center justify-between px-5 py-3 text-sm gap-4">
                   <a href={r.html_url} target="_blank" rel="noreferrer" className="font-mono truncate hover:underline">

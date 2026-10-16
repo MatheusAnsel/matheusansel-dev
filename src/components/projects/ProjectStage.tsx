@@ -14,7 +14,7 @@ const { labels } = projectsContent;
 const external =
   'inline-flex items-center gap-2 px-5 py-3 rounded-md font-medium transition min-h-11';
 
-const shotFrame = 'overflow-hidden rounded-lg border border-white/10 bg-card elevated-shadow';
+const shotFrame = 'overflow-hidden rounded-md border border-border bg-card elevated-shadow';
 
 interface Props {
   project: Project;
@@ -30,13 +30,12 @@ interface Props {
 function Heading({ p, index, total, titleId }: { p: Project; index: number; total: number; titleId: string }) {
   return (
     <>
-      <p className="mono text-xs text-muted-foreground tabular-nums">
-        <span className="text-signal">{String(index + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
-      </p>
+      <p className="text-sm text-muted-foreground">Projeto {index + 1} de {total}</p>
       <h3 id={titleId} className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-balance">{p.title}</h3>
       <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="eyebrow">{p.kicker}</span>
-        <span className="mono text-[0.6875rem] px-2 py-0.5 rounded-md border border-signal/40 text-signal">{p.status}</span>
+        <span aria-hidden className="text-muted-foreground">·</span>
+        <span className="text-sm font-medium text-signal">{p.status}</span>
       </div>
       <p className="mt-5 text-muted-foreground leading-relaxed">{p.pitch}</p>
     </>
@@ -50,7 +49,7 @@ function Points({ p }: { p: Project }) {
       <ul className="grid gap-3">
         {p.points.map((pt) => (
           <li key={pt.text} className="flex gap-3 text-sm leading-relaxed">
-            <span className="mono mt-0.5 w-[4.6rem] shrink-0 text-[0.6875rem] uppercase tracking-wide text-signal">{pt.tag}</span>
+            <span className="mt-px w-[4.6rem] shrink-0 text-xs font-medium text-signal">{pt.tag}</span>
             <span className="text-foreground/90">{pt.text}</span>
           </li>
         ))}
@@ -114,15 +113,15 @@ function Findings({ p }: { p: Project }) {
       <h4 className="eyebrow mb-4">{labels.findingsTitle}</h4>
       <ul className="grid gap-3">
         {p.findings.map((f, i) => (
-          <Reveal as="li" key={f.before} delay={i * 70} className="surface card-shadow rounded-lg px-4 py-3.5 sm:px-5">
+          <Reveal as="li" key={f.before} delay={i * 70} className="surface rounded-md px-4 py-3.5 sm:px-5">
             <p className="text-sm text-muted-foreground">
               <span className="sr-only">{labels.before}: </span>
-              <span aria-hidden className="mono mr-2 text-[0.6875rem] uppercase tracking-wide">{labels.before}</span>
+              <span aria-hidden className="mr-2 text-xs font-medium">{labels.before}</span>
               <span className="line-through decoration-muted-foreground/60">{f.before}</span>
             </p>
             <p className="mt-1.5 text-sm text-foreground">
               <span className="sr-only">{labels.after}: </span>
-              <span aria-hidden className="mono mr-2 text-[0.6875rem] uppercase tracking-wide text-signal">{labels.after}</span>
+              <span aria-hidden className="mr-2 text-xs font-medium text-signal">{labels.after}</span>
               {f.after}
             </p>
           </Reveal>
@@ -194,13 +193,13 @@ export function ProjectStage({ project: p, index, total, compact = false }: Prop
                     className="block h-auto w-full"
                   />
                 </div>
-                {p.shotsCaption && <figcaption className="mono mt-3 text-xs text-muted-foreground">{p.shotsCaption}</figcaption>}
+                {p.shotsCaption && <figcaption className="mt-3 text-sm text-muted-foreground">{p.shotsCaption}</figcaption>}
               </Reveal>
             )}
           </div>
 
-          <details open={openByDefault} className="group mt-8 rounded-lg surface">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-5 py-3 text-sm font-medium hover:text-signal [&::-webkit-details-marker]:hidden">
+          <details open={openByDefault} className="group mt-8 rounded-md surface">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-md px-5 py-3 text-sm font-medium hover:text-signal [&::-webkit-details-marker]:hidden">
               <span>{openByDefault ? labels.detailsFindings : labels.details}</span>
               <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
             </summary>

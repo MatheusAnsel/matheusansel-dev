@@ -18,13 +18,12 @@ export function Projects() {
         />
         <nav aria-label={projectsContent.indexLabel} className="-mt-4 mb-14 md:mb-16">
           <ol className="flex flex-wrap gap-2">
-            {projects.map((p, i) => (
+            {projects.map((p) => (
               <li key={p.id}>
                 <a
                   href={`#project-${p.id}`}
                   className="inline-flex items-center gap-2 rounded-md surface px-3.5 py-2 text-sm hover:border-signal/40 hover:text-signal transition-colors min-h-11"
                 >
-                  <span className="mono text-xs text-signal tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                   {p.title.split(' — ')[0]}
                 </a>
               </li>
@@ -32,7 +31,7 @@ export function Projects() {
           </ol>
         </nav>
         {syncedAt && (
-          <p className="mono -mt-6 mb-10 text-xs text-muted-foreground">
+          <p className="-mt-6 mb-10 text-sm text-muted-foreground">
             {projectsContent.syncedLabel}{' '}
             <time dateTime={syncedAt}>{new Date(syncedAt).toLocaleDateString('pt-BR')}</time>.
           </p>

@@ -80,7 +80,7 @@ export function TechBackdrop() {
       ref={ref}
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 h-full w-full transition-opacity duration-1000"
-      style={{ opacity: ready ? 1 : 0 }}
+      style={{ opacity: ready ? 0.4 : 0 }}
     />
   );
 }

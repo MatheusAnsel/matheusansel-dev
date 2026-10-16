@@ -25,10 +25,10 @@ export function MoreProjects() {
           {discovered.map((p, i) => {
             const id = `more-${p.id}`;
             return (
-              <Reveal as="li" key={p.repo} delay={i * 60} className="surface card-shadow flex flex-col rounded-lg p-6">
+              <Reveal as="li" key={p.repo} delay={i * 60} className="surface flex flex-col rounded-lg p-6">
                 <article id={`project-${p.id}`} aria-labelledby={id} className="flex h-full flex-col">
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                    <span className="mono rounded-md border border-signal/40 px-2 py-0.5 text-[0.6875rem] text-signal">{p.status}</span>
+                    <span className="text-sm font-medium text-signal">{p.status}</span>
                     {p.language && <span className="eyebrow">{p.language}</span>}
                   </div>
                   <h4 id={id} className="mt-3 text-xl font-semibold tracking-tight">{p.title}</h4>
