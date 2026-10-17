@@ -7,14 +7,16 @@
  * - Campo invalido/vazio no README? Descartado; o site usa o valor anterior.
  * - So reescreve o arquivo se algum dado extraido mudou (sem commits vazios).
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import {
-  buildDiscovered, buildEntry, isDiscoverable, parseReadme,
-  type DiscoveredProject, type RepoInfo, type SyncedProject,
+  buildDiscovered, buildEntry, imageInfo, isDiscoverable, MAX_IMAGE_BYTES, MAX_SHOTS, parseReadme, parseReadmeImages,
+  type DiscoveredProject, type RepoInfo, type SyncedProject, type SyncedShot,
 } from '../src/lib/readmeSync';
 import { discovery, syncSources } from '../src/content/sync';
 
 const OUT = new URL('../src/content/projects.synced.json', import.meta.url);
+const SHOTS_DIR = new URL('../public/synced/', import.meta.url);
 const API = 'https://api.github.com';
 
 interface SyncFile {
@@ -33,6 +35,40 @@ async function gh<T>(path: string, accept = 'application/vnd.github+json'): Prom
   const res = await fetch(`${API}${path}`, { headers: { ...headers, Accept: accept } });
   if (!res.ok) throw new Error(`${path} -> HTTP ${res.status}`);
   return (accept.includes('raw') ? await res.text() : await res.json()) as T;
+}
+
+/**
+ * Baixa as primeiras capturas de tela do README para public/synced e devolve o que o site usa.
+ * O tipo e as dimensoes vem do conteudo do arquivo (nada de confiar na extensao) e o nome leva um
+ * hash do conteudo: imagem trocada no repositorio vira arquivo novo, sem cache velho no navegador.
+ * [] = o README nao tem imagens do repositorio; undefined = falhou (mantem as anteriores).
+ */
+async function fetchShots(id: string, repo: string, md: string, title?: string): Promise<SyncedShot[] | undefined> {
+  const images = parseReadmeImages(md, title);
+  const shots: SyncedShot[] = [];
+  let failed = 0;
+  for (const img of images) {
+    if (shots.length >= MAX_SHOTS) break;
+    try {
+      const url = `https://raw.githubusercontent.com/${repo}/HEAD/${img.path.split('/').map(encodeURIComponent).join('/')}`;
+      const res = await fetch(url, { headers: { 'User-Agent': 'portfolio-sync' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes.length > MAX_IMAGE_BYTES) throw new Error(`${(bytes.length / 1e6).toFixed(1)} MB (maximo ${MAX_IMAGE_BYTES / 1e6} MB)`);
+      const info = imageInfo(bytes);
+      if (!info) throw new Error('nao e PNG, JPEG nem WebP valido');
+      const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 8);
+      const name = `${id}-${shots.length + 1}-${hash}.${info.ext}`;
+      mkdirSync(SHOTS_DIR, { recursive: true });
+      writeFileSync(new URL(name, SHOTS_DIR), bytes);
+      shots.push({ src: `/synced/${name}`, alt: img.alt, width: info.width, height: info.height });
+    } catch (e) {
+      failed++;
+      console.warn(`aviso: imagem ${img.path} de ${id}: ${(e as Error).message}`);
+    }
+  }
+  if (images.length && !shots.length && failed) return undefined;
+  return shots;
 }
 
 const previous: SyncFile = existsSync(OUT)
@@ -57,8 +93,11 @@ for (const src of syncSources) {
     ]);
     const parsed = parseReadme(md, repo.topics ?? []);
     const fresh = buildEntry(parsed, { homepage: repo.homepage, demo: src.demo, findings: src.findings, tests: src.tests });
+    const shots = await fetchShots(src.id, src.repo, md, parsed.title);
+    if (shots?.length) fresh.shots = shots;
     // Campos que nao vieram validos mantem o valor anterior.
     const merged = { ...previous.projects[src.id], ...fresh };
+    if (shots && !shots.length) delete merged.shots; // README sem imagens: nada a exibir
     next[src.id] = { ...merged, readme: meta.sha.slice(0, 7) };
     const missing = (['pitch', 'stack'] as const).filter((k) => !fresh[k]);
     console.log(`ok   ${src.id}${missing.length ? `  (aviso: sem ${missing.join(', ')} no README; mantido o anterior)` : ''}`);
@@ -93,7 +132,10 @@ try {
       ]);
       const entry = buildDiscovered(repo, md);
       if (entry) {
-        found.push({ ...entry, readme: meta.sha.slice(0, 7) });
+        const old = (previous.discovered ?? []).find((d) => d.repo === repo.full_name);
+        const shots = await fetchShots(entry.id, repo.full_name, md, entry.title);
+        const kept = shots ?? old?.shots;
+        found.push({ ...entry, ...(kept?.length ? { shots: kept } : {}), readme: meta.sha.slice(0, 7) });
         console.log(`novo ${repo.name}`);
       } else {
         console.log(`pula ${repo.name}  (README sem descricao suficiente)`);
@@ -118,6 +160,16 @@ const stripDiscovered = (d: DiscoveredProject[] = []) => JSON.stringify(d.map(({
 const changed =
   syncSources.some((s) => strip(next[s.id] ?? {}) !== strip(previous.projects[s.id] ?? {})) ||
   stripDiscovered(discovered) !== stripDiscovered(previous.discovered);
+// Remove capturas que nenhum projeto usa mais (imagem trocada ou projeto removido).
+function pruneShots() {
+  if (!existsSync(SHOTS_DIR)) return;
+  const used = new Set(
+    [...Object.values(next), ...discovered].flatMap((p) => (p.shots ?? []).map((sh) => sh.src.replace('/synced/', ''))),
+  );
+  for (const f of readdirSync(SHOTS_DIR)) if (!used.has(f)) rmSync(new URL(f, SHOTS_DIR));
+}
+pruneShots();
+
 if (!changed) {
   console.log('Nada mudou nos READMEs: arquivo mantido.');
 } else {

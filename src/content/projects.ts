@@ -9,6 +9,7 @@ import ecanbuyHome from '@/assets/projects/ecanbuy-home.webp';
 import ecanbuyProdutos from '@/assets/projects/ecanbuy-produtos.webp';
 import { synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
+import type { SyncedShot } from '@/lib/readmeSync';
 
 // Fonte: README de cada repositorio (e, para a Barbearia, que e privada, o LinkedIn e o
 // README do perfil). Ordem = prioridade pedida: Oficina, Syre, JotaJogaDBD, EcanBuy, Telecall, Barbearia.
@@ -227,9 +228,21 @@ const baseProjects: Project[] = [
 
 /**
  * Aplica por cima do texto escrito aqui o que foi sincronizado do README (descricao, tecnologias,
- * demo, achados e contagem de testes). Sem dado sincronizado, vale o que esta acima.
- * Arquitetura, pontos de engenharia, status e capturas continuam sendo editoriais.
+ * demo, achados, contagem de testes e capturas de tela). Sem dado sincronizado, vale o que esta acima.
+ * Arquitetura, pontos de engenharia e status continuam sendo editoriais.
+ *
+ * Capturas: se o README do repositorio trouxer imagens suficientes e com a orientacao do layout do
+ * projeto (duas em pe para mobile, duas deitadas para desktop, uma qualquer para single), elas
+ * substituem as de src/assets; senao ficam as de la.
  */
+export function shotsFor(p: Project, synced: SyncedShot[] = []): Shot[] | undefined {
+  const need = p.shotKind === 'single' ? 1 : 2;
+  const fits = (s: SyncedShot) =>
+    p.shotKind === 'mobile' ? s.height > s.width : p.shotKind === 'desktop' ? s.width >= s.height : true;
+  const usable = synced.filter(fits);
+  return usable.length >= need ? usable.slice(0, need) : p.shots;
+}
+
 function applySynced(p: Project): Project {
   const s = synced.projects[p.id];
   if (!s) return p;
@@ -240,6 +253,7 @@ function applySynced(p: Project): Project {
     stack: s.stack?.length ? s.stack : p.stack,
     demo: source?.demo === 'homepage' ? (s.demo ?? p.demo) : p.demo,
     findings: s.findings?.length ? s.findings : p.findings,
+    shots: shotsFor(p, s.shots),
     points:
       p.id === 'syre' && syncedTests
         ? p.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: testsPoint(syncedTests) } : pt))

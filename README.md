@@ -53,8 +53,14 @@ nada é publicado e o GitHub avisa por e-mail.
 - **Sincronizado:** descrição (primeiro parágrafo do README), tecnologias (badges, seção Stack/Tecnologias e
   tópicos, só nomes da lista `KNOWN_TECH`), link de demo (campo Website do repositório), tabela de achados do
   Telecall e contagem de testes do Syre ("N testes no total / Os X do backend / Os Y do frontend", só vale se a soma bater).
-- **Não sincronizado (editorial, em `src/content/projects.ts`):** arquitetura em camadas, pontos de engenharia,
-  status e capturas de tela. Se o README mudar muito, revise esses textos.
+- **Capturas de tela (sincronizadas):** as duas primeiras imagens do próprio repositório citadas no README
+  (Markdown ou `<img>`; PNG, JPEG ou WebP de até 1,5 MB; badges, SVG e imagens de outros sites são ignorados) são baixadas
+  para `public/synced/` e aparecem no cartão de "Mais projetos". O tipo e o tamanho vêm do conteúdo do arquivo, e o
+  nome leva um hash dele: imagem trocada no repositório vira arquivo novo e a antiga é apagada. Nos projetos em destaque
+  elas substituem as de `src/assets/projects` só quando há imagens suficientes e com a orientação do layout (duas em pé
+  para `mobile`, duas deitadas para `desktop`); senão ficam as de `src/assets`.
+- **Não sincronizado (editorial, em `src/content/projects.ts`):** arquitetura em camadas, pontos de engenharia e
+  status. Se o README mudar muito, revise esses textos.
 - **Proteções:** emojis são removidos, HTML não passa, campo inválido ou vazio é descartado e o site usa o valor
   anterior, e o Telecall nunca recebe demo (a demonstração na AWS saiu do ar). A Barbearia não é sincronizada
   porque o repositório não é público.

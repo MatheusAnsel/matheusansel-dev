@@ -52,7 +52,7 @@ describe('dados do portfolio', () => {
       (p.shots ?? []).forEach((s) => {
         expect(s.alt.length, p.title).toBeGreaterThan(10);
         expect(s.width && s.height, p.title).toBeTruthy();
-        expect(s.src, p.title).toMatch(/\.webp$/);
+        expect(s.src, p.title).toMatch(/\.(webp|png|jpe?g)$/);
       });
       if (p.shots?.length) expect(p.shotKind, p.title).toBeDefined();
     });

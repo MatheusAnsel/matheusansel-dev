@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-16T04:39:01.180Z",
+  "generatedAt": "2026-10-17T02:56:50.110Z",
   "projects": {
     "oficina": {
       "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
@@ -17,7 +17,21 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "f430796"
+      "readme": "f430796",
+      "shots": [
+        {
+          "src": "/synced/oficina-1-41c5b9c4.png",
+          "alt": "Dashboard da gestão no celular: faturamento do mês, veículos no pátio, serviços em andamento",
+          "width": 780,
+          "height": 1622
+        },
+        {
+          "src": "/synced/oficina-2-a320eb85.png",
+          "alt": "Lista de ordens de serviço no celular, com filtro por status e busca",
+          "width": 780,
+          "height": 1420
+        }
+      ]
     },
     "syre": {
       "pitch": "Sistema de controle financeiro full-stack — clientes, fornecedores, estoque, vendas e contas a receber, com autenticação JWT (refresh token e perfis de acesso) e API REST documentada em OpenAPI.",
@@ -115,28 +129,63 @@
         "PostgreSQL",
         "TypeScript"
       ],
-      "language": "HTML",
+      "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
+      "language": "TypeScript",
       "createdAt": "2026-10-06T02:06:22Z",
-      "readme": "a5d9ce3"
+      "shots": [
+        {
+          "src": "/synced/brasil-econ-dashboard-1-3ec5f06e.jpg",
+          "alt": "Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses",
+          "width": 1568,
+          "height": 698
+        },
+        {
+          "src": "/synced/brasil-econ-dashboard-2-cceeac63.jpg",
+          "alt": "Juro real e o início do gráfico de dólar e Selic",
+          "width": 1568,
+          "height": 698
+        }
+      ],
+      "readme": "bd7d560"
     },
     {
       "id": "itsm",
       "repo": "MatheusAnsel/ITSM",
       "title": "ITSM: Sistema de Gestão de Chamados e Ativos de TI",
-      "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de ativos (equipamentos) e medir o atendimento por SLA, com dashboard gerencial e trilha de auditoria.",
-      "status": "escopo completo",
+      "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de equipamentos e medir o atendimento por SLA, com painel gerencial e trilha de auditoria. É um projeto completo de ponta a ponta: API, banco, interface, testes automatizados, contêineres, pipeline de CI e publicação.",
+      "status": "Repositório público",
       "stack": [
-        "Docker",
-        "NestJS",
         "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "NestJS",
+        "Zod",
+        "Swagger/OpenAPI",
         "PostgreSQL",
         "Prisma",
-        "TypeScript"
+        "Docker",
+        "GitHub Actions",
+        "Vercel"
       ],
       "demo": "https://itsm-demo-six.vercel.app/",
       "language": "TypeScript",
       "createdAt": "2026-10-01T21:08:10Z",
-      "readme": "ce9674f"
+      "shots": [
+        {
+          "src": "/synced/itsm-1-4d1ba15f.png",
+          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/itsm-2-57cbd28b.png",
+          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "readme": "6df0b79"
     }
   ]
 }
