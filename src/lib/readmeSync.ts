@@ -14,8 +14,17 @@ export interface SyncedFinding {
   after: string;
 }
 
+/** Captura de tela baixada do README e guardada em public/synced (ver scripts/sync-projects.ts). */
+export interface SyncedShot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface SyncedProject {
   pitch?: string;
+  shots?: SyncedShot[];
   stack?: string[];
   demo?: string;
   findings?: SyncedFinding[];
@@ -210,6 +219,116 @@ export function buildEntry(
 }
 
 // ---------------------------------------------------------------------------
+// Capturas de tela do README
+// ---------------------------------------------------------------------------
+
+/** Quantas capturas guardamos por projeto e o tamanho maximo de cada arquivo. */
+export const MAX_SHOTS = 2;
+export const MAX_IMAGE_BYTES = 1_500_000;
+
+export interface ReadmeImage {
+  /** caminho dentro do repositorio, sem "./" nem "/" inicial */
+  path: string;
+  alt: string;
+}
+
+const IMAGE_EXT = /\.(png|jpe?g|webp)$/i;
+
+/** Caminho relativo seguro dentro do repo, ou undefined (URL externa, "..", extensao nao aceita). */
+export function repoImagePath(raw: string): string | undefined {
+  let p = raw.trim().replace(/^<|>$/g, '').split(/[?#]/)[0];
+  if (!p || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(p)) return undefined; // http(s):, data:, //host
+  p = p.replace(/^\.?\//, '').replace(/^\/+/, '');
+  if (p.split('/').some((seg) => seg === '..' || seg === '')) return undefined;
+  return IMAGE_EXT.test(p) ? p : undefined;
+}
+
+/** Texto alternativo da captura: o do README se for descritivo; senao, junta o nome do projeto. */
+export function shotAlt(alt: string, title?: string): string {
+  const base = title ? `Captura de tela de ${title}` : 'Captura de tela do projeto';
+  if (alt.length >= 20) return capText(alt, 140);
+  return capText(alt ? `${base}: ${alt}` : base, 140);
+}
+
+/**
+ * Imagens do proprio repositorio citadas no README (Markdown e <img>), na ordem em que aparecem.
+ * Badges e imagens de outros sites sao ignorados: so entra arquivo versionado no repositorio.
+ */
+export function parseReadmeImages(md: string, title?: string): ReadmeImage[] {
+  const text = md.replace(/\r\n?/g, '\n');
+  const found: { at: number; path: string; alt: string }[] = [];
+  for (const m of text.matchAll(/!\[([^\]]*)\]\(\s*(<[^>]+>|[^)\s]+)[^)]*\)/g)) {
+    found.push({ at: m.index ?? 0, path: m[2], alt: m[1] });
+  }
+  for (const m of text.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    const src = tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (!src) continue;
+    found.push({ at: m.index ?? 0, path: src, alt: tag.match(/\balt\s*=\s*["']([^"']*)["']/i)?.[1] ?? '' });
+  }
+  const seen = new Set<string>();
+  const out: ReadmeImage[] = [];
+  for (const f of found.sort((a, b) => a.at - b.at)) {
+    const path = repoImagePath(f.path);
+    if (!path || seen.has(path)) continue;
+    seen.add(path);
+    out.push({ path, alt: shotAlt(cleanText(f.alt), title) });
+  }
+  return out;
+}
+
+export interface ImageInfo {
+  ext: 'png' | 'jpg' | 'webp';
+  width: number;
+  height: number;
+}
+
+const be16 = (b: Uint8Array, i: number) => (b[i] << 8) | b[i + 1];
+const be32 = (b: Uint8Array, i: number) => ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0;
+const le16 = (b: Uint8Array, i: number) => b[i] | (b[i + 1] << 8);
+const tag = (b: Uint8Array, i: number) => String.fromCharCode(b[i], b[i + 1], b[i + 2], b[i + 3]);
+
+/**
+ * Tipo e dimensoes reais de PNG, JPEG e WebP, lidos do proprio arquivo (nao da extensao).
+ * Devolve undefined se o conteudo nao for uma dessas imagens ou tiver dimensoes absurdas.
+ */
+export function imageInfo(b: Uint8Array): ImageInfo | undefined {
+  let info: ImageInfo | undefined;
+  if (b.length > 24 && b[0] === 0x89 && tag(b, 1) === 'PNG\r') {
+    info = { ext: 'png', width: be32(b, 16), height: be32(b, 20) };
+  } else if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i + 9 < b.length; ) {
+      if (b[i] !== 0xff) break;
+      const marker = b[i + 1];
+      if (marker === 0xff) { i++; continue; }
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+        info = { ext: 'jpg', height: be16(b, i + 5), width: be16(b, i + 7) };
+        break;
+      }
+      i += 2 + be16(b, i + 2);
+    }
+  } else if (b.length > 30 && tag(b, 0) === 'RIFF' && tag(b, 8) === 'WEBP') {
+    const kind = tag(b, 12);
+    if (kind === 'VP8 ') info = { ext: 'webp', width: le16(b, 26) & 0x3fff, height: le16(b, 28) & 0x3fff };
+    else if (kind === 'VP8L') {
+      info = {
+        ext: 'webp',
+        width: 1 + (((b[22] & 0x3f) << 8) | b[21]),
+        height: 1 + (((b[24] & 0x0f) << 10) | (b[23] << 2) | ((b[22] & 0xc0) >> 6)),
+      };
+    } else if (kind === 'VP8X') {
+      info = {
+        ext: 'webp',
+        width: 1 + (b[24] | (b[25] << 8) | (b[26] << 16)),
+        height: 1 + (b[27] | (b[28] << 8) | (b[29] << 16)),
+      };
+    }
+  }
+  if (!info || info.width < 1 || info.height < 1 || info.width > 8000 || info.height > 8000) return undefined;
+  return info;
+}
+
+// ---------------------------------------------------------------------------
 // Descoberta automatica de repositorios publicos novos
 // ---------------------------------------------------------------------------
 
@@ -244,6 +363,7 @@ export interface DiscoveredProject {
   status: string;
   stack: string[];
   demo?: string;
+  shots?: SyncedShot[];
   language?: string;
   createdAt: string;
   readme?: string;

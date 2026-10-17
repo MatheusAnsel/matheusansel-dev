@@ -27,6 +27,17 @@ export function MoreProjects() {
             return (
               <Reveal as="li" key={p.repo} delay={i * 60} className="surface flex flex-col rounded-lg p-6">
                 <article id={`project-${p.id}`} aria-labelledby={id} className="flex h-full flex-col">
+                  {p.shots?.[0] && (
+                    <img
+                      src={p.shots[0].src}
+                      alt={p.shots[0].alt}
+                      width={p.shots[0].width}
+                      height={p.shots[0].height}
+                      loading="lazy"
+                      decoding="async"
+                      className="mb-5 aspect-[16/10] w-full rounded-md border border-border bg-card object-cover object-top"
+                    />
+                  )}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="text-sm font-medium text-signal">{p.status}</span>
                     {p.language && <span className="eyebrow">{p.language}</span>}
