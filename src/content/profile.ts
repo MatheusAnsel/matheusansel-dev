@@ -7,14 +7,13 @@ export const developerInfo = {
   fullName: 'Matheus de Almeida Ansel',
   firstName: 'Matheus',
   lastName: 'Ansel',
-  role: 'Desenvolvedor Full Stack',
+  role: 'Desenvolvedor Backend e Full Stack Júnior',
   stackLine: ['Node.js', 'TypeScript', 'React', 'PostgreSQL'],
-  heroIntro:
-    'Faço aplicações web do banco de dados à interface, com API REST autenticada, código em camadas e testes. Sou tecnólogo em Análise e Desenvolvimento de Sistemas e trabalho de forma autônoma desde 2024.',
+  heroIntro: 'Construo sistemas web completos, com APIs seguras, testes automatizados e código em camadas.',
   location: 'Rio de Janeiro, RJ, Brasil (aberto a remoto)',
   email: 'contato.matheusansel@gmail.com',
   phone: '+55 (21) 98691-9858',
-  availability: 'Busco minha primeira posição formal: Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior',
+  availability: 'Disponível para vagas de Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior',
   cvUrl: '/cv-matheus-ansel.pdf',
   cvEnUrl: '/cv-matheus-ansel-en.pdf',
   socials: {
@@ -25,12 +24,12 @@ export const developerInfo = {
   },
 };
 
+// "Sobre mim" do README do perfil.
 export const aboutBullets: string[] = [
-  'Trabalho com Node.js, TypeScript, React e PostgreSQL. Já entreguei sites e sistemas para uma oficina mecânica, uma barbearia e um criador de conteúdo.',
-  'Sou desenvolvedor autônomo desde 2024 e faço suporte técnico de TI desde 2019.',
-  'No Telecall, um projeto acadêmico em PHP, corrigi SQL Injection, senhas em texto puro, IDOR e falhas de sessão.',
-  'Galactic Problem Solver no NASA International Space Apps Challenge de 2024.',
-  'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês avançado.',
+  'Desenvolvedor full stack, do banco de dados à interface.',
+  'Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019, com atendimento a usuários e diagnóstico e conserto de computadores, notebooks, impressoras e periféricos.',
+  'Reconhecido como Galactic Problem Solver no NASA International Space Apps Challenge 2024.',
+  'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês técnico intermediário.',
 ];
 
 /** Como trabalho: so o que os READMEs dos projetos comprovam, mais a posicao sobre IA. */
@@ -67,7 +66,7 @@ export const experience: Experience[] = [
     title: 'Suporte técnico de TI (autônomo)',
     period: '2019 – atual',
     description: 'Atendimento prático de manutenção e diagnóstico.',
-    items: ['Manutenção, montagem e diagnóstico de hardware e software', 'Instalação e configuração de equipamentos'],
+    items: ['Atendimento a usuários', 'Diagnóstico e conserto de computadores, notebooks, impressoras e periféricos'],
   },
   {
     title: 'Comércio digital (autônomo)',
@@ -93,7 +92,7 @@ export interface TimelineStep {
 export const timeline: TimelineStep[] = [
   { year: '2019', title: 'Suporte técnico de TI', text: 'Manutenção, montagem e diagnóstico de hardware e software. Início do comércio digital autônomo.' },
   { year: '2022–2024', title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', text: 'UNISUAM. Em 2024, Galactic Problem Solver no NASA International Space Apps Challenge.' },
-  { year: '2024+', title: 'Desenvolvimento web autônomo', text: 'Sistemas completos para clientes reais: oficina mecânica, barbearia e criador de conteúdo, além de projetos próprios como o Syre.' },
+  { year: '2024+', title: 'Desenvolvimento web autônomo', text: 'Sistemas completos para clientes reais: oficina mecânica, barbearia e criador de conteúdo, além de projetos próprios como o Syre, o ITSM e o brasil-econ-dashboard.' },
   { year: '2026', title: 'Busca pela primeira posição formal', text: 'Foco em Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior.' },
 ];
 
@@ -106,8 +105,4 @@ export interface Certification {
 export const certifications: Certification[] = [
   { title: 'Galactic Problem Solver', issuer: 'NASA International Space Apps Challenge', year: '2024' },
   { title: 'Fundamentos de Programação com C# e .NET', issuer: 'Udemy', year: '2026' },
-  { title: 'Desenvolvimento de Software para Internet (Back-end e Front-end)', issuer: 'UNISUAM' },
-  { title: 'Infraestrutura e Arquiteturas para Suporte às Aplicações', issuer: 'UNISUAM' },
-  { title: 'Desenvolvimento de Aplicativos Mobile', issuer: 'UNISUAM' },
-  { title: 'Gerência de Projetos de Software', issuer: 'UNISUAM' },
 ];

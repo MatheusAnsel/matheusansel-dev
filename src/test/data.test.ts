@@ -11,7 +11,7 @@ const root = resolve(__dirname, '../..');
 
 // Repositorios publicos da conta no GitHub. Se um projeto apontar para outro nome,
 // o link publicado no portfolio quebra (404) para quem visita.
-const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'streamer-landing-page', 'Ecanbuy', 'ConnectCall'];
+const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'ITSM', 'brasil-econ-dashboard', 'streamer-landing-page', 'Ecanbuy', 'ConnectCall'];
 
 describe('dados do portfolio', () => {
   it('e-mail e links sociais sao validos', () => {
@@ -32,8 +32,8 @@ describe('dados do portfolio', () => {
     });
   });
 
-  it('projetos seguem a ordem de prioridade pedida', () => {
-    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'jotajogadbd', 'ecanbuy', 'telecall', 'barbearia']);
+  it('projetos seguem a ordem da vitrine do perfil do GitHub e os de fora dela vem depois', () => {
+    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'ecanbuy', 'jotajogadbd', 'telecall', 'barbearia']);
   });
 
   it('demos usam https, ids e titulos nao se repetem e cada projeto traz arquitetura ou achados', () => {
@@ -155,7 +155,7 @@ describe('coerencia com LinkedIn e GitHub', () => {
   });
 
   it('o cargo do hero e o mesmo do perfil do GitHub', () => {
-    expect(developerInfo.role).toBe('Desenvolvedor Full Stack');
+    expect(developerInfo.role).toBe('Desenvolvedor Backend e Full Stack Júnior');
     expect(developerInfo.stackLine).toEqual(['Node.js', 'TypeScript', 'React', 'PostgreSQL']);
   });
 

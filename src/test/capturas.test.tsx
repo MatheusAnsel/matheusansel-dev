@@ -143,6 +143,7 @@ describe('Mais projetos com captura', () => {
       synced: { generatedAt: '', projects: {} },
       syncedTests: undefined,
       testsPoint: () => '',
+      profileFeatured: [],
       discovered: [
         {
           id: 'novo', repo: 'MatheusAnsel/novo', title: 'Novo', pitch: 'Um projeto novo com descricao suficiente para aparecer.',

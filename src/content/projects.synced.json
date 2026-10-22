@@ -168,6 +168,60 @@
           "height": 900
         }
       ]
+    },
+    "itsm": {
+      "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de equipamentos e medir o atendimento por SLA, com painel gerencial e trilha de auditoria. É um projeto completo de ponta a ponta: API, banco, interface, testes automatizados, contêineres, pipeline de CI e publicação.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "NestJS",
+        "Zod",
+        "Swagger/OpenAPI",
+        "PostgreSQL",
+        "Prisma",
+        "Docker",
+        "GitHub Actions",
+        "Vercel"
+      ],
+      "demo": "https://itsm-demo-six.vercel.app/",
+      "shots": [
+        {
+          "src": "/synced/itsm-1-4d1ba15f.png",
+          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/itsm-2-57cbd28b.png",
+          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    "brasil-econ": {
+      "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
+      "stack": [
+        "Docker",
+        "Swagger/OpenAPI"
+      ],
+      "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
+      "shots": [
+        {
+          "src": "/synced/brasil-econ-dashboard-1-3ec5f06e.jpg",
+          "alt": "Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses",
+          "width": 1568,
+          "height": 698
+        },
+        {
+          "src": "/synced/brasil-econ-dashboard-2-cceeac63.jpg",
+          "alt": "Juro real e o início do gráfico de dólar e Selic",
+          "width": 1568,
+          "height": 698
+        }
+      ]
     }
   },
   "discovered": [
@@ -202,78 +256,120 @@
         }
       ],
       "readme": "2f8b576"
-    },
-    {
-      "id": "brasil-econ-dashboard",
-      "repo": "MatheusAnsel/brasil-econ-dashboard",
-      "title": "brasil-econ-dashboard",
-      "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
-      "status": "Repositório público",
-      "stack": [
-        "Docker",
-        "Swagger/OpenAPI",
-        "Next.js",
-        "Node.js",
-        "PostgreSQL",
-        "TypeScript"
-      ],
-      "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
-      "language": "TypeScript",
-      "createdAt": "2026-10-06T02:06:22Z",
-      "shots": [
-        {
-          "src": "/synced/brasil-econ-dashboard-1-3ec5f06e.jpg",
-          "alt": "Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses",
-          "width": 1568,
-          "height": 698
-        },
-        {
-          "src": "/synced/brasil-econ-dashboard-2-cceeac63.jpg",
-          "alt": "Juro real e o início do gráfico de dólar e Selic",
-          "width": 1568,
-          "height": 698
-        }
-      ],
-      "readme": "0c04eca"
-    },
-    {
-      "id": "itsm",
-      "repo": "MatheusAnsel/ITSM",
-      "title": "ITSM: Sistema de Gestão de Chamados e Ativos de TI",
-      "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de equipamentos e medir o atendimento por SLA, com painel gerencial e trilha de auditoria. É um projeto completo de ponta a ponta: API, banco, interface, testes automatizados, contêineres, pipeline de CI e publicação.",
-      "status": "Repositório público",
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "NestJS",
-        "Zod",
-        "Swagger/OpenAPI",
-        "PostgreSQL",
-        "Prisma",
-        "Docker",
-        "GitHub Actions",
-        "Vercel"
-      ],
-      "demo": "https://itsm-demo-six.vercel.app/",
-      "language": "TypeScript",
-      "createdAt": "2026-10-01T21:08:10Z",
-      "shots": [
-        {
-          "src": "/synced/itsm-1-4d1ba15f.png",
-          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel",
-          "width": 1440,
-          "height": 900
-        },
-        {
-          "src": "/synced/itsm-2-57cbd28b.png",
-          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados",
-          "width": 1440,
-          "height": 900
-        }
-      ],
-      "readme": "6df0b79"
     }
-  ]
+  ],
+  "profile": {
+    "featured": [
+      {
+        "repo": "MatheusAnsel/Sistema-para-oficina",
+        "title": "Sistema para Oficina Mecânica",
+        "pitch": "Cliente real, em produção. Orçamento automatizado pelo WhatsApp Cloud API e gestão de ordens de serviço, clientes e veículos, com Row Level Security, testes e CI.",
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "PostgreSQL",
+          "Redis"
+        ],
+        "demo": "https://parada799.vercel.app/",
+        "cover": {
+          "src": "/synced/perfil-oficina-1-16df6c5f.jpg",
+          "alt": "Site da oficina com o botão de orçamento pelo WhatsApp",
+          "width": 800,
+          "height": 500
+        }
+      },
+      {
+        "repo": "MatheusAnsel/syre",
+        "title": "Syre",
+        "pitch": "Controle financeiro com clientes, fornecedores, estoque, vendas e contas a receber. Mais de 250 testes automatizados, refresh token rotativo, perfis de acesso e API em OpenAPI.",
+        "stack": [
+          "React",
+          "Node.js",
+          "Express",
+          "PostgreSQL"
+        ],
+        "demo": "https://syre-six.vercel.app/",
+        "cover": {
+          "src": "/synced/perfil-syre-1-e36531da.jpg",
+          "alt": "Dashboard do Syre com vendas dos últimos 6 meses",
+          "width": 800,
+          "height": 500
+        }
+      },
+      {
+        "repo": "MatheusAnsel/ITSM",
+        "title": "ITSM",
+        "pitch": "Service desk com chamados, SLA e fechamento automático, ativos de TI e trilha de auditoria. Testes unitários, de integração contra PostgreSQL real e no navegador (Playwright).",
+        "stack": [
+          "NestJS",
+          "Prisma",
+          "PostgreSQL",
+          "Next.js",
+          "Docker"
+        ],
+        "demo": "https://itsm-demo-six.vercel.app/",
+        "cover": {
+          "src": "/synced/perfil-itsm-1-580d9b36.jpg",
+          "alt": "Painel gerencial do ITSM com SLA e volume de chamados",
+          "width": 800,
+          "height": 500
+        }
+      },
+      {
+        "repo": "MatheusAnsel/brasil-econ-dashboard",
+        "title": "brasil-econ-dashboard",
+        "pitch": "Dados reais do Banco Central: ETL agendado e idempotente, API com cache em Redis e OpenAPI, análise de Selic, inflação e juro real. 87 testes contra PostgreSQL e Redis reais.",
+        "stack": [
+          "Node.js",
+          "TypeScript",
+          "PostgreSQL",
+          "Redis",
+          "Next.js"
+        ],
+        "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
+        "cover": {
+          "src": "/synced/perfil-brasil-econ-1-af733a4a.jpg",
+          "alt": "Dashboard com Selic, IPCA e juro real",
+          "width": 800,
+          "height": 500
+        }
+      },
+      {
+        "repo": "MatheusAnsel/Ecanbuy",
+        "title": "Ecanbuy",
+        "pitch": "Loja de dropshipping headless integrada à Shopify Storefront API, com catálogo, carrinho, cupons e checkout.",
+        "stack": [
+          "Next.js",
+          "React",
+          "TypeScript",
+          "GraphQL"
+        ],
+        "demo": "https://ecanbuy.vercel.app/",
+        "cover": {
+          "src": "/synced/perfil-ecanbuy-1-532b847f.jpg",
+          "alt": "Página inicial da loja Ecanbuy",
+          "width": 800,
+          "height": 500
+        }
+      },
+      {
+        "repo": "MatheusAnsel/streamer-landing-page",
+        "title": "JotaJogaDBD",
+        "pitch": "Entregue a um criador de conteúdo real, em colaboração com Marina Barbs. Landing page com o conteúdo editável isolado em arquivos de configuração.",
+        "stack": [
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS"
+        ],
+        "demo": "https://streamer-landing-page-sigma.vercel.app/",
+        "cover": {
+          "src": "/synced/perfil-jotajogadbd-1-93b02209.jpg",
+          "alt": "Página inicial do site do JotaJogaDBD",
+          "width": 800,
+          "height": 500
+        }
+      }
+    ]
+  }
 }

@@ -23,10 +23,10 @@ export const stackLayers: StackLayer[] = [
     label: 'Frontend',
     caption: 'Interfaces responsivas, tipadas e acessíveis',
     nodes: [
-      { id: 'react', label: 'React', usedIn: ['oficina', 'syre', 'jotajogadbd', 'ecanbuy', 'barbearia'] },
-      { id: 'nextjs', label: 'Next.js', usedIn: ['oficina', 'jotajogadbd', 'ecanbuy', 'barbearia'], note: 'App Router, Server Components e Server Actions' },
-      { id: 'typescript', label: 'TypeScript', usedIn: ['oficina', 'syre', 'jotajogadbd', 'ecanbuy', 'barbearia'] },
-      { id: 'tailwind', label: 'Tailwind CSS', usedIn: ['jotajogadbd', 'ecanbuy', 'barbearia'] },
+      { id: 'react', label: 'React', usedIn: ['oficina', 'syre', 'itsm', 'jotajogadbd', 'ecanbuy', 'barbearia'] },
+      { id: 'nextjs', label: 'Next.js', usedIn: ['oficina', 'itsm', 'brasil-econ', 'jotajogadbd', 'ecanbuy', 'barbearia'], note: 'App Router, Server Components e Server Actions' },
+      { id: 'typescript', label: 'TypeScript', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd', 'ecanbuy', 'barbearia'] },
+      { id: 'tailwind', label: 'Tailwind CSS', usedIn: ['itsm', 'jotajogadbd', 'ecanbuy', 'barbearia'] },
       { id: 'framer', label: 'Framer Motion', usedIn: ['jotajogadbd', 'barbearia'] },
     ],
   },
@@ -35,11 +35,13 @@ export const stackLayers: StackLayer[] = [
     label: 'APIs',
     caption: 'Back-end em camadas, com contrato claro',
     nodes: [
-      { id: 'node', label: 'Node.js', usedIn: ['oficina', 'syre', 'barbearia'] },
+      { id: 'node', label: 'Node.js', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'barbearia'] },
       { id: 'express', label: 'Express', usedIn: ['syre', 'barbearia'] },
-      { id: 'rest', label: 'APIs REST', usedIn: ['syre', 'barbearia'] },
-      { id: 'jwt', label: 'JWT', usedIn: ['oficina', 'syre', 'barbearia'] },
-      { id: 'zod', label: 'Zod', usedIn: ['barbearia'] },
+      { id: 'nestjs', label: 'NestJS', usedIn: ['itsm'], note: 'Módulos com controller, service, DTOs e repositório' },
+      { id: 'rest', label: 'APIs REST', usedIn: ['syre', 'itsm', 'brasil-econ', 'barbearia'] },
+      { id: 'openapi', label: 'OpenAPI', usedIn: ['syre', 'itsm', 'brasil-econ'], note: 'Documentação com Swagger UI' },
+      { id: 'jwt', label: 'JWT', usedIn: ['oficina', 'syre', 'itsm', 'barbearia'], note: 'Refresh token rotativo no Syre e no ITSM' },
+      { id: 'zod', label: 'Zod', usedIn: ['itsm', 'brasil-econ', 'barbearia'] },
       { id: 'clean', label: 'Clean Architecture', usedIn: ['barbearia'], note: 'Com Repository Pattern' },
     ],
   },
@@ -48,12 +50,12 @@ export const stackLayers: StackLayer[] = [
     label: 'Dados',
     caption: 'Modelagem relacional, regras no banco e migrações',
     nodes: [
-      { id: 'postgres', label: 'PostgreSQL', usedIn: ['oficina', 'syre', 'barbearia'] },
+      { id: 'postgres', label: 'PostgreSQL', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'barbearia'] },
       { id: 'mysql', label: 'MySQL', usedIn: ['telecall'] },
-      { id: 'prisma', label: 'Prisma', usedIn: ['barbearia'], note: 'Também no ITSM, projeto em desenvolvimento' },
+      { id: 'prisma', label: 'Prisma', usedIn: ['itsm', 'barbearia'] },
       { id: 'triggers', label: 'Triggers', usedIn: ['syre'] },
-      { id: 'migrations', label: 'Migrations', usedIn: ['oficina', 'syre'] },
-      { id: 'redis', label: 'Redis', usedIn: ['oficina'], note: 'Upstash, para a conversa do bot' },
+      { id: 'migrations', label: 'Migrations', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ'] },
+      { id: 'redis', label: 'Redis', usedIn: ['oficina', 'brasil-econ'], note: 'Estado da conversa do bot na Oficina e cache versionado no brasil-econ-dashboard' },
     ],
   },
   {
@@ -62,9 +64,9 @@ export const stackLayers: StackLayer[] = [
     caption: 'Camadas de proteção, da borda ao banco',
     nodes: [
       { id: 'bcrypt', label: 'bcrypt', usedIn: ['oficina', 'syre', 'telecall'] },
-      { id: 'helmet', label: 'Helmet', usedIn: ['syre'] },
-      { id: 'cors', label: 'CORS', usedIn: ['syre'] },
-      { id: 'ratelimit', label: 'Rate limiting', usedIn: ['syre'] },
+      { id: 'helmet', label: 'Helmet', usedIn: ['syre', 'itsm', 'brasil-econ'] },
+      { id: 'cors', label: 'CORS', usedIn: ['syre', 'brasil-econ'] },
+      { id: 'ratelimit', label: 'Rate limiting', usedIn: ['syre', 'itsm', 'brasil-econ'] },
       { id: 'rls', label: 'RLS', usedIn: ['oficina'], note: 'Row Level Security no PostgreSQL' },
       { id: 'hmac', label: 'HMAC', usedIn: ['oficina'], note: 'Validação de webhook' },
       { id: 'sqli', label: 'SQL Injection', usedIn: ['telecall'], note: 'Prevenção com prepared statements' },
@@ -76,12 +78,12 @@ export const stackLayers: StackLayer[] = [
     label: 'Infraestrutura',
     caption: 'Do commit ao deploy',
     nodes: [
-      { id: 'docker', label: 'Docker', usedIn: ['barbearia'] },
-      { id: 'compose', label: 'Docker Compose', usedIn: ['barbearia'] },
-      { id: 'actions', label: 'GitHub Actions', usedIn: ['oficina', 'syre'] },
-      { id: 'vercel', label: 'Vercel', usedIn: ['oficina', 'syre', 'jotajogadbd', 'ecanbuy'] },
-      { id: 'render', label: 'Render', usedIn: ['syre'] },
-      { id: 'supabase', label: 'Supabase', usedIn: ['oficina', 'syre'] },
+      { id: 'docker', label: 'Docker', usedIn: ['itsm', 'brasil-econ', 'barbearia'] },
+      { id: 'compose', label: 'Docker Compose', usedIn: ['itsm', 'brasil-econ', 'barbearia'] },
+      { id: 'actions', label: 'GitHub Actions', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ'] },
+      { id: 'vercel', label: 'Vercel', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd', 'ecanbuy'] },
+      { id: 'render', label: 'Render', usedIn: ['syre', 'itsm', 'brasil-econ'] },
+      { id: 'supabase', label: 'Supabase', usedIn: ['oficina', 'syre', 'brasil-econ'] },
       { id: 'aws', label: 'AWS (fundamentos)', usedIn: ['telecall'], note: 'EC2 e Apache na demonstração do Telecall' },
     ],
   },
@@ -96,13 +98,13 @@ export const stackRelations: [string, string][] = [
   ['clean', 'prisma'], ['prisma', 'postgres'], ['postgres', 'triggers'], ['postgres', 'migrations'], ['postgres', 'rls'],
   ['postgres', 'supabase'], ['mysql', 'sqli'], ['mysql', 'idor'], ['nextjs', 'redis'],
   ['docker', 'compose'], ['actions', 'vercel'], ['actions', 'postgres'], ['mysql', 'aws'],
+  ['node', 'nestjs'], ['nestjs', 'prisma'], ['nestjs', 'openapi'], ['nestjs', 'jwt'], ['nestjs', 'helmet'],
+  ['zod', 'openapi'], ['node', 'redis'], ['actions', 'docker'],
 ];
 
 export const studying = {
   label: 'Em estudo',
   items: [
-    { label: 'NestJS', note: 'Aplicado no ITSM, projeto em desenvolvimento' },
-    { label: 'Swagger/OpenAPI', note: 'Documentação de API' },
     { label: 'RabbitMQ', note: 'Mensageria' },
   ],
 };
@@ -176,12 +178,14 @@ export interface QualityTool {
 }
 
 export const qualityTools: QualityTool[] = [
-  { name: 'Vitest', what: 'Testes unitários e de integração', where: 'Syre e este portfólio' },
-  { name: 'Supertest', what: 'Testes HTTP da API', where: 'Syre' },
+  { name: 'Vitest', what: 'Testes unitários e de integração', where: 'Syre, brasil-econ-dashboard e este portfólio' },
+  { name: 'Jest', what: 'Testes unitários e de serviço da API', where: 'ITSM' },
+  { name: 'Supertest', what: 'Testes HTTP da API', where: 'Syre e ITSM' },
+  { name: 'Playwright', what: 'Fluxos completos testados num navegador real', where: 'ITSM' },
   { name: 'React Testing Library', what: 'Interface testada como o usuário usa', where: 'Syre e este portfólio' },
   { name: 'node:test', what: 'Runner nativo do Node, sem framework externo', where: 'Oficina' },
-  { name: 'PostgreSQL real nos testes', what: 'Triggers, transações e restrições verificados no banco, não simulados', where: 'Syre' },
-  { name: 'GitHub Actions', what: 'Tipos, testes e build a cada push e pull request', where: 'Syre e Oficina' },
+  { name: 'PostgreSQL real nos testes', what: 'SQL, triggers, transações e restrições verificados no banco, não simulados', where: 'Syre, ITSM e brasil-econ-dashboard' },
+  { name: 'GitHub Actions', what: 'Tipos, testes e build a cada push e pull request', where: 'Syre, Oficina, ITSM e brasil-econ-dashboard' },
 ];
 
 export const ciSteps = ['Push', 'Tipos', 'Testes', 'Build'];

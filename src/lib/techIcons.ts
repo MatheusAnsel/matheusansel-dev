@@ -49,6 +49,7 @@ export const techIcons: Record<string, TechIcon> = {
   'Vitest': { Icon: SiVitest, color: '#6E9F18' },
   'NestJS': { Icon: SiNestjs, color: '#E0234E' },
   'Swagger/OpenAPI': { Icon: SiSwagger, color: '#85EA2D' },
+  'OpenAPI': { Icon: SiSwagger, color: '#85EA2D' },
   'Redis': { Icon: SiRedis, color: '#DC382D' },
   'RabbitMQ': { Icon: SiRabbitmq, color: '#FF6600' },
 };

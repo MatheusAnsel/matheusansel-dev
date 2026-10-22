@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildEntry, capText, cleanText, extractStack, KNOWN_TECH, normalizeDemo, parseReadme, parseTests } from '@/lib/readmeSync';
+import { buildEntry, capText, cleanText, extractStack, KNOWN_TECH, normalizeDemo, parseProfileFeatured, parseReadme, parseTests } from '@/lib/readmeSync';
 import { synced } from '@/content/synced';
 import { projects, syncSources } from '@/content';
 
@@ -268,5 +268,68 @@ describe('repositorios descobertos publicados (projects.synced.json)', () => {
       d.stack.forEach((t) => expect(KNOWN_TECH.map(([n]) => n), `${d.repo}: ${t}`).toContain(t));
     });
     expect(discovered.length).toBeLessThanOrEqual(discovery.max);
+  });
+});
+
+describe('README do perfil: Projetos em destaque', () => {
+  const PERFIL = `# Fulano
+
+## Projetos em destaque
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://demo.vercel.app"><img src="assets/projetos/a.jpg" alt="Tela inicial do projeto A" width="100%"></a>
+<h3>Projeto A</h3>
+<b>Cliente real, em produção.</b> Gestão de pedidos com <code>RLS</code> e testes automatizados.
+<br><br>
+<sub>Next.js 15 · TypeScript · PostgreSQL · GraphQL</sub>
+<br><br>
+<a href="https://demo.vercel.app"><img src="https://img.shields.io/badge/Demo-2ea44f" alt="Demo"></a>
+<a href="https://github.com/Fulano/projeto-a"><img src="https://img.shields.io/badge/Codigo-24292f" alt="Código"></a>
+</td>
+<td>
+<h3>Sem link de codigo</h3>
+Descrição longa o bastante para passar do mínimo de caracteres.
+</td>
+<td>
+<a href="https://github.com/Fulano/projeto-b">x</a>
+<h3>Projeto B</h3>
+API de agendamento multi-tenant com documentação OpenAPI.
+</td>
+</tr>
+</table>
+
+## Sobre mim
+
+<table><tr><td><h3>Nao e projeto</h3>Texto fora da secao. <a href="https://github.com/Fulano/c">c</a></td></tr></table>
+`;
+
+  it('le os cartoes na ordem, so dentro da secao, e descarta os sem link de codigo', () => {
+    const f = parseProfileFeatured(PERFIL);
+    expect(f.map((x) => x.repo)).toEqual(['Fulano/projeto-a', 'Fulano/projeto-b']);
+    expect(f[0]).toEqual({
+      repo: 'Fulano/projeto-a',
+      title: 'Projeto A',
+      pitch: 'Cliente real, em produção. Gestão de pedidos com RLS e testes automatizados.',
+      stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'GraphQL'],
+      demo: 'https://demo.vercel.app/',
+      cover: { path: 'assets/projetos/a.jpg', alt: 'Tela inicial do projeto A' },
+    });
+    expect(f[1].demo).toBeUndefined();
+    expect(f[1].cover).toBeUndefined();
+  });
+
+  it('README sem a secao nao gera destaques', () => {
+    expect(parseProfileFeatured('# Fulano\n\nTexto.')).toEqual([]);
+  });
+
+  it('os dados sincronizados do perfil apontam para repositorios curados e definem a ordem do site', () => {
+    const featured = synced.profile?.featured ?? [];
+    expect(featured.length).toBeGreaterThan(0);
+    featured.forEach((f) => expect(syncSources.some((s) => s.repo.toLowerCase() === f.repo.toLowerCase()), f.repo).toBe(true));
+    const ids = featured.map((f) => syncSources.find((s) => s.repo.toLowerCase() === f.repo.toLowerCase())!.id);
+    expect(projects.slice(0, ids.length).map((p) => p.id)).toEqual(ids);
+    featured.forEach((f) => expect(projects.find((p) => p.title === f.title)?.pitch).toBe(f.pitch));
   });
 });

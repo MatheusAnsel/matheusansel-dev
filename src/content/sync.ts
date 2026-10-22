@@ -25,9 +25,19 @@ export const syncSources: SyncSource[] = [
   { id: 'oficina', repo: 'MatheusAnsel/Sistema-para-oficina', demo: 'homepage' },
   { id: 'syre', repo: 'MatheusAnsel/syre', demo: 'homepage', tests: true },
   { id: 'jotajogadbd', repo: 'MatheusAnsel/streamer-landing-page', demo: 'homepage' },
+  { id: 'itsm', repo: 'MatheusAnsel/ITSM', demo: 'homepage' },
+  { id: 'brasil-econ', repo: 'MatheusAnsel/brasil-econ-dashboard', demo: 'homepage' },
   { id: 'ecanbuy', repo: 'MatheusAnsel/Ecanbuy', demo: 'homepage' },
   { id: 'telecall', repo: 'MatheusAnsel/ConnectCall', demo: 'none', findings: true },
 ];
+
+/**
+ * README do perfil: a tabela "Projetos em destaque" define a ORDEM dos projetos no site e o titulo,
+ * a descricao e as tecnologias de cada um (o portfolio fica igual ao perfil do GitHub). A capa do
+ * cartao so e usada como captura se o README do proprio projeto nao tiver imagens, porque la elas
+ * estao em resolucao maior. Projetos curados fora da tabela (Telecall, Barbearia) vem depois.
+ */
+export const profileSource = { repo: 'MatheusAnsel/MatheusAnsel' };
 
 /**
  * Descoberta automatica: todo repositorio PUBLICO novo da conta aparece em "Mais projetos"

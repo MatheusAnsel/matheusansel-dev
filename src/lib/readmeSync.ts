@@ -67,6 +67,7 @@ export const KNOWN_TECH: [string, RegExp][] = [
   ['Vercel', /vercel/i],
   ['Render', /\brender\b/i],
   ['Supabase', /supabase/i],
+  ['GraphQL', /graphql/i],
   ['Shopify Storefront API', /shopify[ _-]*storefront|storefront api/i],
   ['WhatsApp Cloud API', /whatsapp[ _-]*cloud/i],
 ];
@@ -418,4 +419,59 @@ export function buildDiscovered(repo: RepoInfo, md: string): DiscoveredProject |
     language: repo.language ?? undefined,
     createdAt: repo.created_at,
   };
+}
+
+// ---------------------------------------------------------------------------
+// README do perfil (MatheusAnsel/MatheusAnsel): vitrine "Projetos em destaque"
+// ---------------------------------------------------------------------------
+
+/** Um cartao da tabela "Projetos em destaque" do README do perfil. */
+export interface ProfileFeatured {
+  /** dono/repositorio do link "Codigo" */
+  repo: string;
+  title: string;
+  pitch: string;
+  /** tecnologias da linha <sub>, normalizadas para os nomes do site */
+  stack: string[];
+  demo?: string;
+  /** imagem de capa do cartao, caminho dentro do repositorio do perfil */
+  cover?: ReadmeImage;
+}
+
+/** "https://github.com/dono/nome" -> "dono/nome"; qualquer outro link -> undefined. */
+function githubRepo(href: string): string | undefined {
+  const m = href.match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)\/?$/i);
+  return m ? `${m[1]}/${m[2]}` : undefined;
+}
+
+/**
+ * Le a tabela HTML da secao "Projetos em destaque" do README do perfil, na ordem em que aparece.
+ * Cada celula precisa de titulo (<h3>), descricao e link do codigo no GitHub; senao e descartada.
+ */
+export function parseProfileFeatured(md: string): ProfileFeatured[] {
+  const body = section(md.replace(/\r\n?/g, '\n'), /projetos em destaque/i);
+  const out: ProfileFeatured[] = [];
+  for (const [, cell] of body.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)) {
+    const title = cleanText(cell.match(/<h3[^>]*>([\s\S]*?)<\/h3>/i)?.[1] ?? '');
+    const anchors = [...cell.matchAll(/<a\s[^>]*href\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)].map((m) => ({
+      href: m[1],
+      alt: m[2].match(/\balt\s*=\s*["']([^"']*)["']/i)?.[1] ?? '',
+    }));
+    const repo = anchors.map((a) => githubRepo(a.href)).find(Boolean);
+    const afterTitle = cell.split(/<\/h3>/i)[1] ?? '';
+    const pitch = capText(cleanText(afterTitle.split(/<br\s*\/?>/i)[0] ?? ''), 420);
+    if (!title || !repo || pitch.length < 30) continue;
+    const sub = cleanText(cell.match(/<sub>([\s\S]*?)<\/sub>/i)?.[1] ?? '');
+    const demoHref = (anchors.find((a) => /^demo$/i.test(a.alt.trim())) ?? anchors.find((a) => !githubRepo(a.href)))?.href;
+    const img = parseReadmeImages(cell, title)[0];
+    out.push({
+      repo,
+      title: capText(title, 70),
+      pitch,
+      stack: extractStack(sub),
+      ...(normalizeDemo(demoHref) ? { demo: normalizeDemo(demoHref) } : {}),
+      ...(img ? { cover: img } : {}),
+    });
+  }
+  return out;
 }

@@ -10,19 +10,23 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import {
-  buildDiscovered, buildEntry, imageInfo, isDiscoverable, MAX_IMAGE_BYTES, MAX_SHOTS, parseReadme, parseReadmeImages,
-  type DiscoveredProject, type RepoInfo, type SyncedProject, type SyncedShot,
+  buildDiscovered, buildEntry, imageInfo, isDiscoverable, MAX_IMAGE_BYTES, MAX_SHOTS, parseProfileFeatured, parseReadme,
+  parseReadmeImages, type DiscoveredProject, type ProfileFeatured, type ReadmeImage, type RepoInfo, type SyncedProject,
+  type SyncedShot,
 } from '../src/lib/readmeSync';
-import { discovery, syncSources } from '../src/content/sync';
+import { discovery, profileSource, syncSources } from '../src/content/sync';
 
 const OUT = new URL('../src/content/projects.synced.json', import.meta.url);
 const SHOTS_DIR = new URL('../public/synced/', import.meta.url);
 const API = 'https://api.github.com';
 
+type SyncedFeatured = Omit<ProfileFeatured, 'cover'> & { cover?: SyncedShot };
+
 interface SyncFile {
   generatedAt: string;
   projects: Record<string, SyncedProject & { readme?: string }>;
   discovered?: DiscoveredProject[];
+  profile?: { featured: SyncedFeatured[]; readme?: string };
 }
 
 const headers: Record<string, string> = {
@@ -44,11 +48,14 @@ async function gh<T>(path: string, accept = 'application/vnd.github+json'): Prom
  * [] = o README nao tem imagens do repositorio; undefined = falhou (mantem as anteriores).
  */
 async function fetchShots(id: string, repo: string, md: string, title?: string): Promise<SyncedShot[] | undefined> {
-  const images = parseReadmeImages(md, title);
+  return downloadImages(id, repo, parseReadmeImages(md, title));
+}
+
+async function downloadImages(id: string, repo: string, images: ReadmeImage[], max = MAX_SHOTS): Promise<SyncedShot[] | undefined> {
   const shots: SyncedShot[] = [];
   let failed = 0;
   for (const img of images) {
-    if (shots.length >= MAX_SHOTS) break;
+    if (shots.length >= max) break;
     try {
       const url = `https://raw.githubusercontent.com/${repo}/HEAD/${img.path.split('/').map(encodeURIComponent).join('/')}`;
       const res = await fetch(url, { headers: { 'User-Agent': 'portfolio-sync' } });
@@ -151,6 +158,27 @@ try {
   console.warn(`FALHA ao listar repositorios: ${(e as Error).message} (mantida a lista anterior)`);
 }
 
+// --- README do perfil: ordem, titulo, descricao e tecnologias da vitrine ------------------
+let profile = previous.profile;
+try {
+  const md = await gh<string>(`/repos/${profileSource.repo}/readme`, 'application/vnd.github.raw+json');
+  const meta = await gh<{ sha: string }>(`/repos/${profileSource.repo}/readme`);
+  const parsed = parseProfileFeatured(md);
+  if (!parsed.length) throw new Error('tabela "Projetos em destaque" nao encontrada ou vazia');
+  const featured: SyncedFeatured[] = [];
+  for (const f of parsed) {
+    const id = syncSources.find((s) => s.repo.toLowerCase() === f.repo.toLowerCase())?.id ?? f.repo.split('/')[1].toLowerCase();
+    const old = previous.profile?.featured.find((o) => o.repo === f.repo)?.cover;
+    const cover = f.cover ? (await downloadImages(`perfil-${id}`, profileSource.repo, [f.cover], 1))?.[0] ?? old : undefined;
+    const { cover: _c, ...rest } = f;
+    featured.push({ ...rest, ...(cover ? { cover } : {}) });
+  }
+  profile = { featured, readme: meta.sha.slice(0, 7) };
+  console.log(`ok   perfil  (${featured.map((f) => f.repo.split('/')[1]).join(', ')})`);
+} catch (e) {
+  console.warn(`FALHA perfil: ${(e as Error).message} (mantido o anterior)`);
+}
+
 if (failures === syncSources.length) {
   console.error('Nenhum projeto pode ser sincronizado.');
   process.exit(1);
@@ -159,12 +187,16 @@ if (failures === syncSources.length) {
 const stripDiscovered = (d: DiscoveredProject[] = []) => JSON.stringify(d.map(({ readme: _r, ...rest }) => rest));
 const changed =
   syncSources.some((s) => strip(next[s.id] ?? {}) !== strip(previous.projects[s.id] ?? {})) ||
-  stripDiscovered(discovered) !== stripDiscovered(previous.discovered);
+  stripDiscovered(discovered) !== stripDiscovered(previous.discovered) ||
+  JSON.stringify(profile?.featured ?? []) !== JSON.stringify(previous.profile?.featured ?? []);
 // Remove capturas que nenhum projeto usa mais (imagem trocada ou projeto removido).
 function pruneShots() {
   if (!existsSync(SHOTS_DIR)) return;
   const used = new Set(
-    [...Object.values(next), ...discovered].flatMap((p) => (p.shots ?? []).map((sh) => sh.src.replace('/synced/', ''))),
+    [
+      ...[...Object.values(next), ...discovered].flatMap((p) => p.shots ?? []),
+      ...(profile?.featured ?? []).flatMap((f) => (f.cover ? [f.cover] : [])),
+    ].map((sh) => sh.src.replace('/synced/', '')),
   );
   for (const f of readdirSync(SHOTS_DIR)) if (!used.has(f)) rmSync(new URL(f, SHOTS_DIR));
 }
@@ -173,7 +205,7 @@ pruneShots();
 if (!changed) {
   console.log('Nada mudou nos READMEs: arquivo mantido.');
 } else {
-  const out: SyncFile = { generatedAt: new Date().toISOString(), projects: next, discovered };
+  const out: SyncFile = { generatedAt: new Date().toISOString(), projects: next, discovered, ...(profile ? { profile } : {}) };
   writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
   console.log('projects.synced.json atualizado.');
 }
