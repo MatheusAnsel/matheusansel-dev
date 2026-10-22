@@ -116,6 +116,11 @@ describe('capturas no site', () => {
     expect(shotsFor(base('desktop'), [shot(780, 1600, 1), shot(780, 1600, 2)])?.[0].src).toBe('local.webp');
   });
 
+  it('projeto sem layout de capturas ignora as imagens do README (antes isso travava o sync)', () => {
+    const semLayout = { ...base(undefined), shots: undefined };
+    expect(shotsFor(semLayout, [shot(1440, 900, 1), shot(1440, 900, 2)])).toBeUndefined();
+  });
+
   it('os arquivos publicados existem, tem o tipo e o tamanho declarados e texto alternativo limpo', () => {
     const all = [...Object.values(synced.projects), ...discovered].flatMap((p) => p.shots ?? []);
     expect(all.length).toBeGreaterThan(0);

@@ -197,6 +197,8 @@ const baseProjects: Project[] = [
       { tag: 'Produto', text: 'Geração de PDF (DOMPDF), SMS programável e estrutura modular separando páginas, PDF e SMS.' },
     ],
     stack: ['PHP', 'MySQL', 'bcrypt'],
+    shotKind: 'desktop',
+    shotsCaption: 'Capturas reais da aplicação, tiradas do README do repositório.',
     repo: 'https://github.com/MatheusAnsel/ConnectCall',
     note: 'A demonstração na AWS foi desativada; o código continua no GitHub.',
   },
@@ -236,6 +238,8 @@ const baseProjects: Project[] = [
  * substituem as de src/assets; senao ficam as de la.
  */
 export function shotsFor(p: Project, synced: SyncedShot[] = []): Shot[] | undefined {
+  // Sem layout definido o site nao sabe exibir capturas: ignora as do README em vez de quebrar.
+  if (!p.shotKind) return p.shots;
   const need = p.shotKind === 'single' ? 1 : 2;
   const fits = (s: SyncedShot) =>
     p.shotKind === 'mobile' ? s.height > s.width : p.shotKind === 'desktop' ? s.width >= s.height : true;

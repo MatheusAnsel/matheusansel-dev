@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-10-17T02:56:50.110Z",
+  "generatedAt": "2026-10-22T22:31:05.206Z",
   "projects": {
     "oficina": {
-      "pitch": "Site institucional com captação de orçamento pelo WhatsApp e um sistema interno de gestão (dashboard, ordens de serviço, clientes e veículos) para uma oficina mecânica real — a Oficina Parada 799, no Rio de Janeiro.",
+      "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: sistema em uso por uma oficina mecânica real, com site e atendimento automatizado via WhatsApp.",
       "stack": [
         "Next.js",
         "React",
@@ -17,19 +17,19 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "f430796",
+      "readme": "1c03978",
       "shots": [
         {
-          "src": "/synced/oficina-1-41c5b9c4.png",
-          "alt": "Dashboard da gestão no celular: faturamento do mês, veículos no pátio, serviços em andamento",
-          "width": 780,
-          "height": 1622
+          "src": "/synced/oficina-1-073c99e5.png",
+          "alt": "Página inicial do site da oficina com o botão de orçamento pelo WhatsApp",
+          "width": 1440,
+          "height": 900
         },
         {
-          "src": "/synced/oficina-2-a320eb85.png",
-          "alt": "Lista de ordens de serviço no celular, com filtro por status e busca",
-          "width": 780,
-          "height": 1420
+          "src": "/synced/oficina-2-0e7109b6.png",
+          "alt": "Seção de serviços: o cliente escolhe o problema e o WhatsApp abre com o serviço indicado",
+          "width": 1152,
+          "height": 876
         }
       ]
     },
@@ -55,7 +55,21 @@
         "backend": 255,
         "frontend": 25
       },
-      "readme": "dc22c5a"
+      "readme": "c697ec0",
+      "shots": [
+        {
+          "src": "/synced/syre-1-c1ecf714.png",
+          "alt": "Dashboard com KPIs, vendas dos últimos 6 meses e produtos mais vendidos",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/syre-2-45a86ac0.png",
+          "alt": "Contas a receber com filtros por status e recebimento parcial",
+          "width": 1440,
+          "height": 900
+        }
+      ]
     },
     "jotajogadbd": {
       "pitch": "Projeto real, entregue a cliente: landing page institucional para o streamer de Dead by Daylight JotaJogaDBD, construída em colaboração com Marina Barbs.",
@@ -67,7 +81,21 @@
         "Framer Motion"
       ],
       "demo": "https://streamer-landing-page-sigma.vercel.app/",
-      "readme": "bc2a913"
+      "readme": "719951f",
+      "shots": [
+        {
+          "src": "/synced/jotajogadbd-1-cff40f00.png",
+          "alt": "Seção inicial com título, chamadas para a live e para o Discord",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/jotajogadbd-2-49243220.png",
+          "alt": "Seção de reações do streamer",
+          "width": 1440,
+          "height": 900
+        }
+      ]
     },
     "ecanbuy": {
       "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
@@ -79,7 +107,21 @@
         "Shopify Storefront API"
       ],
       "demo": "https://ecanbuy.vercel.app/",
-      "readme": "2bb7844"
+      "readme": "2bb7844",
+      "shots": [
+        {
+          "src": "/synced/ecanbuy-1-b6a48cab.png",
+          "alt": "Página inicial com banner e chamada para a coleção",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/ecanbuy-2-6546ff79.png",
+          "alt": "Catálogo com filtros por categoria e ordenação",
+          "width": 1440,
+          "height": 900
+        }
+      ]
     },
     "telecall": {
       "pitch": "Aplicação corporativa de comunicação — projeto acadêmico revisitado e submetido a uma auditoria completa de segurança.",
@@ -111,10 +153,56 @@
           "after": "Validação de propriedade do recurso antes de editar/excluir"
         }
       ],
-      "readme": "baee112"
+      "readme": "baee112",
+      "shots": [
+        {
+          "src": "/synced/telecall-1-cd5d87ff.png",
+          "alt": "Página principal com banners de serviços",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/telecall-2-d361ca07.png",
+          "alt": "Página explicando autenticação de dois fatores",
+          "width": 1440,
+          "height": 900
+        }
+      ]
     }
   },
   "discovered": [
+    {
+      "id": "agendamento-api",
+      "repo": "MatheusAnsel/agendamento-api",
+      "title": "Agendamento API",
+      "pitch": "Backend de agendamento multi-tenant, feito para ser consumido por vários sites front end (landing pages, sites institucionais, lojas) através de uma API HTTP. O dono de cada negócio define as datas e os horários disponíveis, e o front end só consulta a API para exibir e criar agendamentos.",
+      "status": "Repositório público",
+      "stack": [
+        "Python",
+        "Swagger/OpenAPI",
+        "PostgreSQL",
+        "Render",
+        "Supabase"
+      ],
+      "demo": "https://agendamento-api-sage.vercel.app/",
+      "language": "Python",
+      "createdAt": "2026-10-21T23:30:00Z",
+      "shots": [
+        {
+          "src": "/synced/agendamento-api-1-e559cd21.png",
+          "alt": "Captura de tela de Agendamento API: Escolha do serviço",
+          "width": 720,
+          "height": 900
+        },
+        {
+          "src": "/synced/agendamento-api-2-a5f851ab.png",
+          "alt": "Profissional, dia, horário e dados",
+          "width": 720,
+          "height": 1871
+        }
+      ],
+      "readme": "2f8b576"
+    },
     {
       "id": "brasil-econ-dashboard",
       "repo": "MatheusAnsel/brasil-econ-dashboard",
@@ -146,7 +234,7 @@
           "height": 698
         }
       ],
-      "readme": "bd7d560"
+      "readme": "0c04eca"
     },
     {
       "id": "itsm",
