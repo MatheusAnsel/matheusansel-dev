@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-22T22:31:05.206Z",
+  "generatedAt": "2026-10-22T22:51:16.249Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: sistema em uso por uma oficina mecânica real, com site e atendimento automatizado via WhatsApp.",
@@ -97,6 +97,66 @@
         }
       ]
     },
+    "itsm": {
+      "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de equipamentos e medir o atendimento por SLA, com painel gerencial e trilha de auditoria. É um projeto completo de ponta a ponta: API, banco, interface, testes automatizados, contêineres, pipeline de CI e publicação.",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "NestJS",
+        "Zod",
+        "Swagger/OpenAPI",
+        "PostgreSQL",
+        "Prisma",
+        "Docker",
+        "GitHub Actions",
+        "Vercel"
+      ],
+      "demo": "https://itsm-demo-six.vercel.app/",
+      "shots": [
+        {
+          "src": "/synced/itsm-1-4d1ba15f.png",
+          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "src": "/synced/itsm-2-57cbd28b.png",
+          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados",
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "readme": "6df0b79"
+    },
+    "brasil-econ": {
+      "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
+      "stack": [
+        "Docker",
+        "Swagger/OpenAPI",
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "TypeScript"
+      ],
+      "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
+      "shots": [
+        {
+          "src": "/synced/brasil-econ-1-3ec5f06e.jpg",
+          "alt": "Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses",
+          "width": 1568,
+          "height": 698
+        },
+        {
+          "src": "/synced/brasil-econ-2-cceeac63.jpg",
+          "alt": "Juro real e o início do gráfico de dólar e Selic",
+          "width": 1568,
+          "height": 698
+        }
+      ],
+      "readme": "0c04eca"
+    },
     "ecanbuy": {
       "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
       "stack": [
@@ -104,7 +164,8 @@
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "Shopify Storefront API"
+        "Shopify Storefront API",
+        "GraphQL"
       ],
       "demo": "https://ecanbuy.vercel.app/",
       "readme": "2bb7844",
@@ -166,60 +227,6 @@
           "alt": "Página explicando autenticação de dois fatores",
           "width": 1440,
           "height": 900
-        }
-      ]
-    },
-    "itsm": {
-      "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de equipamentos e medir o atendimento por SLA, com painel gerencial e trilha de auditoria. É um projeto completo de ponta a ponta: API, banco, interface, testes automatizados, contêineres, pipeline de CI e publicação.",
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "NestJS",
-        "Zod",
-        "Swagger/OpenAPI",
-        "PostgreSQL",
-        "Prisma",
-        "Docker",
-        "GitHub Actions",
-        "Vercel"
-      ],
-      "demo": "https://itsm-demo-six.vercel.app/",
-      "shots": [
-        {
-          "src": "/synced/itsm-1-4d1ba15f.png",
-          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel",
-          "width": 1440,
-          "height": 900
-        },
-        {
-          "src": "/synced/itsm-2-57cbd28b.png",
-          "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados",
-          "width": 1440,
-          "height": 900
-        }
-      ]
-    },
-    "brasil-econ": {
-      "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
-      "stack": [
-        "Docker",
-        "Swagger/OpenAPI"
-      ],
-      "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
-      "shots": [
-        {
-          "src": "/synced/brasil-econ-dashboard-1-3ec5f06e.jpg",
-          "alt": "Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses",
-          "width": 1568,
-          "height": 698
-        },
-        {
-          "src": "/synced/brasil-econ-dashboard-2-cceeac63.jpg",
-          "alt": "Juro real e o início do gráfico de dólar e Selic",
-          "width": 1568,
-          "height": 698
         }
       ]
     }
@@ -370,6 +377,7 @@
           "height": 500
         }
       }
-    ]
+    ],
+    "readme": "a57a36c"
   }
 }
