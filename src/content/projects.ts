@@ -125,7 +125,7 @@ const baseProjects: Project[] = [
     shotsCaption: 'Capturas reais da aplicação, com dados fictícios de demonstração.',
     repo: 'https://github.com/MatheusAnsel/syre',
     demo: 'https://syre-six.vercel.app',
-    note: 'A demonstração exige login, que é a autenticação JWT em ação. Para acessar, me chame pelo LinkedIn.',
+    note: 'Na tela de login, o botão "Preencher com acesso demo" entra com uma conta somente leitura. A API fica em plano gratuito: o primeiro acesso pode levar até um minuto.',
   },
   {
     id: 'itsm',
