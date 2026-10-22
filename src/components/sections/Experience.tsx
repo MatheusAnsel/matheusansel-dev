@@ -1,28 +1,14 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
-import { GithubActivity } from '@/components/sections/GithubActivity';
-import { useScrollProgress } from '@/hooks/useScrollProgress';
-import { certifications, education, experience, experienceContent, timeline } from '@/content';
+import { certifications, education, experience, experienceContent } from '@/content';
 
 export function Experience() {
-  const railRef = useScrollProgress<HTMLOListElement>();
   return (
-    <section id="experience" aria-labelledby="experience-title" className="relative py-24 md:py-32 border-t border-border">
+    <section id="experience" aria-labelledby="experience-title" className="relative py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <SectionHeading id="experience-title" title={experienceContent.title} description={experienceContent.description} />
 
-        <ol ref={railRef} className="rail grid gap-10 pl-6 md:pl-10">
-          {timeline.map((t, i) => (
-            <Reveal as="li" key={t.year} delay={i * 60} className="relative">
-              <span aria-hidden className="absolute -left-[1.72rem] md:-left-[2.72rem] top-1.5 size-2.5 rounded-full bg-background ring-2 ring-signal" />
-              <p className="text-sm font-medium text-signal tabular-nums">{t.year}</p>
-              <h3 className="mt-1 text-xl md:text-2xl font-semibold tracking-tight">{t.title}</h3>
-              <p className="mt-2 max-w-2xl text-muted-foreground leading-relaxed">{t.text}</p>
-            </Reveal>
-          ))}
-        </ol>
-
-        <div className="mt-20 grid lg:grid-cols-2 gap-10 lg:gap-14">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14">
           <div>
             <h3 className="eyebrow mb-5">{experienceContent.detailsTitle}</h3>
             <ul className="grid gap-4">
@@ -64,7 +50,6 @@ export function Experience() {
           </div>
         </div>
 
-        <GithubActivity />
       </div>
     </section>
   );

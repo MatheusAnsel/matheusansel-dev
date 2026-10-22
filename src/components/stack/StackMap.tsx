@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 // No servidor (pre-render do build) useLayoutEffect nao faz nada e gera aviso; la usamos useEffect.
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -6,7 +6,7 @@ import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { cn } from '@/lib/utils';
-import { projects, stackContent, stackLayers, stackRelations, studying } from '@/content';
+import { projects, stackContent, stackLayers, stackRelations } from '@/content';
 
 const projectById = Object.fromEntries(projects.map((p) => [p.id, p]));
 const allNodes = stackLayers.flatMap((l) => l.nodes.map((n) => ({ ...n, layer: l.label })));
@@ -22,7 +22,7 @@ interface Line { x1: number; y1: number; x2: number; y2: number; id: string }
  * Passar o mouse, focar ou tocar numa tecnologia desenha as ligacoes e mostra onde foi usada.
  * Tudo isso tambem existe como texto (sr-only e painel), entao nada depende do hover.
  */
-export function StackMap() {
+export function StackMap({ children }: { children?: ReactNode }) {
   const railRef = useScrollProgress<HTMLDivElement>();
   const boxRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -68,15 +68,15 @@ export function StackMap() {
   const info = active ? nodeById[active] : null;
 
   return (
-    <section id="stack" aria-labelledby="stack-title" className="relative pt-24 md:pt-32 border-t border-border mt-16 md:mt-24">
+    <section id="stack" aria-labelledby="stack-title" className="relative py-20 md:py-28 border-t border-border mt-16 md:mt-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <SectionHeading id="stack-title" title={stackContent.title} description={stackContent.description} />
 
         <div ref={railRef} className="rail pl-5 md:pl-8">
-          <div ref={boxRef} className="relative grid gap-4">
+          <div ref={boxRef} className="relative grid gap-3">
 
             {stackLayers.map((layer, i) => (
-              <Reveal key={layer.id} delay={i * 60} className="relative grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8 rounded-md surface px-4 py-4 md:px-6 md:py-5">
+              <Reveal key={layer.id} delay={i * 60} className="relative grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8 rounded-md surface px-4 py-3.5 md:px-6 md:py-4">
                 <div>
                   <h3 className="eyebrow !text-foreground/90">
                     {layer.label}
@@ -99,7 +99,7 @@ export function StackMap() {
                           onBlur={() => setHover(null)}
                           onClick={() => setPinned((p) => (p === n.id ? null : n.id))}
                           className={cn(
-                            'mono min-h-11 rounded-md border px-3 py-2 text-sm transition-colors bg-card',
+                            'min-h-11 rounded-md border px-3 py-2 text-sm transition-colors bg-card',
                             isActive ? 'border-signal text-signal' : isRelated ? 'border-signal/50 text-foreground' : 'border-border text-foreground/85 hover:border-signal/40',
                             active && !isActive && !isRelated && 'opacity-40',
                           )}
@@ -133,12 +133,12 @@ export function StackMap() {
           </div>
         </div>
 
-        <div aria-live="polite" className="mt-6 min-h-[8.5rem] rounded-lg border border-dashed border-border px-5 py-4">
+        <div aria-live="polite" className={cn(info && 'mt-4 rounded-lg border border-dashed border-border px-5 py-4')}>
           {info ? (
             <div className="grid gap-3 sm:grid-cols-[1fr_1fr] sm:gap-8">
               <div>
                 <p className="eyebrow">{info.layer}</p>
-                <p className="mono mt-1 text-lg text-signal">{info.label}</p>
+                <p className="mt-1 text-lg font-medium text-signal">{info.label}</p>
                 {info.note && <p className="mt-1 text-sm text-muted-foreground">{info.note}</p>}
               </div>
               <div className="text-sm">
@@ -155,24 +155,15 @@ export function StackMap() {
                 {related.length > 0 && (
                   <>
                     <p className="eyebrow mt-3 mb-1.5">{stackContent.connectsWith}</p>
-                    <p className="mono text-xs text-foreground/85">{related.map((id) => nodeById[id].label).join(' · ')}</p>
+                    <p className="text-xs text-foreground/85">{related.map((id) => nodeById[id].label).join(' · ')}</p>
                   </>
                 )}
               </div>
             </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">{stackContent.hint}</p>
-          )}
+          ) : null}
         </div>
 
-        <Reveal className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <span className="eyebrow">{studying.label}</span>
-          {studying.items.map((s) => (
-            <span key={s.label} className="text-muted-foreground">
-              <span className="mono text-foreground/90">{s.label}</span>: {s.note}
-            </span>
-          ))}
-        </Reveal>
+        {children}
       </div>
     </section>
   );

@@ -1,11 +1,11 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { MoreProjects } from '@/components/projects/MoreProjects';
 import { ProjectStage } from '@/components/projects/ProjectStage';
-import { projects, projectsContent, syncedAt } from '@/content';
+import { projects, projectsContent } from '@/content';
 
-// Os dois primeiros sao os de maior peso (cliente real em producao e o sistema com 280 testes) e
-// ficam abertos por inteiro; os demais viram cartoes curtos com o detalhe recolhido.
-const FEATURED = 2;
+// Todos os projetos sao cartoes curtos: arquitetura e pontos de engenharia ficam recolhidos em
+// "Ver arquitetura", para a pagina ser lida em poucos minutos.
+const FEATURED = 0;
 
 export function Projects() {
   return (
@@ -30,12 +30,6 @@ export function Projects() {
             ))}
           </ol>
         </nav>
-        {syncedAt && (
-          <p className="-mt-6 mb-10 text-sm text-muted-foreground">
-            {projectsContent.syncedLabel}{' '}
-            <time dateTime={syncedAt}>{new Date(syncedAt).toLocaleDateString('pt-BR')}</time>.
-          </p>
-        )}
       </div>
       {projects.map((p, i) => (
         <ProjectStage key={p.id} project={p} index={i} total={projects.length} compact={i >= FEATURED} />

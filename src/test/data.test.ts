@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   aboutBullets, certifications, developerInfo, education, experience, heroContent, navLinks, projects,
-  moreProjects, qualityStats, securityContent, securityStages, stackLayers, stackRelations, timeline, workStyle,
+  moreProjects, qualityStats, securityContent, securityStages, stackLayers, stackRelations, workStyle,
 } from '@/content';
 import { techIcons } from '@/lib/techIcons';
 
@@ -83,9 +83,6 @@ describe('dados do portfolio', () => {
     navLinks.forEach((l) => expect(l.href).toMatch(/^#[\w-]+$/));
   });
 
-  it('timeline cobre 2019, 2022-2024, 2024+ e 2026', () => {
-    expect(timeline.map((t) => t.year)).toEqual(['2019', '2022–2024', '2024+', '2026']);
-  });
 });
 
 describe('Stack (arquitetura viva)', () => {
@@ -167,7 +164,7 @@ describe('coerencia com LinkedIn e GitHub', () => {
   });
 
   it('inclui a formacao pela UNISUAM e nao usa o selo da NASA como destaque', () => {
-    const corpus = JSON.stringify({ aboutBullets, certifications, timeline }).toLowerCase();
+    const corpus = JSON.stringify({ aboutBullets, certifications, experience }).toLowerCase();
     expect(corpus).not.toMatch(/nasa|space apps|galactic/);
     expect(education.institution).toContain('UNISUAM');
   });

@@ -1,52 +1,40 @@
 import { ChevronRight } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
-import { SectionHeading } from '@/components/common/SectionHeading';
 import { ciSteps, qualityContent, qualityStats, qualityTools } from '@/content';
 
+/** Testes, dentro de "Como construo": o numero do Syre, as ferramentas e o pipeline. */
 export function Quality() {
   return (
-    <section id="quality" aria-labelledby="quality-title" className="relative pt-24 md:pt-32 pb-24 md:pb-32">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <SectionHeading id="quality-title" title={qualityContent.title} description={qualityContent.description} />
-
-        <div className="grid lg:grid-cols-12 gap-6">
-          <Reveal className="lg:col-span-4 surface rounded-md p-6 md:p-8">
-            <p className="font-display text-6xl md:text-7xl font-semibold tracking-tight text-foreground tabular-nums">{qualityStats.total}</p>
-            <p className="mt-2 text-lg">testes automatizados</p>
-            <dl className="mt-6 grid gap-3 text-sm">
-              {qualityStats.parts.map((p) => (
-                <div key={p.label} className="flex gap-3">
-                  <dt className="w-10 shrink-0 font-medium text-foreground tabular-nums">{p.value}</dt>
-                  <dd className="text-muted-foreground leading-snug">{p.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-6 text-sm text-muted-foreground">Fonte: {qualityStats.source}.</p>
-          </Reveal>
-
-          <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-3 content-start">
-            {qualityTools.map((t, i) => (
-              <Reveal as="li" key={t.name} delay={i * 50} className="rounded-lg surface px-4 py-4">
-                <p className="mono text-sm text-foreground">{t.name}</p>
-                <p className="mt-1.5 text-sm text-muted-foreground leading-snug">{t.what}</p>
-                <p className="eyebrow mt-3">{t.where}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-
-        <Reveal className="mt-8">
-          <h3 className="eyebrow mb-3">{qualityContent.ciLabel}</h3>
-          <ol className="flex flex-wrap items-center gap-2" aria-label="Etapas do pipeline de CI">
-            {ciSteps.map((s, i) => (
-              <li key={s} className="flex items-center gap-2">
-                <span className="mono rounded-lg border border-border bg-card px-3 py-2 text-sm">{s}</span>
-                {i < ciSteps.length - 1 && <ChevronRight aria-hidden className="size-4 text-signal" />}
-              </li>
-            ))}
-          </ol>
-        </Reveal>
+    <Reveal as="div" id="quality" aria-labelledby="quality-title" className="scroll-mt-28 surface rounded-md p-6 md:p-7">
+      <h3 id="quality-title" className="text-2xl font-semibold tracking-tight">{qualityContent.title}</h3>
+      <div className="mt-4 flex items-baseline gap-3">
+        <p className="font-display text-5xl font-semibold tracking-tight tabular-nums">{qualityStats.total}</p>
+        <p className="text-base">testes automatizados no Syre</p>
       </div>
-    </section>
+      <dl className="mt-3 grid gap-1.5 text-sm">
+        {qualityStats.parts.map((p) => (
+          <div key={p.label} className="flex gap-3">
+            <dt className="w-10 shrink-0 font-medium tabular-nums">{p.value}</dt>
+            <dd className="text-muted-foreground leading-snug">{p.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-6 grid gap-2 text-sm">
+        {qualityTools.map((t) => (
+          <li key={t.name} className="flex items-start justify-between gap-4">
+            <span className="leading-snug"><span className="font-medium text-foreground">{t.name}</span><span className="text-muted-foreground">: {t.what}</span></span>
+            <span className="shrink-0 max-w-[40%] text-right text-xs text-muted-foreground">{t.where}</span>
+          </li>
+        ))}
+      </ul>
+      <ol className="mt-6 flex flex-wrap items-center gap-2" aria-label={qualityContent.ciLabel}>
+        {ciSteps.map((s, i) => (
+          <li key={s} className="flex items-center gap-2">
+            <span className="rounded-md border border-border bg-card px-3 py-1.5 text-sm">{s}</span>
+            {i < ciSteps.length - 1 && <ChevronRight aria-hidden className="size-4 text-signal" />}
+          </li>
+        ))}
+      </ol>
+    </Reveal>
   );
 }

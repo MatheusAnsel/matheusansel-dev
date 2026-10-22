@@ -19,7 +19,6 @@ export const heroContent = {
     { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#security' },
     { label: 'Back-end', text: 'APIs REST com JWT e rate limiting; PostgreSQL com migrations e RLS', href: '#stack' },
   ],
-  layersLabel: 'Camadas de um sistema completo: frontend, API, segurança, dados e infraestrutura',
 };
 
 export const projectsContent = {
@@ -27,7 +26,6 @@ export const projectsContent = {
   description:
     'Cada projeto traz a arquitetura, a forma como é protegido e como é testado. O código fica no GitHub quando é público.',
   indexLabel: 'Ir para o projeto',
-  syncedLabel: 'Descrições, tecnologias e links sincronizados com os READMEs do GitHub em',
   labels: {
     architecture: 'Arquitetura',
     engineering: 'Pontos de engenharia',
@@ -51,18 +49,18 @@ export const moreProjectsContent = {
 };
 
 export const stackContent = {
-  title: 'Stack',
+  title: 'Como construo',
   description:
-    'As tecnologias que uso, agrupadas por camada. Selecione uma para ver em quais projetos foi usada e com o que se conecta.',
+    'As tecnologias que uso por camada, a segurança e os testes. Selecione uma tecnologia para ver em quais projetos foi usada.',
   hint: 'Selecione uma tecnologia para ver onde foi usada.',
   usedIn: 'Usado em',
   connectsWith: 'Conecta com',
 };
 
 export const securityContent = {
-  title: 'Segurança',
-  description:
-    'O caminho de uma requisição até o banco e onde apliquei cada proteção nos meus projetos.',
+  title: 'Segurança na prática',
+  description: 'Onde apliquei cada proteção nos meus projetos.',
+  othersLabel: 'Nos outros projetos',
   caseStudy: {
     eyebrow: 'Caso real',
     title: 'Sessão e acesso no ITSM',
@@ -91,16 +89,6 @@ export const experienceContent = {
   certificationsTitle: 'Cursos complementares',
 };
 
-export const githubContent = {
-  title: 'GitHub',
-  description: 'Repositórios públicos e atividade recente do meu perfil.',
-  topLanguagesLabel: 'Linguagens mais utilizadas',
-  recentLabel: 'Atualizados recentemente',
-  emptyState: 'Não foi possível carregar os repositórios agora. Veja o perfil no GitHub.',
-  noDescription: 'Sem descrição.',
-  profileButton: { label: 'Ver perfil completo no GitHub' },
-};
-
 export const aboutContent = {
   title: 'Sobre mim',
 };
@@ -108,18 +96,9 @@ export const aboutContent = {
 export const contactContent = {
   title: 'Contato',
   description: 'Aberto a oportunidades como Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior.',
-  form: {
-    name: 'Seu nome',
-    email: 'Seu e-mail',
-    message: 'Sua mensagem',
-    submit: 'Enviar mensagem',
-    subject: 'Contato via portfólio',
-  },
   buttons: {
     linkedin: { label: 'LinkedIn' },
-    github: { label: 'GitHub' },
     cv: { label: 'Baixar CV' },
-    cvEn: { label: 'CV em inglês' },
-    copyEmail: { label: 'Copiar e-mail', copied: 'Copiado!' },
+    cvEn: { label: 'CV em inglês (PDF)' },
   },
 };

@@ -48,14 +48,10 @@ describe('topo com a prova na frente', () => {
 });
 
 describe('projetos em cartoes compactos', () => {
-  const featured = projects.slice(0, 2);
-  const compact = projects.slice(2);
+  const compact = projects;
 
-  it('os dois primeiros ficam abertos e os demais trazem o detalhe recolhido', () => {
+  it('todos os projetos trazem a arquitetura recolhida, para a pagina ser lida rapido', () => {
     const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
-    featured.forEach((p) => {
-      expect(container.querySelector(`#project-${p.id} details`), p.id).toBeNull();
-    });
     compact.forEach((p) => {
       expect(container.querySelector(`#project-${p.id} details`), p.id).not.toBeNull();
     });

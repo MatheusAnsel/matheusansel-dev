@@ -109,49 +109,15 @@ describe('Home', () => {
     expect(panel.getByText(/Prisma/)).toBeInTheDocument();
   });
 
-  it('lista os repositorios do GitHub e ignora forks', async () => {
+  it('o contato fica enxuto: e-mail, LinkedIn e CV, sem formulario', () => {
     mockGithub(true);
-    renderHome();
-    expect((await screen.findAllByText('syre')).length).toBeGreaterThan(0);
-    expect(screen.queryByText('um-fork')).not.toBeInTheDocument();
-  });
-
-  it('nao quebra quando a API do GitHub falha (limite de requisicoes)', async () => {
-    mockGithub(false);
-    renderHome();
-    await waitFor(() => expect(document.querySelectorAll('.animate-pulse').length).toBe(0));
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-  });
-
-  it('usa o cache de sessao e nao chama a API de novo dentro do TTL', async () => {
-    mockGithub(true);
-    const first = renderHome();
-    await screen.findAllByText('syre');
-    first.unmount();
-    const fetchMock = fetch as unknown as ReturnType<typeof vi.fn>;
-    const calls = fetchMock.mock.calls.length;
-    renderHome();
-    expect((await screen.findAllByText('syre')).length).toBeGreaterThan(0);
-    expect(fetchMock.mock.calls.length).toBe(calls);
-  });
-
-  it('mostra dados em cache vencido quando a API recusa a chamada', async () => {
-    sessionStorage.setItem('gh:MatheusAnsel', JSON.stringify({
-      t: Date.now() - 60 * 60 * 1000,
-      u: { public_repos: 2, followers: 1, avatar_url: '', html_url: '' },
-      r: repos,
-    }));
-    mockGithub(false);
-    renderHome();
-    expect((await screen.findAllByText('syre')).length).toBeGreaterThan(0);
-  });
-
-  it('o formulario de contato exige nome, e-mail e mensagem', () => {
-    mockGithub(true);
-    renderHome();
-    const form = document.querySelector('form')!;
-    const required = form.querySelectorAll('[required]');
-    expect(required).toHaveLength(3);
+    const { container } = renderHome();
+    const contact = within(container.querySelector<HTMLElement>('#contact')!);
+    expect(contact.getByRole('link', { name: new RegExp(developerInfo.email) })).toHaveAttribute('href', `mailto:${developerInfo.email}`);
+    expect(contact.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', developerInfo.socials.linkedin);
+    expect(contact.getByRole('link', { name: /Baixar CV/ })).toHaveAttribute('href', developerInfo.cvUrl);
+    expect(container.querySelector('#contact form')).toBeNull();
+    expect(container.querySelector('#github')).toBeNull();
   });
 });
 

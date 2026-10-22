@@ -1,86 +1,15 @@
-import { useState, type FormEvent } from 'react';
-import { Check, Copy, Download, Github, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Download, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { contactContent, developerInfo } from '@/content';
-import { buildMailto } from '@/lib/mailto';
 import { Reveal } from '@/components/common/Reveal';
 
-const inputClass =
-  'bg-input border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-ring/60';
+const secondary =
+  'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
 
-function CopyEmail({ email }: { email: string }) {
-  const [copied, setCopied] = useState(false);
-  const { label, copied: copiedLabel } = contactContent.buttons.copyEmail;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // Clipboard indisponivel (http, permissao negada): abre o cliente de e-mail.
-      window.location.href = `mailto:${email}`;
-    }
-  };
-
-  return (
-    <button
-      onClick={copy}
-      data-track="contato_copiar_email"
-      className="inline-flex items-center gap-2 px-4 py-2 rounded-md surface text-sm hover:bg-secondary hover:border-signal/40 transition-colors min-h-11"
-      aria-label="Copiar e-mail"
-    >
-      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-      {copied ? copiedLabel : label}
-    </button>
-  );
-}
-
-function ContactForm() {
-  const [state, setState] = useState({ name: '', email: '', message: '' });
-  const set = (field: keyof typeof state) => (e: { target: { value: string } }) =>
-    setState((s) => ({ ...s, [field]: e.target.value }));
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    window.location.href = buildMailto({
-      to: developerInfo.email,
-      subject: contactContent.form.subject,
-      ...state,
-    });
-  };
-
-  const { form } = contactContent;
-  return (
-    <form onSubmit={onSubmit} data-track-form="contato" className="mt-10 surface rounded-lg p-6 grid gap-4 text-left">
-      <div className="grid sm:grid-cols-2 gap-4">
-        <label className="grid gap-2 text-sm">
-          <span className="text-muted-foreground">{form.name}</span>
-          <input required value={state.name} onChange={set('name')} className={`${inputClass} min-h-11`} />
-        </label>
-        <label className="grid gap-2 text-sm">
-          <span className="text-muted-foreground">{form.email}</span>
-          <input required type="email" value={state.email} onChange={set('email')} className={`${inputClass} min-h-11`} />
-        </label>
-      </div>
-      <label className="grid gap-2 text-sm">
-        <span className="text-muted-foreground">{form.message}</span>
-        <textarea required rows={5} value={state.message} onChange={set('message')} className={`${inputClass} resize-y`} />
-      </label>
-      <button
-        type="submit"
-        className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
-      >
-        <Mail aria-hidden className="size-4" /> {form.submit}
-      </button>
-    </form>
-  );
-}
-
+/** Contato enxuto: e-mail, LinkedIn e CV. O CV em ingles fica como link de texto. */
 export function Contact() {
-  const secondary =
-    'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
+  const { buttons } = contactContent;
   return (
-    <section id="contact" aria-labelledby="contact-title" className="relative py-24 md:py-32 px-6 lg:px-8 border-t border-border overflow-hidden">
+    <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-28 px-6 lg:px-8 border-t border-border overflow-hidden">
       <div className="relative max-w-3xl mx-auto text-center">
         <Reveal>
           <h2 id="contact-title" className="text-4xl md:text-6xl font-semibold tracking-tight">
@@ -96,29 +25,28 @@ export function Contact() {
             >
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>
-            <CopyEmail email={developerInfo.email} />
             <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="contato_linkedin" className={secondary}>
-              <Linkedin aria-hidden className="size-4" /> {contactContent.buttons.linkedin.label}
-              <span className="sr-only"> (abre em nova aba)</span>
-            </a>
-            <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" data-track="contato_github" className={secondary}>
-              <Github aria-hidden className="size-4" /> {contactContent.buttons.github.label}
+              <Linkedin aria-hidden className="size-4" /> {buttons.linkedin.label}
               <span className="sr-only"> (abre em nova aba)</span>
             </a>
             <a href={developerInfo.cvUrl} download data-track="contato_cv" className={secondary}>
-              <Download aria-hidden className="size-4" /> {contactContent.buttons.cv.label}
-            </a>
-            <a href={developerInfo.cvEnUrl} download data-track="contato_cv_en" className={secondary}>
-              <Download aria-hidden className="size-4" /> {contactContent.buttons.cvEn.label}
+              <Download aria-hidden className="size-4" /> {buttons.cv.label}
             </a>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-2"><Phone className="size-4" /> {developerInfo.phone}</span>
-            <span className="inline-flex items-center gap-2"><MapPin className="size-4" /> {developerInfo.location}</span>
-          </div>
+          <a
+            href={developerInfo.cvEnUrl}
+            download
+            data-track="contato_cv_en"
+            className="mt-4 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 decoration-border hover:text-signal hover:decoration-signal transition-colors"
+          >
+            {buttons.cvEn.label}
+          </a>
 
-          <ContactForm />
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+            <span className="inline-flex items-center gap-2"><Phone aria-hidden className="size-4" /> {developerInfo.phone}</span>
+            <span className="inline-flex items-center gap-2"><MapPin aria-hidden className="size-4" /> {developerInfo.location}</span>
+          </div>
         </Reveal>
       </div>
     </section>

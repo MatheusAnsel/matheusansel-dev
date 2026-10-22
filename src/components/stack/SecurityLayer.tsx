@@ -1,61 +1,39 @@
-import type { CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
-import { SectionHeading } from '@/components/common/SectionHeading';
 import { securityContent, securityStages } from '@/content';
 
-/** O caminho de uma requisicao ate o banco, e onde cada protecao foi de fato aplicada. */
+/** Seguranca, dentro de "Como construo": o caso do ITSM e, em uma linha cada, o resto. */
 export function SecurityLayer() {
   const cs = securityContent.caseStudy;
+  const others = securityStages.flatMap((s) => s.items).filter((it) => it.where !== 'ITSM');
   return (
-    <section id="security" aria-labelledby="security-title" className="relative pt-24 md:pt-32">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <SectionHeading id="security-title" title={securityContent.title} description={securityContent.description} />
-
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <ol className="lg:col-span-7" aria-label="Etapas de proteção, da requisição ao banco de dados">
-            {securityStages.map((stage, i) => (
-              <li key={stage.id}>
-                <Reveal delay={i * 60} className="surface rounded-md px-4 py-4 sm:px-5">
-                  <h3 className="eyebrow !text-foreground/90">{stage.title}</h3>
-                  <ul className="mt-3 grid gap-2">
-                    {stage.items.map((it) => (
-                      <li key={it.concept} className="flex items-start justify-between gap-4 text-sm">
-                        <span className="text-foreground/90 leading-snug">{it.concept}</span>
-                        <span className="shrink-0 text-xs text-muted-foreground">{it.where}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-                {i < securityStages.length - 1 && (
-                  <span className="spine" aria-hidden style={{ '--sd': `${i * 0.45}s` } as CSSProperties} />
-                )}
-              </li>
-            ))}
-          </ol>
-
-          <Reveal className="lg:col-span-5 lg:sticky lg:top-28 surface rounded-md p-6">
-            <p className="eyebrow">{cs.eyebrow}</p>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">{cs.title}</h3>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{cs.intro}</p>
-            <ul className="mt-4 grid gap-2 text-sm">
-              {cs.items.map((item) => (
-                <li key={item} className="flex gap-2.5">
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-signal" />
-                  <span className="text-foreground/90">{item}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={cs.link.href}
-              data-track="seguranca_itsm"
-              className="mt-6 inline-flex items-center gap-2 rounded-md surface px-5 py-3 text-sm font-medium hover:border-signal/40 hover:text-signal transition-colors min-h-11"
-            >
-              {cs.link.label} <ArrowUpRight aria-hidden className="size-4" />
-            </a>
-          </Reveal>
-        </div>
-      </div>
-    </section>
+    <Reveal as="div" id="security" aria-labelledby="security-title" className="scroll-mt-28 surface rounded-md p-6 md:p-7">
+      <h3 id="security-title" className="text-2xl font-semibold tracking-tight">{securityContent.title}</h3>
+      <p className="mt-4 eyebrow">{cs.title}</p>
+      <ul className="mt-3 grid gap-2 text-sm">
+        {cs.items.map((item) => (
+          <li key={item} className="flex gap-2.5">
+            <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-signal" />
+            <span className="text-foreground/90 leading-snug">{item}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 eyebrow">{securityContent.othersLabel}</p>
+      <ul className="mt-3 grid gap-2 text-sm">
+        {others.map((it) => (
+          <li key={it.concept} className="flex items-start justify-between gap-4">
+            <span className="text-foreground/90 leading-snug">{it.concept}</span>
+            <span className="shrink-0 text-xs text-muted-foreground">{it.where}</span>
+          </li>
+        ))}
+      </ul>
+      <a
+        href={cs.link.href}
+        data-track="seguranca_itsm"
+        className="mt-6 inline-flex items-center gap-2 rounded-md surface px-5 py-3 text-sm font-medium hover:border-signal/40 hover:text-signal transition-colors min-h-11"
+      >
+        {cs.link.label} <ArrowUpRight aria-hidden className="size-4" />
+      </a>
+    </Reveal>
   );
 }

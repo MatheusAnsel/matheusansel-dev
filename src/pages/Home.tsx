@@ -15,9 +15,12 @@ export default function Home() {
     <div className="relative">
       <Hero />
       <Projects />
-      <StackMap />
-      <SecurityLayer />
-      <Quality />
+      <StackMap>
+        <div className="mt-10 grid gap-6 lg:grid-cols-2 items-start">
+          <SecurityLayer />
+          <Quality />
+        </div>
+      </StackMap>
       <About />
       <Experience />
       <Contact />

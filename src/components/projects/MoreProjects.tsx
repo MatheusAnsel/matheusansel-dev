@@ -21,7 +21,7 @@ export function MoreProjects() {
           <p className="mt-3 text-muted-foreground leading-relaxed">{c.description}</p>
         </Reveal>
 
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2 items-start">
           {moreProjects.map((p, i) => {
             const id = `more-${p.id}`;
             return (

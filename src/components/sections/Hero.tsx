@@ -1,18 +1,11 @@
 import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
-import { developerInfo, heroContent } from '@/content';
-import { LayerStack } from '@/components/common/LayerStack';
+import { developerInfo, heroContent, projects } from '@/content';
 import { Reveal } from '@/components/common/Reveal';
-import type { Layer } from '@/content';
 
-// Camadas de um sistema completo, da interface a infraestrutura. So tecnologias que o README
-// do perfil lista; a prova de uso de cada uma esta na secao Stack.
-const heroLayers: Layer[] = [
-  { label: 'Frontend', tech: ['React', 'Next.js', 'TypeScript'] },
-  { label: 'API', tech: ['Node.js', 'Express', 'REST', 'JWT'] },
-  { label: 'Segurança', tech: ['Refresh token rotativo', 'Perfis de acesso', 'RLS', 'HMAC'] },
-  { label: 'Dados', tech: ['PostgreSQL', 'Prisma', 'Migrations'] },
-  { label: 'Infraestrutura', tech: ['Docker', 'GitHub Actions', 'Vercel', 'Render', 'Supabase'] },
-];
+// Lado direito do topo: uma tela real de produto, em vez de uma lista de tecnologias. Usa o painel
+// do ITSM para nao repetir a captura do primeiro projeto, que aparece logo abaixo; sem ela, a do primeiro.
+const lead = projects.find((p) => p.id === 'itsm' && p.shots?.length) ?? projects[0];
+const leadShot = lead?.shots?.[0];
 
 const secondary =
   'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
@@ -82,25 +75,45 @@ export function Hero() {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-5">
-            <LayerStack layers={heroLayers} label={heroContent.layersLabel} variant="hero" scope="#hero" />
-          </div>
+          {leadShot && (
+            <Reveal delay={200} className="lg:col-span-5">
+              <a href={`#project-${lead.id}`} data-track="hero_captura" className="group block">
+                <figure>
+                  <div className="overflow-hidden rounded-md border border-border bg-card elevated-shadow transition-colors group-hover:border-signal/40">
+                    <img
+                      src={leadShot.src}
+                      alt={leadShot.alt}
+                      width={leadShot.width}
+                      height={leadShot.height}
+                      {...{ fetchpriority: "high" }}
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                  </div>
+                  <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm">
+                    <span><span className="text-foreground/90">{lead.title}</span><span className="text-muted-foreground"> · {lead.status}</span></span>
+                    <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground group-hover:text-signal" />
+                  </figcaption>
+                </figure>
+              </a>
+            </Reveal>
+          )}
         </div>
 
         <Reveal
           as="ul"
           delay={120}
           aria-label="Resumo do que entrego"
-          className="hide-scrollbar mt-12 md:mt-20 -mx-6 px-6 flex snap-x snap-mandatory gap-3 overflow-x-auto sm:mx-0 sm:px-0 sm:grid sm:snap-none sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4"
+          className="mt-12 md:mt-16 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"
         >
           {proof.map((item) => (
-            <li key={item.label} className="w-[78%] shrink-0 snap-start sm:w-auto">
+            <li key={item.label}>
               <a
                 href={item.href}
                 className="group block h-full border-t border-border pt-4 pr-2 hover:border-signal/60 transition-colors"
               >
                 <span className="eyebrow group-hover:!text-signal transition-colors">{item.label}</span>
-                <span className="mt-2 block text-[0.9375rem] text-foreground/90 leading-snug">{item.text}</span>
+                <span className="mt-2 block text-sm sm:text-[0.9375rem] text-foreground/90 leading-snug">{item.text}</span>
               </a>
             </li>
           ))}

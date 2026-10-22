@@ -41,7 +41,7 @@ export function LayerStack({ layers, label, variant = 'project', scope, classNam
                   )}
                 >
                   <h4 className="eyebrow !text-foreground/90">{layer.label}</h4>
-                  <p className={cn('mono mt-1.5 text-foreground/90', variant === 'hero' ? 'text-[0.8125rem]' : 'text-sm')}>
+                  <p className={cn('mt-1.5 text-foreground/90', variant === 'hero' ? 'text-[0.8125rem]' : 'text-sm')}>
                     {layer.tech.join(' · ')}
                   </p>
                   {variant === 'project' && layer.note && (

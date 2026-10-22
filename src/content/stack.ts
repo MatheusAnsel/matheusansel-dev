@@ -97,13 +97,6 @@ export const stackRelations: [string, string][] = [
   ['zod', 'openapi'], ['node', 'redis'], ['actions', 'docker'],
 ];
 
-export const studying = {
-  label: 'Em estudo',
-  items: [
-    { label: 'RabbitMQ', note: 'Mensageria' },
-  ],
-};
-
 export interface SecurityStage {
   id: string;
   title: string;

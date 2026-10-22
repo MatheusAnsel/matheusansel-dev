@@ -81,20 +81,6 @@ export const education = {
   period: 'jun/2022 – dez/2024',
 };
 
-export interface TimelineStep {
-  year: string;
-  title: string;
-  text: string;
-}
-
-/** Trajetoria resumida (a lista completa de experiencias fica em `experience`). */
-export const timeline: TimelineStep[] = [
-  { year: '2019', title: 'Suporte técnico de TI', text: 'Manutenção, montagem e diagnóstico de hardware e software. Início do comércio digital autônomo.' },
-  { year: '2022–2024', title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', text: 'UNISUAM - Centro Universitário Augusto Motta.' },
-  { year: '2024+', title: 'Desenvolvimento web autônomo', text: 'Sistemas completos para clientes reais: oficina mecânica, barbearia e criador de conteúdo, além de projetos próprios como o Syre, o ITSM e o brasil-econ-dashboard.' },
-  { year: '2026', title: 'Busca pela primeira posição formal', text: 'Foco em Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior.' },
-];
-
 export interface Certification {
   title: string;
   issuer: string;

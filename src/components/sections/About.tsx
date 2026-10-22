@@ -3,7 +3,7 @@ import { aboutBullets, aboutContent, workStyle } from '@/content';
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative py-24 md:py-32 border-t border-border">
+    <section id="about" aria-labelledby="about-title" className="relative py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-12 max-w-3xl">
           <Reveal>

@@ -14,7 +14,6 @@ import ecanbuyProdutos from '@/assets/projects/ecanbuy-produtos.webp';
 import { profileFeatured, synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
 import type { DiscoveredProject, SyncedShot } from '@/lib/readmeSync';
-import telecallHome from '@/assets/projects/telecall-home.webp';
 import { discovered } from './synced';
 
 // Fonte: README de cada repositorio (e, para a Barbearia, que e privada, o LinkedIn).
@@ -349,7 +348,6 @@ export const staticRepos: DiscoveredProject[] = [
     pitch: 'Projeto acadêmico em grupo, em PHP e MySQL: site de uma empresa de telecomunicações com cadastro e login de usuários, geração de PDF e envio de SMS.',
     status: 'Projeto acadêmico',
     stack: ['PHP', 'MySQL'],
-    shots: [{ src: telecallHome, alt: 'Página principal do Telecall com banners dos serviços', width: 1200, height: 750 }],
     createdAt: '',
   },
 ];
