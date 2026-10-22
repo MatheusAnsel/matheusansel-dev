@@ -6,8 +6,6 @@ import itsmPainel from '@/assets/projects/itsm-painel.webp';
 import itsmChamados from '@/assets/projects/itsm-chamados.webp';
 import econSelic from '@/assets/projects/brasil-econ-selic.webp';
 import econJuro from '@/assets/projects/brasil-econ-juro.webp';
-import telecallHome from '@/assets/projects/telecall-home.webp';
-import telecall2fa from '@/assets/projects/telecall-2fa.webp';
 import barbioPreview from '@/assets/projects/barbio-preview.webp';
 import jotaHero from '@/assets/projects/jotajogadbd-hero.webp';
 import jotaAgenda from '@/assets/projects/jotajogadbd-agenda.webp';
@@ -15,7 +13,9 @@ import ecanbuyHome from '@/assets/projects/ecanbuy-home.webp';
 import ecanbuyProdutos from '@/assets/projects/ecanbuy-produtos.webp';
 import { profileFeatured, synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
-import type { SyncedShot } from '@/lib/readmeSync';
+import type { DiscoveredProject, SyncedShot } from '@/lib/readmeSync';
+import telecallHome from '@/assets/projects/telecall-home.webp';
+import { discovered } from './synced';
 
 // Fonte: README de cada repositorio (e, para a Barbearia, que e privada, o LinkedIn).
 // A ORDEM, o titulo, a descricao e as tecnologias seguem a tabela "Projetos em destaque" do README
@@ -79,7 +79,7 @@ const baseProjects: Project[] = [
     ],
     points: [
       { tag: 'Segurança', text: 'Webhook do WhatsApp validado por HMAC, com deduplicação, porque a Meta reenvia webhooks.' },
-      { tag: 'Segurança', text: 'Login com bcrypt e JWT em cookie httpOnly; RLS ligado em todas as tabelas da gestão.' },
+      { tag: 'Segurança', text: 'RLS ligado em todas as tabelas da gestão, com um teste que falha se uma tabela nova for criada sem RLS; sessão em cookie httpOnly.' },
       { tag: 'Dados', text: 'Total da ordem calculado no servidor, exclusão lógica para preservar o histórico financeiro e faturamento no fuso America/Sao_Paulo.' },
       { tag: 'Testes', text: 'Regras de status, totais, períodos, CSV e RLS cobertas por testes com node:test, rodando no CI.' },
       { tag: 'Produto', text: 'Exportação CSV pensada para o Excel em português, com proteção contra CSV injection.' },
@@ -111,7 +111,7 @@ const baseProjects: Project[] = [
     ],
     points: [
       { tag: 'Segurança', text: 'JWT obrigatório; resposta idêntica para usuário inexistente e senha errada, o que evita enumeração de e-mails.' },
-      { tag: 'Segurança', text: 'Rate limiting geral e mais restrito no login, Helmet, CORS restrito e erros genéricos em produção.' },
+      { tag: 'Segurança', text: 'Refresh token rotativo e perfis de acesso, com limite de tentativas mais restrito no login.' },
       { tag: 'Dados', text: 'Total da venda calculado no servidor, recebimento nunca acima do saldo e CPF/CNPJ validados por dígito verificador.' },
       { tag: 'Testes', text: '280 testes: 255 no back-end contra PostgreSQL real e 25 no front-end com Testing Library.' },
       { tag: 'Infra', text: 'Problemas reais de deploy e de testes documentados no README, cada um com a correção aplicada.' },
@@ -181,7 +181,7 @@ const baseProjects: Project[] = [
       { tag: 'Dados', text: 'Uma série que falha não interrompe as outras, e a execução fica registrada com status de erro.' },
       { tag: 'Testes', text: '87 testes com Vitest contra PostgreSQL e Redis reais; o CI falha se a cobertura cair abaixo do mínimo exigido.' },
       { tag: 'Infra', text: 'O CI sobe a stack inteira em Docker e faz um teste de fumaça, incluindo uma resposta MISS e depois HIT no cache.' },
-      { tag: 'Segurança', text: 'API pública sem login, protegida com Helmet, limite de 120 requisições por minuto por IP e CORS fechado em produção.' },
+      { tag: 'Segurança', text: 'API pública sem login, com limite de 120 requisições por minuto por IP e CORS fechado em produção.' },
     ],
     stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Next.js'],
     shotKind: 'desktop',
@@ -253,34 +253,6 @@ const baseProjects: Project[] = [
     demo: 'https://ecanbuy.vercel.app/',
   },
   {
-    id: 'telecall',
-    title: 'Telecall / ConnectCall',
-    kicker: 'Auditoria de segurança',
-    status: 'Acadêmico, revisado depois',
-    pitch:
-      'Projeto acadêmico em grupo (PHP e MySQL). Meses depois, revisitei o código sozinho e fiz uma auditoria e correção completa de segurança, documentada no repositório.',
-    findings: [
-      { before: 'Consultas SQL montadas por concatenação de string', after: 'Prepared statements (mysqli) em cadastro, login, edição e exclusão' },
-      { before: 'Senhas armazenadas em texto puro', after: 'Hash com bcrypt (password_hash e password_verify)' },
-      { before: 'Credenciais de banco versionadas no código', after: 'Removidas do histórico; variáveis de ambiente documentadas para produção' },
-      { before: 'Falhas de controle de sessão', after: 'Revisão do login/logout e checagem de sessão nas páginas protegidas' },
-      { before: 'Possível IDOR: acesso a registros de outros usuários pelo ID na URL', after: 'Validação de propriedade do recurso antes de editar ou excluir' },
-    ],
-    points: [
-      { tag: 'Segurança', text: 'Cinco classes de vulnerabilidade encontradas e corrigidas, cada uma com a correção descrita no README.' },
-      { tag: 'Produto', text: 'Geração de PDF (DOMPDF), SMS programável e estrutura modular separando páginas, PDF e SMS.' },
-    ],
-    stack: ['PHP', 'MySQL', 'bcrypt'],
-    shotKind: 'desktop',
-    shots: [
-      { src: telecallHome, alt: 'Página principal do Telecall com banners dos serviços', width: 1200, height: 750 },
-      { src: telecall2fa, alt: 'Página do Telecall que explica a autenticação de dois fatores', width: 1200, height: 750 },
-    ],
-    shotsCaption: 'Capturas reais da aplicação.',
-    repo: 'https://github.com/MatheusAnsel/ConnectCall',
-    note: 'A demonstração na AWS foi desativada; o código continua no GitHub.',
-  },
-  {
     id: 'barbearia',
     title: 'Plataforma de agendamento para barbearias',
     kicker: 'Barbearia do Barbio · cliente real',
@@ -311,7 +283,7 @@ const baseProjects: Project[] = [
  * vale o que esta acima. Arquitetura, pontos de engenharia e status continuam sendo editoriais.
  *
  * - README do perfil (vitrine "Projetos em destaque"): ordem, titulo, descricao e tecnologias.
- * - README do projeto: demo, achados (Telecall), contagem de testes (Syre), capturas de tela e,
+ * - README do projeto: demo, contagem de testes (Syre), capturas de tela e,
  *   para quem nao esta na vitrine do perfil, descricao e tecnologias.
  *
  * Capturas: se o README do repositorio trouxer imagens suficientes e com a orientacao do layout do
@@ -364,3 +336,23 @@ export const projects: Project[] = baseProjects
 
 /** Data da ultima atualizacao dos dados vindos do GitHub (vazia se nunca sincronizou). */
 export const syncedAt = synced.generatedAt;
+
+/**
+ * Repositorios com cartao simples em "Outros repositorios", com texto escrito aqui em vez do README.
+ * Telecall: projeto academico em grupo, apresentado de forma neutra e sem destaque.
+ */
+export const staticRepos: DiscoveredProject[] = [
+  {
+    id: 'telecall',
+    repo: 'MatheusAnsel/ConnectCall',
+    title: 'Telecall / ConnectCall',
+    pitch: 'Projeto acadêmico em grupo, em PHP e MySQL: site de uma empresa de telecomunicações com cadastro e login de usuários, geração de PDF e envio de SMS.',
+    status: 'Projeto acadêmico',
+    stack: ['PHP', 'MySQL'],
+    shots: [{ src: telecallHome, alt: 'Página principal do Telecall com banners dos serviços', width: 1200, height: 750 }],
+    createdAt: '',
+  },
+];
+
+/** Cartoes de "Outros repositorios": os descobertos no GitHub e, depois, os de `staticRepos`. */
+export const moreProjects: DiscoveredProject[] = [...discovered, ...staticRepos];

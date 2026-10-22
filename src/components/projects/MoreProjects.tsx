@@ -1,7 +1,7 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { Chip } from '@/components/common/Chip';
 import { Reveal } from '@/components/common/Reveal';
-import { discovered, moreProjectsContent as c } from '@/content';
+import { moreProjects, moreProjectsContent as c } from '@/content';
 
 const link =
   'inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition min-h-11';
@@ -12,7 +12,7 @@ const link =
  * Some sozinho se nao houver nenhum.
  */
 export function MoreProjects() {
-  if (!discovered.length) return null;
+  if (!moreProjects.length) return null;
   return (
     <section aria-labelledby="more-projects-title" className="relative border-t border-border py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
@@ -22,7 +22,7 @@ export function MoreProjects() {
         </Reveal>
 
         <ul className="grid gap-4 md:grid-cols-2">
-          {discovered.map((p, i) => {
+          {moreProjects.map((p, i) => {
             const id = `more-${p.id}`;
             return (
               <Reveal as="li" key={p.repo} delay={i * 60} className="surface flex flex-col rounded-lg p-6">

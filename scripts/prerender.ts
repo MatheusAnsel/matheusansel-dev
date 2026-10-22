@@ -46,13 +46,13 @@ const required = [
   'href="/cv-matheus-ansel-en.pdf"',
   'id="projects"',
   'id="project-oficina"',
-  'id="project-telecall"',
+  'id="project-itsm"',
   'id="security"',
   'id="quality"',
   'id="about"',
   'id="experience"',
   'id="contact"',
-  'Galactic Problem Solver',
+  'Sessão e acesso no ITSM',
 ];
 const missing = required.filter((s) => !html.includes(s));
 if (missing.length) {

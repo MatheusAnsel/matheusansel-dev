@@ -9,7 +9,7 @@ import type { Layer } from '@/content';
 const heroLayers: Layer[] = [
   { label: 'Frontend', tech: ['React', 'Next.js', 'TypeScript'] },
   { label: 'API', tech: ['Node.js', 'Express', 'REST', 'JWT'] },
-  { label: 'Segurança', tech: ['bcrypt', 'Helmet', 'Rate limiting', 'RLS'] },
+  { label: 'Segurança', tech: ['Refresh token rotativo', 'Perfis de acesso', 'RLS', 'HMAC'] },
   { label: 'Dados', tech: ['PostgreSQL', 'Prisma', 'Migrations'] },
   { label: 'Infraestrutura', tech: ['Docker', 'GitHub Actions', 'Vercel', 'Render', 'Supabase'] },
 ];

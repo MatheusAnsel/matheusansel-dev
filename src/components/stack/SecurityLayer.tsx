@@ -2,12 +2,11 @@ import type { CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
 import { SectionHeading } from '@/components/common/SectionHeading';
-import { projects, securityContent, securityStages } from '@/content';
-
-const telecall = projects.find((p) => p.id === 'telecall')!;
+import { securityContent, securityStages } from '@/content';
 
 /** O caminho de uma requisicao ate o banco, e onde cada protecao foi de fato aplicada. */
 export function SecurityLayer() {
+  const cs = securityContent.caseStudy;
   return (
     <section id="security" aria-labelledby="security-title" className="relative pt-24 md:pt-32">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
@@ -36,25 +35,23 @@ export function SecurityLayer() {
           </ol>
 
           <Reveal className="lg:col-span-5 lg:sticky lg:top-28 surface rounded-md p-6">
-            <p className="eyebrow">Caso real</p>
-            <h3 className="mt-3 text-2xl font-semibold tracking-tight">Auditoria do Telecall</h3>
-            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-              Revisei um projeto acadêmico em PHP e MySQL e corrigi cinco classes de vulnerabilidade:
-            </p>
+            <p className="eyebrow">{cs.eyebrow}</p>
+            <h3 className="mt-3 text-2xl font-semibold tracking-tight">{cs.title}</h3>
+            <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{cs.intro}</p>
             <ul className="mt-4 grid gap-2 text-sm">
-              {telecall.findings!.map((f) => (
-                <li key={f.before} className="flex gap-2.5">
+              {cs.items.map((item) => (
+                <li key={item} className="flex gap-2.5">
                   <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-signal" />
-                  <span className="text-foreground/90">{f.after}</span>
+                  <span className="text-foreground/90">{item}</span>
                 </li>
               ))}
             </ul>
             <a
-              href={securityContent.telecallLink.href}
-              data-track="seguranca_telecall"
+              href={cs.link.href}
+              data-track="seguranca_itsm"
               className="mt-6 inline-flex items-center gap-2 rounded-md surface px-5 py-3 text-sm font-medium hover:border-signal/40 hover:text-signal transition-colors min-h-11"
             >
-              {securityContent.telecallLink.label} <ArrowUpRight aria-hidden className="size-4" />
+              {cs.link.label} <ArrowUpRight aria-hidden className="size-4" />
             </a>
           </Reveal>
         </div>

@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   aboutBullets, certifications, developerInfo, education, experience, heroContent, navLinks, projects,
-  qualityStats, securityStages, stackLayers, stackRelations, timeline, workStyle,
+  moreProjects, qualityStats, securityContent, securityStages, stackLayers, stackRelations, timeline, workStyle,
 } from '@/content';
 import { techIcons } from '@/lib/techIcons';
 
@@ -33,7 +33,7 @@ describe('dados do portfolio', () => {
   });
 
   it('projetos seguem a ordem da vitrine do perfil do GitHub e os de fora dela vem depois', () => {
-    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'ecanbuy', 'jotajogadbd', 'telecall', 'barbearia']);
+    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'ecanbuy', 'jotajogadbd', 'barbearia']);
   });
 
   it('demos usam https, ids e titulos nao se repetem e cada projeto traz arquitetura ou achados', () => {
@@ -64,8 +64,13 @@ describe('dados do portfolio', () => {
     expect(b.status.toLowerCase()).toContain('não público');
   });
 
-  it('a demo do Telecall (AWS) saiu do ar e nao e usada', () => {
-    expect(projects.find((p) => p.id === 'telecall')!.demo).toBeUndefined();
+  it('o Telecall fica so como cartao discreto, sem demo e sem falar em falhas corrigidas', () => {
+    expect(projects.some((p) => p.id === 'telecall')).toBe(false);
+    const t = moreProjects.find((p) => p.id === 'telecall')!;
+    expect(t.demo).toBeUndefined();
+    expect(t.pitch).not.toMatch(/vulnerab|auditoria|falha|injection|idor|corrig/i);
+    const corpus = JSON.stringify({ heroContent, securityStages, securityContent }).toLowerCase();
+    expect(corpus).not.toContain('telecall');
   });
 
   it('tecnologias de marca exibidas tem icone mapeado', () => {
@@ -110,9 +115,11 @@ describe('Stack (arquitetura viva)', () => {
 
   it('a camada de seguranca cobre os conceitos pedidos', () => {
     const labels = stackLayers.flatMap((l) => l.nodes.map((n) => n.label.toLowerCase())).join(' ');
-    ['bcrypt', 'rate limiting', 'helmet', 'cors', 'rls', 'hmac', 'sql injection', 'idor', 'jwt'].forEach((c) => {
+    ['refresh token rotativo', 'perfis de acesso', 'rls', 'hmac', 'rate limiting', 'jwt'].forEach((c) => {
       expect(labels, c).toContain(c);
     });
+    // Itens basicos demais para destaque de seguranca.
+    ['bcrypt', 'helmet', 'cors'].forEach((c) => expect(labels, c).not.toContain(c));
     expect(securityStages.length).toBeGreaterThanOrEqual(4);
   });
 
@@ -159,8 +166,9 @@ describe('coerencia com LinkedIn e GitHub', () => {
     expect(developerInfo.stackLine).toEqual(['Node.js', 'TypeScript', 'React', 'PostgreSQL']);
   });
 
-  it('inclui o reconhecimento da NASA e a formacao pela UNISUAM', () => {
-    expect(certifications.some((c) => /Space Apps/.test(c.issuer))).toBe(true);
+  it('inclui a formacao pela UNISUAM e nao usa o selo da NASA como destaque', () => {
+    const corpus = JSON.stringify({ aboutBullets, certifications, timeline }).toLowerCase();
+    expect(corpus).not.toMatch(/nasa|space apps|galactic/);
     expect(education.institution).toContain('UNISUAM');
   });
 

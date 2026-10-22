@@ -51,7 +51,6 @@ export const stackLayers: StackLayer[] = [
     caption: 'Modelagem relacional, regras no banco e migrações',
     nodes: [
       { id: 'postgres', label: 'PostgreSQL', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'barbearia'] },
-      { id: 'mysql', label: 'MySQL', usedIn: ['telecall'] },
       { id: 'prisma', label: 'Prisma', usedIn: ['itsm', 'barbearia'] },
       { id: 'triggers', label: 'Triggers', usedIn: ['syre'] },
       { id: 'migrations', label: 'Migrations', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ'] },
@@ -63,14 +62,11 @@ export const stackLayers: StackLayer[] = [
     label: 'Segurança',
     caption: 'Camadas de proteção, da borda ao banco',
     nodes: [
-      { id: 'bcrypt', label: 'bcrypt', usedIn: ['oficina', 'syre', 'telecall'] },
-      { id: 'helmet', label: 'Helmet', usedIn: ['syre', 'itsm', 'brasil-econ'] },
-      { id: 'cors', label: 'CORS', usedIn: ['syre', 'brasil-econ'] },
-      { id: 'ratelimit', label: 'Rate limiting', usedIn: ['syre', 'itsm', 'brasil-econ'] },
+      { id: 'refresh', label: 'Refresh token rotativo', usedIn: ['syre', 'itsm'], note: 'No ITSM, o reuso de um token derruba todas as sessões' },
+      { id: 'perfis', label: 'Perfis de acesso', usedIn: ['syre', 'itsm'], note: 'Cada perfil vê e faz só o que lhe cabe' },
       { id: 'rls', label: 'RLS', usedIn: ['oficina'], note: 'Row Level Security no PostgreSQL' },
       { id: 'hmac', label: 'HMAC', usedIn: ['oficina'], note: 'Validação de webhook' },
-      { id: 'sqli', label: 'SQL Injection', usedIn: ['telecall'], note: 'Prevenção com prepared statements' },
-      { id: 'idor', label: 'IDOR', usedIn: ['telecall'], note: 'Validação de propriedade do recurso' },
+      { id: 'ratelimit', label: 'Rate limiting', usedIn: ['syre', 'itsm', 'brasil-econ'] },
     ],
   },
   {
@@ -84,7 +80,6 @@ export const stackLayers: StackLayer[] = [
       { id: 'vercel', label: 'Vercel', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd', 'ecanbuy'] },
       { id: 'render', label: 'Render', usedIn: ['syre', 'itsm', 'brasil-econ'] },
       { id: 'supabase', label: 'Supabase', usedIn: ['oficina', 'syre', 'brasil-econ'] },
-      { id: 'aws', label: 'AWS (fundamentos)', usedIn: ['telecall'], note: 'EC2 e Apache na demonstração do Telecall' },
     ],
   },
 ];
@@ -93,12 +88,12 @@ export const stackLayers: StackLayer[] = [
 export const stackRelations: [string, string][] = [
   ['react', 'nextjs'], ['react', 'typescript'], ['nextjs', 'typescript'], ['nextjs', 'tailwind'], ['react', 'framer'],
   ['nextjs', 'vercel'], ['nextjs', 'hmac'], ['nextjs', 'jwt'],
-  ['node', 'express'], ['express', 'rest'], ['express', 'jwt'], ['express', 'zod'], ['express', 'clean'], ['express', 'helmet'],
-  ['express', 'cors'], ['express', 'ratelimit'], ['jwt', 'bcrypt'], ['node', 'render'],
+  ['node', 'express'], ['express', 'rest'], ['express', 'jwt'], ['express', 'zod'], ['express', 'clean'],
+  ['express', 'ratelimit'], ['jwt', 'refresh'], ['refresh', 'perfis'], ['node', 'render'],
   ['clean', 'prisma'], ['prisma', 'postgres'], ['postgres', 'triggers'], ['postgres', 'migrations'], ['postgres', 'rls'],
-  ['postgres', 'supabase'], ['mysql', 'sqli'], ['mysql', 'idor'], ['nextjs', 'redis'],
-  ['docker', 'compose'], ['actions', 'vercel'], ['actions', 'postgres'], ['mysql', 'aws'],
-  ['node', 'nestjs'], ['nestjs', 'prisma'], ['nestjs', 'openapi'], ['nestjs', 'jwt'], ['nestjs', 'helmet'],
+  ['postgres', 'supabase'], ['nextjs', 'redis'],
+  ['docker', 'compose'], ['actions', 'vercel'], ['actions', 'postgres'],
+  ['node', 'nestjs'], ['nestjs', 'prisma'], ['nestjs', 'openapi'], ['nestjs', 'jwt'], ['nestjs', 'perfis'],
   ['zod', 'openapi'], ['node', 'redis'], ['actions', 'docker'],
 ];
 
@@ -121,41 +116,35 @@ export const securityStages: SecurityStage[] = [
     id: 'borda',
     title: 'Borda',
     items: [
-      { concept: 'CORS restrito à origem do frontend', where: 'Syre' },
-      { concept: 'Helmet (headers HTTP de segurança)', where: 'Syre' },
-      { concept: 'Headers de segurança', where: 'EcanBuy' },
+      { concept: 'Limite de tentativas, mais restrito no login', where: 'Syre' },
+      { concept: 'Limite de 120 requisições por minuto por IP', where: 'brasil-econ' },
     ],
-  },
-  {
-    id: 'tentativas',
-    title: 'Limite de tentativas',
-    items: [{ concept: 'Rate limiting geral e mais restrito no login', where: 'Syre' }],
   },
   {
     id: 'identidade',
     title: 'Identidade e sessão',
     items: [
-      { concept: 'JWT em toda a API e bcrypt nas senhas', where: 'Syre' },
-      { concept: 'JWT em cookie httpOnly e bcrypt', where: 'Oficina' },
-      { concept: 'Sessões revisadas e senhas migradas para bcrypt', where: 'Telecall' },
+      { concept: 'Refresh token rotativo guardado como hash; reuso derruba todas as sessões', where: 'ITSM' },
+      { concept: 'Refresh token rotativo e perfis de acesso', where: 'Syre' },
+      { concept: 'Resposta idêntica para usuário inexistente e senha errada', where: 'Syre' },
     ],
   },
   {
     id: 'entrada',
     title: 'Integridade da entrada',
     items: [
-      { concept: 'Webhook validado por HMAC, com comparação timing-safe', where: 'Oficina' },
+      { concept: 'Webhook validado por HMAC, com comparação timing-safe e deduplicação', where: 'Oficina' },
+      { concept: 'Anexos validados pelos bytes do arquivo, não pela extensão', where: 'ITSM' },
       { concept: 'CPF e CNPJ validados por dígito verificador', where: 'Syre' },
-      { concept: 'Entradas das Server Actions validadas', where: 'EcanBuy' },
     ],
   },
   {
-    id: 'banco',
-    title: 'Dados',
+    id: 'acesso',
+    title: 'Acesso aos dados',
     items: [
       { concept: 'RLS em todas as tabelas, com teste que impede tabela sem RLS', where: 'Oficina' },
-      { concept: 'Prepared statements contra SQL Injection', where: 'Telecall' },
-      { concept: 'Validação de propriedade do recurso contra IDOR', where: 'Telecall' },
+      { concept: 'Solicitante só vê os próprios chamados (404, não 403, para os dos outros)', where: 'ITSM' },
+      { concept: 'Trava otimista contra edição simultânea', where: 'ITSM' },
     ],
   },
 ];

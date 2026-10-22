@@ -162,7 +162,7 @@ describe('Mais projetos com captura', () => {
     expect(img).toHaveAttribute('src', '/synced/novo-1-abcdef12.png');
     expect(img).toHaveAttribute('width', '1440');
     expect(img).toHaveAttribute('height', '900');
-    expect(screen.getAllByRole('img')).toHaveLength(1);
+    expect(screen.queryByRole('img', { name: /de Sem/ })).toBeNull();
     vi.doUnmock('@/content/synced');
   });
 });

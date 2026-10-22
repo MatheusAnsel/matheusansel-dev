@@ -16,7 +16,7 @@ export const heroContent = {
   proof: [
     { label: 'Em produção', text: 'Sistema de gestão e atendimento por WhatsApp numa oficina mecânica real', href: '#project-oficina' },
     { label: 'Testes', text: `${qualityStats.total} testes automatizados no Syre, com CI`, href: '#quality' },
-    { label: 'Segurança', text: 'Auditoria e correção de SQL Injection e IDOR', href: '#security' },
+    { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#security' },
     { label: 'Back-end', text: 'APIs REST com JWT e rate limiting; PostgreSQL com migrations e RLS', href: '#stack' },
   ],
   layersLabel: 'Camadas de um sistema completo: frontend, API, segurança, dados e infraestrutura',
@@ -45,7 +45,7 @@ export const projectsContent = {
 export const moreProjectsContent = {
   title: 'Outros repositórios públicos',
   description:
-    'Repositórios públicos novos entram aqui sozinhos, com descrição, tecnologias e links tirados do README. Os projetos acima são os que detalhei.',
+    'Repositórios novos entram aqui sozinhos, com descrição e links tirados do README.',
   demo: 'Ver publicado',
   repo: 'Ver código',
 };
@@ -63,7 +63,19 @@ export const securityContent = {
   title: 'Segurança',
   description:
     'O caminho de uma requisição até o banco e onde apliquei cada proteção nos meus projetos.',
-  telecallLink: { label: 'Ver a auditoria do Telecall', href: '#project-telecall' },
+  caseStudy: {
+    eyebrow: 'Caso real',
+    title: 'Sessão e acesso no ITSM',
+    intro: 'Como o ITSM protege a sessão e separa o que cada perfil pode ver:',
+    items: [
+      'Token de acesso de 15 minutos mantido só em memória',
+      'Refresh token rotativo em cookie httpOnly e SameSite=Strict, restrito a /api/auth',
+      'Refresh guardado como hash; reusar um token já usado derruba todas as sessões do usuário',
+      'Solicitante só vê os próprios chamados, e a API responde 404, não 403, para os de outras pessoas',
+      'Anexos validados pelos bytes do arquivo e baixados só por rota autenticada',
+    ],
+    link: { label: 'Ver o ITSM', href: '#project-itsm' },
+  },
 };
 
 export const qualityContent = {
@@ -76,7 +88,7 @@ export const experienceContent = {
   title: 'Experiência',
   description: 'Do suporte técnico ao desenvolvimento de sistemas completos.',
   detailsTitle: 'Atuação e formação',
-  certificationsTitle: 'Certificações e reconhecimento',
+  certificationsTitle: 'Cursos complementares',
 };
 
 export const githubContent = {

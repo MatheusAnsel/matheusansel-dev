@@ -28,7 +28,6 @@ export const developerInfo = {
 export const aboutBullets: string[] = [
   'Desenvolvedor full stack, do banco de dados à interface.',
   'Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019, com atendimento a usuários e diagnóstico e conserto de computadores, notebooks, impressoras e periféricos.',
-  'Reconhecido como Galactic Problem Solver no NASA International Space Apps Challenge 2024.',
   'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês técnico intermediário.',
 ];
 
@@ -91,7 +90,7 @@ export interface TimelineStep {
 /** Trajetoria resumida (a lista completa de experiencias fica em `experience`). */
 export const timeline: TimelineStep[] = [
   { year: '2019', title: 'Suporte técnico de TI', text: 'Manutenção, montagem e diagnóstico de hardware e software. Início do comércio digital autônomo.' },
-  { year: '2022–2024', title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', text: 'UNISUAM. Em 2024, Galactic Problem Solver no NASA International Space Apps Challenge.' },
+  { year: '2022–2024', title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas', text: 'UNISUAM - Centro Universitário Augusto Motta.' },
   { year: '2024+', title: 'Desenvolvimento web autônomo', text: 'Sistemas completos para clientes reais: oficina mecânica, barbearia e criador de conteúdo, além de projetos próprios como o Syre, o ITSM e o brasil-econ-dashboard.' },
   { year: '2026', title: 'Busca pela primeira posição formal', text: 'Foco em Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior.' },
 ];
@@ -103,6 +102,5 @@ export interface Certification {
 }
 
 export const certifications: Certification[] = [
-  { title: 'Galactic Problem Solver', issuer: 'NASA International Space Apps Challenge', year: '2024' },
   { title: 'Fundamentos de Programação com C# e .NET', issuer: 'Udemy', year: '2026' },
 ];

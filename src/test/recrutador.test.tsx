@@ -71,10 +71,8 @@ describe('projetos em cartoes compactos', () => {
     });
   });
 
-  it('o Telecall abre com os achados visiveis, porque e o que prova o projeto', () => {
+  it('o detalhe dos cartoes compactos comeca recolhido', () => {
     const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
-    const details = container.querySelector<HTMLDetailsElement>('#project-telecall details')!;
-    expect(details.open).toBe(true);
     const barbio = container.querySelector<HTMLDetailsElement>('#project-barbearia details')!;
     expect(barbio.open).toBe(false);
   });
@@ -97,7 +95,7 @@ describe('pre-render do build', () => {
     expect(html).toContain('<h1');
     expect(html).toContain(`href="${developerInfo.cvUrl}"`);
     expect(html).toContain(`href="${developerInfo.cvEnUrl}"`);
-    expect(html).toContain('Galactic Problem Solver');
+    expect(html).toContain('Sessão e acesso no ITSM');
     ['projects', 'security', 'quality', 'about', 'experience', 'contact', ...projects.map((p) => `project-${p.id}`)].forEach((id) => {
       expect(html, id).toContain(`id="${id}"`);
     });

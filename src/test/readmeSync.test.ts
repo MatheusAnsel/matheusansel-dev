@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildEntry, capText, cleanText, extractStack, KNOWN_TECH, normalizeDemo, parseProfileFeatured, parseReadme, parseTests } from '@/lib/readmeSync';
 import { synced } from '@/content/synced';
+import { discovery } from '@/content/sync';
 import { projects, syncSources } from '@/content';
 
 const SYRE = `<div align="center">
@@ -154,9 +155,9 @@ describe('arquivo sincronizado publicado (src/content/projects.synced.json)', ()
     });
   });
 
-  it('o Telecall nunca recebe demo (a demonstracao na AWS saiu do ar)', () => {
-    expect(synced.projects.telecall.demo).toBeUndefined();
-    expect(projects.find((p) => p.id === 'telecall')!.demo).toBeUndefined();
+  it('o Telecall nao e sincronizado nem descoberto: tem cartao proprio com texto neutro', () => {
+    expect(syncSources.some((s) => s.repo === 'MatheusAnsel/ConnectCall')).toBe(false);
+    expect(discovery.ignore).toContain('ConnectCall');
   });
 
   it('o numero de testes do site e o do README sincronizado', () => {
@@ -172,7 +173,6 @@ describe('arquivo sincronizado publicado (src/content/projects.synced.json)', ()
 // ---------------------------------------------------------------------------
 import { buildDiscovered, isDiscoverable, parseStatus, slugify, type RepoInfo } from '@/lib/readmeSync';
 import { discovered } from '@/content';
-import { discovery } from '@/content/sync';
 
 const repo = (over: Partial<RepoInfo> = {}): RepoInfo => ({
   name: 'novo-projeto',

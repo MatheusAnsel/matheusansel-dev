@@ -2,7 +2,7 @@
 // O script (scripts/sync-projects.ts) le esta lista; o site aplica o resultado em projects.ts.
 //
 // Sincronizado do README/repositorio: descricao (pitch), tecnologias (chips), link de demo
-// (homepage do repo), tabela de achados (Telecall) e contagem de testes (Syre).
+// (homepage do repo) e contagem de testes (Syre).
 // NAO sincronizado (decisao editorial, fica em projects.ts): arquitetura em camadas, pontos
 // de engenharia, status e capturas de tela.
 //
@@ -28,14 +28,13 @@ export const syncSources: SyncSource[] = [
   { id: 'itsm', repo: 'MatheusAnsel/ITSM', demo: 'homepage' },
   { id: 'brasil-econ', repo: 'MatheusAnsel/brasil-econ-dashboard', demo: 'homepage' },
   { id: 'ecanbuy', repo: 'MatheusAnsel/Ecanbuy', demo: 'homepage' },
-  { id: 'telecall', repo: 'MatheusAnsel/ConnectCall', demo: 'none', findings: true },
 ];
 
 /**
  * README do perfil: a tabela "Projetos em destaque" define a ORDEM dos projetos no site e o titulo,
  * a descricao e as tecnologias de cada um (o portfolio fica igual ao perfil do GitHub). A capa do
  * cartao so e usada como captura se o README do proprio projeto nao tiver imagens, porque la elas
- * estao em resolucao maior. Projetos curados fora da tabela (Telecall, Barbearia) vem depois.
+ * estao em resolucao maior. Projetos curados fora da tabela (Barbearia) vem depois.
  */
 export const profileSource = { repo: 'MatheusAnsel/MatheusAnsel' };
 
@@ -49,7 +48,8 @@ export const profileSource = { repo: 'MatheusAnsel/MatheusAnsel' };
 export const discovery = {
   owner: 'MatheusAnsel',
   profileRepo: 'MatheusAnsel',
-  ignore: [] as string[],
+  // ConnectCall (Telecall) tem cartao proprio em `staticRepos`, com texto neutro, em vez do README.
+  ignore: ['ConnectCall'] as string[],
   optOutTopic: 'portfolio-ignore',
   max: 12,
 };
