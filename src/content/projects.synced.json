@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-22T22:51:16.249Z",
+  "generatedAt": "2026-10-23T17:14:12.412Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: sistema em uso por uma oficina mecânica real, com site e atendimento automatizado via WhatsApp.",
@@ -183,52 +183,6 @@
           "height": 900
         }
       ]
-    },
-    "telecall": {
-      "pitch": "Aplicação corporativa de comunicação — projeto acadêmico revisitado e submetido a uma auditoria completa de segurança.",
-      "stack": [
-        "PHP",
-        "MySQL",
-        "JavaScript",
-        "bcrypt"
-      ],
-      "findings": [
-        {
-          "before": "Consultas SQL montadas por concatenação de string",
-          "after": "Migrado para prepared statements (mysqli) em todo o cadastro, login, edição e exclusão de dados"
-        },
-        {
-          "before": "Senhas armazenadas em texto puro",
-          "after": "Hash com bcrypt (password_hash / password_verify)"
-        },
-        {
-          "before": "Credenciais de banco versionadas no código",
-          "after": "Removidas do histórico; config.php documentado para uso de variáveis de ambiente em produção"
-        },
-        {
-          "before": "Falhas de controle de sessão",
-          "after": "Revisão do fluxo de login/logout e checagem de sessão nas páginas protegidas"
-        },
-        {
-          "before": "Possível IDOR (acesso a registros de outros usuários via ID na URL)",
-          "after": "Validação de propriedade do recurso antes de editar/excluir"
-        }
-      ],
-      "readme": "baee112",
-      "shots": [
-        {
-          "src": "/synced/telecall-1-cd5d87ff.png",
-          "alt": "Página principal com banners de serviços",
-          "width": 1440,
-          "height": 900
-        },
-        {
-          "src": "/synced/telecall-2-d361ca07.png",
-          "alt": "Página explicando autenticação de dois fatores",
-          "width": 1440,
-          "height": 900
-        }
-      ]
     }
   },
   "discovered": [
@@ -289,7 +243,7 @@
       {
         "repo": "MatheusAnsel/syre",
         "title": "Syre",
-        "pitch": "Controle financeiro com clientes, fornecedores, estoque, vendas e contas a receber. Mais de 250 testes automatizados, refresh token rotativo, perfis de acesso e API em OpenAPI.",
+        "pitch": "Controle financeiro com clientes, fornecedores, estoque, vendas e contas a receber. 280 testes automatizados, refresh token rotativo, perfis de acesso e API em OpenAPI.",
         "stack": [
           "React",
           "Node.js",
@@ -378,6 +332,6 @@
         }
       }
     ],
-    "readme": "a57a36c"
+    "readme": "87ad9f2"
   }
 }
