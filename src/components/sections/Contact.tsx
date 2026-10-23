@@ -21,7 +21,7 @@ export function Contact() {
             <a
               href={`mailto:${developerInfo.email}`}
               data-track="contato_email"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-11"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white text-black font-semibold hover:bg-white/85 transition min-h-11"
             >
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>

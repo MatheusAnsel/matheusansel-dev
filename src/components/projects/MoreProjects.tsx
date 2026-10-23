@@ -56,7 +56,7 @@ export function MoreProjects() {
                         target="_blank"
                         rel="noreferrer"
                         data-track={`projeto_${p.id}_publicado`}
-                        className={`${link} bg-signal font-semibold text-signal-foreground hover:brightness-110`}
+                        className={`${link} bg-white font-semibold text-black hover:bg-white/85`}
                       >
                         {c.demo} <ArrowUpRight aria-hidden className="size-4" />
                         <span className="sr-only"> (abre em nova aba)</span>

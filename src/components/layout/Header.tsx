@@ -82,7 +82,7 @@ export function Header() {
             <a
               href="#contact"
               data-track="header_contato"
-              className="inline-flex items-center px-4 py-2 rounded-md bg-signal text-signal-foreground text-sm font-semibold hover:brightness-110 transition min-h-11"
+              className="inline-flex items-center px-4 py-2 rounded-md bg-white text-black text-sm font-semibold hover:bg-white/85 transition min-h-11"
             >
               Contato
             </a>

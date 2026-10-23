@@ -1,14 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Portfolio V3 — preto com uma unica cor de destaque (--signal). Somente tema escuro.
- * 3D = CSS perspective + translate3d (sem WebGL). Todo movimento respeita prefers-reduced-motion.
+/* Portfolio V3 — fundo preto puro, sem nada atras do conteudo, botoes brancos e uma cor de destaque
+ * (--signal) para detalhes. Somente tema escuro. Todo movimento respeita prefers-reduced-motion.
  */
 
 :root {
-  --background: hsl(24 8% 6%);
+  --background: #000;
   --foreground: hsl(36 24% 94%);
-  --card: hsl(24 7% 8%);
+  --card: hsl(0 0% 5%);
   --card-foreground: hsl(0 0% 98%);
   --popover: hsl(0 0% 6%);
   --popover-foreground: hsl(0 0% 98%);
@@ -33,7 +33,7 @@
   --gradient-fade: radial-gradient(circle at 50% 0%, hsl(0 0% 100% / 0.04), transparent 60%);
   --shadow-card: none;
   --shadow-elevated: 0 1px 3px hsl(0 0% 0% / 0.4);
-  --surface: hsl(24 7% 9%);
+  --surface: hsl(0 0% 5%);
   --surface-border: hsl(36 20% 90% / 0.08);
   --hairline: hsl(0 0% 100% / 0.08);
 

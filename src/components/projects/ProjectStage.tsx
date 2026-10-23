@@ -68,7 +68,7 @@ function Links({ p }: { p: Project }) {
             target="_blank"
             rel="noreferrer"
             data-track={`projeto_${p.id}_publicado`}
-            className={`${external} bg-signal text-signal-foreground font-semibold hover:brightness-110`}
+            className={`${external} bg-white text-black font-semibold hover:bg-white/85`}
           >
             {labels.demo} <ArrowUpRight aria-hidden className="size-4" />
             <span className="sr-only"> (abre em nova aba)</span>

@@ -45,7 +45,7 @@ export function Hero() {
               <a
                 href={ctas.projects.href}
                 data-track="hero_explorar_projetos"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-signal text-signal-foreground font-semibold hover:brightness-110 transition min-h-12"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
               >
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

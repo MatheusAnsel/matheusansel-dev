@@ -2,12 +2,10 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { navHrefFor, navLinks, navSectionIds } from '@/content';
-import { isBackdropPaused, setBackdropPaused, subscribeBackdrop } from '@/lib/backdrop';
 import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/sections/Hero';
 
 afterEach(() => {
-  setBackdropPaused(false);
   localStorage.clear();
 });
 
@@ -38,32 +36,6 @@ describe('topo', () => {
       expect(a).toHaveAttribute('target', '_blank');
       expect(a.getAttribute('rel')).toContain('noreferrer');
     });
-  });
-});
-
-describe('pausar o fundo animado', () => {
-  it('guarda a escolha, avisa quem ouve e persiste no navegador', () => {
-    const listener = vi.fn();
-    const off = subscribeBackdrop(listener);
-    expect(isBackdropPaused()).toBe(false);
-    setBackdropPaused(true);
-    setBackdropPaused(true);
-    expect(isBackdropPaused()).toBe(true);
-    expect(localStorage.getItem('backdrop:paused')).toBe('1');
-    expect(listener).toHaveBeenCalledTimes(1);
-    off();
-  });
-
-  it('o botao do rodape alterna o estado e usa aria-pressed', () => {
-    render(<Footer />);
-    const button = screen.getByRole('button', { name: /Pausar animação do fundo/i });
-    expect(button).toHaveAttribute('aria-pressed', 'false');
-    fireEvent.click(button);
-    expect(isBackdropPaused()).toBe(true);
-    const resume = screen.getByRole('button', { name: /Retomar animação do fundo/i });
-    expect(resume).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(resume);
-    expect(isBackdropPaused()).toBe(false);
   });
 });
 
