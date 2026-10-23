@@ -76,7 +76,7 @@ export function StackMap({ children }: { children?: ReactNode }) {
           <div ref={boxRef} className="relative grid gap-3">
 
             {stackLayers.map((layer, i) => (
-              <Reveal key={layer.id} delay={i * 60} className="relative grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8 rounded-md surface px-4 py-3.5 md:px-6 md:py-4">
+              <Reveal key={layer.id} delay={i * 60} className="relative grid gap-3 md:grid-cols-[12rem_1fr] md:gap-8 tile px-5 py-4 md:px-7 md:py-5">
                 <div>
                   <h3 className="eyebrow !text-foreground/90">
                     {layer.label}
@@ -99,7 +99,7 @@ export function StackMap({ children }: { children?: ReactNode }) {
                           onBlur={() => setHover(null)}
                           onClick={() => setPinned((p) => (p === n.id ? null : n.id))}
                           className={cn(
-                            'min-h-11 rounded-md border px-3 py-2 text-sm transition-colors bg-card',
+                            'min-h-11 rounded-full border px-3 py-2 text-sm transition-colors bg-card',
                             isActive ? 'border-signal text-signal' : isRelated ? 'border-signal/50 text-foreground' : 'border-border text-foreground/85 hover:border-signal/40',
                             active && !isActive && !isRelated && 'opacity-40',
                           )}

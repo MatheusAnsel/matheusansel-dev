@@ -7,7 +7,7 @@
 
 :root {
   --background: #000;
-  --foreground: hsl(36 24% 94%);
+  --foreground: #fff;
   --card: hsl(0 0% 5%);
   --card-foreground: hsl(0 0% 98%);
   --popover: hsl(0 0% 6%);
@@ -15,31 +15,31 @@
   --primary: hsl(0 0% 98%);
   --primary-foreground: hsl(0 0% 4%);
   --primary-glow: hsl(0 0% 100%);
-  --secondary: hsl(24 6% 12%);
+  --secondary: hsl(0 0% 12%);
   --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(24 6% 12%);
-  --muted-foreground: hsl(30 8% 66%);
+  --muted: hsl(0 0% 12%);
+  --muted-foreground: hsl(0 0% 64%);
   --accent: hsl(0 0% 98%);
   --accent-foreground: hsl(0 0% 4%);
   --destructive: hsl(0 84% 60%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(24 6% 17%);
-  --input: hsl(24 6% 12%);
+  --border: hsl(0 0% 15%);
+  --input: hsl(0 0% 12%);
   --ring: hsl(0 0% 98%);
-  --radius: 0.375rem;
+  --radius: 1rem;
 
   /* Effects — restrained, no color */
   --gradient-subtle: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 6%));
   --gradient-fade: radial-gradient(circle at 50% 0%, hsl(0 0% 100% / 0.04), transparent 60%);
   --shadow-card: none;
   --shadow-elevated: 0 1px 3px hsl(0 0% 0% / 0.4);
-  --surface: hsl(0 0% 5%);
-  --surface-border: hsl(36 20% 90% / 0.08);
+  --surface: hsl(0 0% 7%);
+  --surface-border: transparent;
   --hairline: hsl(0 0% 100% / 0.08);
 
-  /* Unica cor de destaque: links, CTAs, estados, linhas de conexao e elementos interativos. */
-  --signal: hsl(4 62% 62%);
-  --signal-foreground: hsl(0 0% 4%);
+  /* Visual em preto e branco: o "destaque" e o proprio branco (links, estados, foco, linhas). */
+  --signal: #fff;
+  --signal-foreground: #000;
 }
 
 .dark { color-scheme: dark; }
@@ -72,7 +72,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-display: 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 }
@@ -88,21 +88,24 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.012em;
-    font-optical-sizing: auto;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
+  h4, h5, h6 { letter-spacing: -0.01em; line-height: 1.3; }
   :focus-visible {
     outline: 2px solid var(--signal);
     outline-offset: 3px;
     border-radius: 4px;
   }
-  ::selection { background: hsl(4 62% 62% / 0.3); }
+  ::selection { background: #fff; color: #000; }
 }
 
 @layer utilities {
   .surface {
     background: var(--surface);
     border: 1px solid var(--surface-border);
+    border-radius: 1.25rem;
   }
   .card-shadow { box-shadow: var(--shadow-card); }
   .elevated-shadow { box-shadow: var(--shadow-elevated); }
@@ -122,7 +125,30 @@
     font-weight: 500;
     font-family: var(--font-sans);
     letter-spacing: 0;
-    color: hsl(30 8% 68%);
+    color: hsl(0 0% 64%);
+  }
+  /* Cartao: superficie um tom acima do preto, cantos bem arredondados, sem borda. */
+  .tile {
+    background: var(--surface);
+    border-radius: 1.75rem;
+  }
+  /* Midia no topo do cartao: ocupa a largura toda, com fundo claro para telas escuras nao sumirem. */
+  .tile-media {
+    background: hsl(0 0% 12%);
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  /* Etiqueta em pilula (status). */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: #fff;
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.4rem 0.7rem;
   }
   .mono { font-family: var(--font-mono); }
   .text-balance { text-wrap: balance; }

@@ -7,8 +7,8 @@ export function SecurityLayer() {
   const cs = securityContent.caseStudy;
   const others = securityStages.flatMap((s) => s.items).filter((it) => it.where !== 'ITSM');
   return (
-    <Reveal as="div" id="security" aria-labelledby="security-title" className="scroll-mt-28 surface rounded-md p-6 md:p-7">
-      <h3 id="security-title" className="text-2xl font-semibold tracking-tight">{securityContent.title}</h3>
+    <Reveal as="div" id="security" aria-labelledby="security-title" className="scroll-mt-28 tile p-7 md:p-9">
+      <h3 id="security-title" className="text-3xl font-bold tracking-tight">{securityContent.title}</h3>
       <p className="mt-4 eyebrow">{cs.title}</p>
       <ul className="mt-3 grid gap-2 text-sm">
         {cs.items.map((item) => (
@@ -30,7 +30,7 @@ export function SecurityLayer() {
       <a
         href={cs.link.href}
         data-track="seguranca_itsm"
-        className="mt-6 inline-flex items-center gap-2 rounded-md surface px-5 py-3 text-sm font-medium hover:border-signal/40 hover:text-signal transition-colors min-h-11"
+        className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-medium hover:border-white transition-colors min-h-11"
       >
         {cs.link.label} <ArrowUpRight aria-hidden className="size-4" />
       </a>

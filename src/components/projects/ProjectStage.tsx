@@ -12,7 +12,7 @@ import { projectsContent, type Project } from '@/content';
 const { labels } = projectsContent;
 
 const external =
-  'inline-flex items-center gap-2 px-5 py-3 rounded-md font-medium transition min-h-11';
+  'inline-flex items-center gap-2 px-5 py-3 rounded-full font-medium transition min-h-11';
 
 const shotFrame = 'overflow-hidden rounded-md border border-border bg-card elevated-shadow';
 
@@ -25,20 +25,21 @@ interface Props {
    * arquitetura e achados vao para um bloco recolhivel (continuam no HTML, so ficam fechados).
    */
   compact?: boolean;
+  /** Cartao de destaque: ocupa a largura toda da grade, com a imagem ao lado do texto. */
+  featured?: boolean;
 }
 
-function Heading({ p, index, total, titleId }: { p: Project; index: number; total: number; titleId: string }) {
+function Heading({ p, index, total, titleId, featured = false }: { p: Project; index: number; total: number; titleId: string; featured?: boolean }) {
   return (
-    <>
-      <p className="text-sm text-muted-foreground">Projeto {index + 1} de {total}</p>
-      <h3 id={titleId} className="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-balance">{p.title}</h3>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="pill">{p.status}</span>
         <span className="eyebrow">{p.kicker}</span>
-        <span aria-hidden className="text-muted-foreground">·</span>
-        <span className="text-sm font-medium text-signal">{p.status}</span>
+        <span className="sr-only">Projeto {index + 1} de {total}</span>
       </div>
-      <p className="mt-5 text-muted-foreground leading-relaxed">{p.pitch}</p>
-    </>
+      <h3 id={titleId} className={cn('mt-4 font-bold tracking-tight text-balance', featured ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl')}>{p.title}</h3>
+      <p className="mt-4 text-muted-foreground leading-relaxed">{p.pitch}</p>
+    </div>
   );
 }
 
@@ -49,7 +50,7 @@ function Points({ p }: { p: Project }) {
       <ul className="grid gap-3">
         {p.points.map((pt) => (
           <li key={pt.text} className="flex gap-3 text-sm leading-relaxed">
-            <span className="mt-px w-[4.6rem] shrink-0 text-xs font-medium text-signal">{pt.tag}</span>
+            <span className="mt-px w-[4.6rem] shrink-0 text-xs font-medium text-foreground">{pt.tag}</span>
             <span className="text-foreground/90">{pt.text}</span>
           </li>
         ))}
@@ -80,13 +81,13 @@ function Links({ p }: { p: Project }) {
             target="_blank"
             rel="noreferrer"
             data-track={`projeto_${p.id}_codigo`}
-            className={`${external} surface hover:bg-secondary hover:border-signal/40`}
+            className={`${external} border border-white/25 hover:border-white`}
           >
             <Github aria-hidden className="size-4" /> {labels.repo} <ArrowUpRight aria-hidden className="size-4" />
             <span className="sr-only"> (abre em nova aba)</span>
           </a>
         ) : (
-          <span className={`${external} surface text-muted-foreground`}>
+          <span className={`${external} border border-white/15 text-muted-foreground`}>
             <Lock aria-hidden className="size-4" /> {labels.privateCode}
           </span>
         )}
@@ -113,7 +114,7 @@ function Findings({ p }: { p: Project }) {
       <h4 className="eyebrow mb-4">{labels.findingsTitle}</h4>
       <ul className="grid gap-3">
         {p.findings.map((f, i) => (
-          <Reveal as="li" key={f.before} delay={i * 70} className="surface rounded-md px-4 py-3.5 sm:px-5">
+          <Reveal as="li" key={f.before} delay={i * 70} className="surface rounded-full px-4 py-3.5 sm:px-5">
             <p className="text-sm text-muted-foreground">
               <span className="sr-only">{labels.before}: </span>
               <span aria-hidden className="mr-2 text-xs font-medium">{labels.before}</span>
@@ -155,7 +156,7 @@ function useProjectView(id: string, ref: RefObject<HTMLElement>) {
  * links) enquanto as capturas reais e a arquitetura passam em profundidade pela direita.
  * Em `compact`, o mesmo conteudo vira um cartao curto com o detalhe recolhido.
  */
-export function ProjectStage({ project: p, index, total, compact = false }: Props) {
+export function ProjectStage({ project: p, index, total, compact = false, featured = false }: Props) {
   const ref = useScrollProgress<HTMLElement>();
   const titleId = `project-title-${p.id}`;
   useProjectView(p.id, ref);
@@ -165,60 +166,56 @@ export function ProjectStage({ project: p, index, total, compact = false }: Prop
     // Sem arquitetura em camadas, o que prova o projeto sao os achados: ja chegam abertos.
     const openByDefault = !p.layers?.length && Boolean(p.findings?.length);
     return (
-      <article ref={ref} id={`project-${p.id}`} aria-labelledby={titleId} className="relative border-t border-border py-12 md:py-16">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8">
-          <div className={cn('grid gap-8 lg:gap-12', first && 'lg:grid-cols-12')}>
-            <div className={cn('grid content-start gap-5', first ? 'lg:col-span-7' : 'max-w-3xl')}>
-              <Reveal>
-                <Heading p={p} index={index} total={total} titleId={titleId} />
-              </Reveal>
-              <Reveal delay={80} className="flex flex-wrap gap-1.5">
-                {p.stack.map((s) => <Chip key={s} label={s} />)}
-              </Reveal>
-              <Reveal delay={120}>
-                <Links p={p} />
-              </Reveal>
+      <article
+        ref={ref}
+        id={`project-${p.id}`}
+        aria-labelledby={titleId}
+        className={cn('tile flex flex-col overflow-hidden', featured && 'md:col-span-2')}
+      >
+        <div className={cn('grid', featured && first && 'lg:grid-cols-2 lg:items-stretch')}>
+          {first && (
+            <figure className={cn('tile-media', featured && 'lg:order-2')}>
+              <img
+                src={first.src}
+                alt={first.alt}
+                width={first.width}
+                height={first.height}
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover object-top"
+              />
+              {p.shotsCaption && <figcaption className="sr-only">{p.shotsCaption}</figcaption>}
+            </figure>
+          )}
+          <div className={cn('grid content-start gap-5 p-6 md:p-8', featured && 'lg:p-10')}>
+            <Heading p={p} index={index} total={total} titleId={titleId} featured={featured} />
+            <div className="flex flex-wrap gap-1.5">
+              {p.stack.map((s) => <Chip key={s} label={s} />)}
             </div>
-
-            {first && (
-              <Reveal as="figure" delay={100} className="lg:col-span-5 self-start">
-                <div className={shotFrame}>
-                  <img
-                    src={first.src}
-                    alt={first.alt}
-                    width={first.width}
-                    height={first.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full"
-                  />
-                </div>
-                {p.shotsCaption && <figcaption className="mt-3 text-sm text-muted-foreground">{p.shotsCaption}</figcaption>}
-              </Reveal>
-            )}
+            <Links p={p} />
           </div>
-
-          <details open={openByDefault} className="group mt-8 rounded-md surface">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-md px-5 py-3 text-sm font-medium hover:text-signal [&::-webkit-details-marker]:hidden">
-              <span>{openByDefault ? labels.detailsFindings : labels.details}</span>
-              <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
-            </summary>
-            <div className="grid gap-10 px-5 pb-8 pt-3 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-5">
-                <Points p={p} />
-              </div>
-              <div className="grid content-start gap-10 lg:col-span-7">
-                <Architecture p={p} />
-                <Findings p={p} />
-                {rest.map((s) => (
-                  <div key={s.src} className={shotFrame}>
-                    <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" className="block h-auto w-full" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </details>
         </div>
+
+        <details open={openByDefault} className="group mt-auto border-t border-border">
+          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-6 py-4 text-sm font-medium text-muted-foreground hover:text-foreground md:px-8 [&::-webkit-details-marker]:hidden">
+            <span>{openByDefault ? labels.detailsFindings : labels.details}</span>
+            <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
+          </summary>
+          <div className={cn('grid gap-10 px-6 pb-8 pt-2 md:px-8', featured && 'lg:grid-cols-2 lg:gap-14')}>
+            <div>
+              <Points p={p} />
+            </div>
+            <div className="grid content-start gap-10">
+              <Architecture p={p} />
+              <Findings p={p} />
+              {rest.map((s) => (
+                <div key={s.src} className="overflow-hidden rounded-2xl">
+                  <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" className="block h-auto w-full" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
       </article>
     );
   }

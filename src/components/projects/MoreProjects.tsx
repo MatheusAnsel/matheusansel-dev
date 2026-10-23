@@ -4,7 +4,7 @@ import { Reveal } from '@/components/common/Reveal';
 import { moreProjects, moreProjectsContent as c } from '@/content';
 
 const link =
-  'inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition min-h-11';
+  'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition min-h-11';
 
 /**
  * Repositorios publicos novos, descobertos automaticamente pela sincronizacao com o GitHub.
@@ -17,7 +17,7 @@ export function MoreProjects() {
     <section aria-labelledby="more-projects-title" className="relative border-t border-border py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <Reveal className="max-w-2xl mb-10">
-          <h3 id="more-projects-title" className="text-2xl md:text-3xl font-semibold tracking-tight text-balance">{c.title}</h3>
+          <h3 id="more-projects-title" className="text-3xl md:text-4xl font-bold tracking-tight text-balance">{c.title}</h3>
           <p className="mt-3 text-muted-foreground leading-relaxed">{c.description}</p>
         </Reveal>
 
@@ -25,7 +25,7 @@ export function MoreProjects() {
           {moreProjects.map((p, i) => {
             const id = `more-${p.id}`;
             return (
-              <Reveal as="li" key={p.repo} delay={i * 60} className="surface flex flex-col rounded-lg p-6">
+              <Reveal as="li" key={p.repo} delay={i * 60} className="tile flex flex-col p-6 md:p-7">
                 <article id={`project-${p.id}`} aria-labelledby={id} className="flex h-full flex-col">
                   {p.shots?.[0] && (
                     <img
@@ -35,14 +35,14 @@ export function MoreProjects() {
                       height={p.shots[0].height}
                       loading="lazy"
                       decoding="async"
-                      className="mb-5 aspect-[16/10] w-full rounded-md border border-border bg-card object-cover object-top"
+                      className="mb-5 aspect-[16/10] w-full rounded-2xl bg-[hsl(0_0%_12%)] object-cover object-top"
                     />
                   )}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="text-sm font-medium text-signal">{p.status}</span>
                     {p.language && <span className="eyebrow">{p.language}</span>}
                   </div>
-                  <h4 id={id} className="mt-3 text-xl font-semibold tracking-tight">{p.title}</h4>
+                  <h4 id={id} className="mt-3 text-2xl font-bold tracking-tight">{p.title}</h4>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.pitch}</p>
                   {p.stack.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-1.5">
@@ -67,7 +67,7 @@ export function MoreProjects() {
                       target="_blank"
                       rel="noreferrer"
                       data-track={`projeto_${p.id}_codigo`}
-                      className={`${link} surface hover:bg-secondary hover:border-signal/40`}
+                      className={`${link} border border-white/25 hover:border-white`}
                     >
                       <Github aria-hidden className="size-4" /> {c.repo} <ArrowUpRight aria-hidden className="size-4" />
                       <span className="sr-only"> (abre em nova aba)</span>

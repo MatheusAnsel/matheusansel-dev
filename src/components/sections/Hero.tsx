@@ -8,11 +8,11 @@ const lead = projects.find((p) => p.id === 'itsm' && p.shots?.length) ?? project
 const leadShot = lead?.shots?.[0];
 
 const secondary =
-  'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
+  'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium hover:border-white transition-colors min-h-11';
 
 // GitHub e LinkedIn sao ligacoes secundarias: icones de 44 px, que tambem estao no menu e no rodape.
 const iconLink =
-  'inline-flex items-center justify-center size-11 rounded-md text-muted-foreground hover:text-signal hover:bg-secondary transition-colors';
+  'inline-flex items-center justify-center size-11 rounded-full text-muted-foreground hover:text-signal hover:bg-secondary transition-colors';
 
 export function Hero() {
   const { ctas, proof } = heroContent;
@@ -27,7 +27,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={60}>
-              <h1 id="hero-title" className="text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.02]">
+              <h1 id="hero-title" className="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter leading-[0.95]">
                 {developerInfo.firstName} {developerInfo.lastName}
               </h1>
             </Reveal>
@@ -45,7 +45,7 @@ export function Hero() {
               <a
                 href={ctas.projects.href}
                 data-track="hero_explorar_projetos"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
               >
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -79,7 +79,7 @@ export function Hero() {
             <Reveal delay={200} className="lg:col-span-5">
               <a href={`#project-${lead.id}`} data-track="hero_captura" className="group block">
                 <figure>
-                  <div className="overflow-hidden rounded-md border border-border bg-card elevated-shadow transition-colors group-hover:border-signal/40">
+                  <div className="overflow-hidden rounded-[1.75rem] bg-[var(--surface)] transition-opacity group-hover:opacity-90">
                     <img
                       src={leadShot.src}
                       alt={leadShot.alt}

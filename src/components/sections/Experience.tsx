@@ -13,7 +13,7 @@ export function Experience() {
             <h3 className="eyebrow mb-5">{experienceContent.detailsTitle}</h3>
             <ul className="grid gap-4">
               {experience.map((e) => (
-                <Reveal as="li" key={e.title} className="surface rounded-lg px-5 py-4">
+                <Reveal as="li" key={e.title} className="tile px-6 py-5">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h4 className="font-medium">{e.title}</h4>
                     <span className="text-sm text-muted-foreground">{e.period}</span>
@@ -24,7 +24,7 @@ export function Experience() {
                   </ul>
                 </Reveal>
               ))}
-              <Reveal as="li" className="surface rounded-lg px-5 py-4">
+              <Reveal as="li" className="tile px-6 py-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                   <h4 className="font-medium">{education.title}</h4>
                   <span className="text-sm text-muted-foreground">{education.period}</span>

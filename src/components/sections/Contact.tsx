@@ -3,7 +3,7 @@ import { contactContent, developerInfo } from '@/content';
 import { Reveal } from '@/components/common/Reveal';
 
 const secondary =
-  'inline-flex items-center gap-2 px-5 py-3 rounded-md surface font-medium hover:bg-secondary hover:border-signal/40 transition-colors min-h-11';
+  'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium hover:border-white transition-colors min-h-11';
 
 /** Contato enxuto: e-mail, LinkedIn e CV. O CV em ingles fica como link de texto. */
 export function Contact() {
@@ -12,7 +12,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-28 px-6 lg:px-8 border-t border-border overflow-hidden">
       <div className="relative max-w-3xl mx-auto text-center">
         <Reveal>
-          <h2 id="contact-title" className="text-4xl md:text-6xl font-semibold tracking-tight">
+          <h2 id="contact-title" className="text-5xl md:text-7xl font-bold tracking-tight">
             {contactContent.title}
           </h2>
           <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{contactContent.description}</p>
@@ -21,7 +21,7 @@ export function Contact() {
             <a
               href={`mailto:${developerInfo.email}`}
               data-track="contato_email"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-white text-black font-semibold hover:bg-white/85 transition min-h-11"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-11"
             >
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>
