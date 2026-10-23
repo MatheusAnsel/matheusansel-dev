@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { Analytics } from '@/components/common/Analytics';
+import { SiteBackground } from './SiteBackground';
 
 interface LayoutProps {
   children: ReactNode;
@@ -10,6 +11,7 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   return (
     <div className="relative min-h-screen flex flex-col text-foreground">
+      <SiteBackground />
       <Analytics />
       <Header />
       <main id="main-content" className="relative z-10 flex-1" tabIndex={-1}>
