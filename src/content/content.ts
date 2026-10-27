@@ -95,7 +95,7 @@ export const aboutContent = {
 
 export const contactContent = {
   title: 'Contato',
-  description: 'Aberto a oportunidades como Desenvolvedor Back-end, Full Stack ou Analista de Sistemas Júnior.',
+  description: 'Aberto a oportunidades como Desenvolvedor Back-end, Full Stack ou Analista de Sistemas.',
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Baixar CV' },

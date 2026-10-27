@@ -88,7 +88,7 @@ def build(path: Path, d: dict, title: str, subject: str):
 
 
 PT = {
-    "role": "Desenvolvedor Backend e Full Stack Júnior | Node.js · TypeScript · React · PostgreSQL",
+    "role": "Desenvolvedor Backend e Full Stack | Node.js · TypeScript · React · PostgreSQL",
     "contact": [
         f"WhatsApp: {link(LINKS['whatsapp'], '(21) 98691-9858')} · {link(LINKS['email'], 'contato.matheusansel@gmail.com')}"
         " · Rio de Janeiro, RJ (aberto a remoto)",
@@ -101,7 +101,7 @@ PT = {
         "testes automatizados e código em camadas, incluindo um sistema em produção para uma oficina mecânica real. "
         "Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019. Tecnólogo em Análise e "
         "Desenvolvimento de Sistemas pela UNISUAM. Disponível para vagas de Desenvolvedor Back-end, Full Stack ou "
-        "Analista de Sistemas Júnior."
+        "Analista de Sistemas."
     ),
     "h_projects": "Projetos",
     "projects": [
@@ -184,7 +184,7 @@ PT = {
 }
 
 EN = {
-    "role": "Junior Back-end and Full Stack Developer | Node.js · TypeScript · React · PostgreSQL",
+    "role": "Back-end and Full Stack Developer | Node.js · TypeScript · React · PostgreSQL",
     "contact": [
         f"{link(LINKS['email'], 'contato.matheusansel@gmail.com')} · WhatsApp: {link(LINKS['whatsapp'], '+55 21 98691-9858')}"
         " · Rio de Janeiro, Brazil (open to remote work)",
@@ -196,7 +196,7 @@ EN = {
         "Full stack developer, from the database to the interface. I build complete web applications with secure APIs, "
         "automated tests and layered code, including a system in production for a real auto repair shop. Developer since "
         "2024 and IT support technician since 2019. Associate degree in Systems Analysis and Development (UNISUAM). "
-        "Looking for a junior Back-end, Full Stack or Systems Analyst role."
+        "Looking for a Back-end, Full Stack or Systems Analyst role."
     ),
     "h_projects": "Projects",
     "projects": [
@@ -279,6 +279,6 @@ EN = {
 }
 
 if __name__ == "__main__":
-    build(ROOT / "public/cv-matheus-ansel.pdf", PT, "Matheus de Almeida Ansel - Currículo", "Currículo de Desenvolvedor Backend e Full Stack Júnior")
-    build(ROOT / "public/cv-matheus-ansel-en.pdf", EN, "Matheus de Almeida Ansel - Resume", "Junior Back-end and Full Stack Developer resume")
+    build(ROOT / "public/cv-matheus-ansel.pdf", PT, "Matheus de Almeida Ansel - Currículo", "Currículo de Desenvolvedor Backend e Full Stack")
+    build(ROOT / "public/cv-matheus-ansel-en.pdf", EN, "Matheus de Almeida Ansel - Resume", "Back-end and Full Stack Developer resume")
     print("ok")

@@ -159,7 +159,7 @@ describe('coerencia com LinkedIn e GitHub', () => {
   });
 
   it('o cargo do hero e o mesmo do perfil do GitHub', () => {
-    expect(developerInfo.role).toBe('Desenvolvedor Backend e Full Stack Júnior');
+    expect(developerInfo.role).toBe('Desenvolvedor Backend e Full Stack');
     expect(developerInfo.stackLine).toEqual(['Node.js', 'TypeScript', 'React', 'PostgreSQL']);
   });
 
