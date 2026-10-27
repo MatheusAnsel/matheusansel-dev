@@ -199,7 +199,6 @@
         "Render",
         "Supabase"
       ],
-      "demo": "https://agendamento-api-sage.vercel.app/",
       "language": "Python",
       "createdAt": "2026-10-21T23:30:00Z",
       "shots": [
