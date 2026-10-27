@@ -1,7 +1,8 @@
 import { Reveal } from '@/components/common/Reveal';
-import { aboutBullets, aboutContent, workStyle } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 export function About() {
+  const { aboutBullets, aboutContent, workStyle } = useContent();
   return (
     <section id="about" aria-labelledby="about-title" className="relative py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">

@@ -9,8 +9,11 @@ import "@fontsource/inter/latin-700.css";
 import "@fontsource/inter/latin-800.css";
 import "./index.css";
 import { initPerfTier } from "./lib/perf";
+import { applyDocumentLang } from "./lib/lang";
 
 // Antes do primeiro desenho: define o modo leve se o navegador nao tem GPU.
 initPerfTier();
+// Quem ja escolheu ingles numa visita anterior abre o site direto em ingles (lang, titulo e descricao).
+applyDocumentLang();
 
 createRoot(document.getElementById("root")!).render(<App />);

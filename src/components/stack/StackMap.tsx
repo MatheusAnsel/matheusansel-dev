@@ -6,11 +6,8 @@ import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { cn } from '@/lib/utils';
-import { projects, stackContent, stackLayers, stackRelations } from '@/content';
-
-const projectById = Object.fromEntries(projects.map((p) => [p.id, p]));
-const allNodes = stackLayers.flatMap((l) => l.nodes.map((n) => ({ ...n, layer: l.label })));
-const nodeById = Object.fromEntries(allNodes.map((n) => [n.id, n]));
+import { stackRelations } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 const neighbours = (id: string) =>
   stackRelations.flatMap(([a, b]) => (a === id ? [b] : b === id ? [a] : []));
@@ -23,6 +20,12 @@ interface Line { x1: number; y1: number; x2: number; y2: number; id: string }
  * Tudo isso tambem existe como texto (sr-only e painel), entao nada depende do hover.
  */
 export function StackMap({ children }: { children?: ReactNode }) {
+  const { projects, stackContent, stackLayers, uiText } = useContent();
+  const projectById = useMemo(() => Object.fromEntries(projects.map((p) => [p.id, p])), [projects]);
+  const nodeById = useMemo(
+    () => Object.fromEntries(stackLayers.flatMap((l) => l.nodes.map((n) => [n.id, { ...n, layer: l.label }]))),
+    [stackLayers],
+  );
   const railRef = useScrollProgress<HTMLDivElement>();
   const boxRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -106,7 +109,7 @@ export function StackMap({ children }: { children?: ReactNode }) {
                         >
                           {n.label}
                           <span className="sr-only">
-                            . Usado em {n.usedIn.map((id) => projectById[id].title).join(', ')}
+                            {`. ${uiText.usedIn} `}{n.usedIn.map((id) => projectById[id].title).join(', ')}
                           </span>
                         </button>
                       </li>

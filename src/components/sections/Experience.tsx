@@ -1,8 +1,9 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { Reveal } from '@/components/common/Reveal';
-import { certifications, education, experience, experienceContent } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 export function Experience() {
+  const { certifications, education, experience, experienceContent } = useContent();
   return (
     <section id="experience" aria-labelledby="experience-title" className="relative py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">

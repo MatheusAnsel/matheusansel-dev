@@ -1,13 +1,14 @@
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { MoreProjects } from '@/components/projects/MoreProjects';
 import { ProjectStage } from '@/components/projects/ProjectStage';
-import { projects, projectsContent } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 // Todos os projetos sao cartoes (imagem em cima, texto embaixo) numa grade de duas colunas; o
 // primeiro da vitrine ocupa a largura toda. Arquitetura e pontos de engenharia ficam recolhidos.
 const FEATURED = 0;
 
 export function Projects() {
+  const { projects, projectsContent } = useContent();
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative pt-24 md:pt-32">
       <div className="max-w-6xl mx-auto px-6 lg:px-8">

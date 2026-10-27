@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
 import { useActiveSection } from '@/hooks/useActiveSection';
-import { developerInfo, navLinks, navSectionIds, navHrefFor, headerCv } from '@/content';
+import { navSectionIds, navHrefFor } from '@/content';
+import { useContent } from '@/hooks/useContent';
+import { LanguageToggle } from '@/components/common/LanguageToggle';
 import { cn } from '@/lib/utils';
 
 export function Header() {
+  const { developerInfo, navLinks, headerCv, uiText } = useContent();
   const { isScrolled } = useScrollPosition();
   const activeHref = navHrefFor(useActiveSection(navSectionIds));
   const [open, setOpen] = useState(false);
@@ -50,7 +53,7 @@ export function Header() {
             {developerInfo.name}
           </a>
 
-          <nav aria-label="Principal" className="hidden md:flex items-center gap-1">
+          <nav aria-label={uiText.navMain} className="hidden md:flex items-center gap-1">
             {navLinks.filter((l) => l.href !== '#contact').map((l) => {
               const current = activeHref === l.href;
               return (
@@ -70,6 +73,7 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageToggle />
             <a
               href={headerCv.href}
               download
@@ -82,15 +86,15 @@ export function Header() {
             <a
               href="#contact"
               data-track="header_contato"
-              className="inline-flex items-center px-4 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-white/85 transition min-h-11"
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-white/85 transition min-h-11"
             >
-              Contato
+              {uiText.contactButton}
             </a>
             <button
               type="button"
               onClick={() => setOpen(!open)}
               className="md:hidden p-2 rounded-lg hover:bg-secondary transition-colors min-h-11 min-w-11 inline-flex items-center justify-center"
-              aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+              aria-label={open ? uiText.closeMenu : uiText.openMenu}
               aria-expanded={open}
               aria-controls="menu-mobile"
             >

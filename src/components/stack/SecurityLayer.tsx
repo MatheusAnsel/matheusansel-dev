@@ -1,9 +1,10 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
-import { securityContent, securityStages } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 /** Seguranca, dentro de "Como construo": o caso do ITSM e, em uma linha cada, o resto. */
 export function SecurityLayer() {
+  const { securityContent, securityStages } = useContent();
   const cs = securityContent.caseStudy;
   const others = securityStages.flatMap((s) => s.items).filter((it) => it.where !== 'ITSM');
   return (

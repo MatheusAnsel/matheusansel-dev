@@ -1,5 +1,6 @@
 import { Download, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
-import { contactContent, developerInfo } from '@/content';
+import { FaWhatsapp } from 'react-icons/fa';
+import { useContent } from '@/hooks/useContent';
 import { Reveal } from '@/components/common/Reveal';
 
 const secondary =
@@ -7,6 +8,7 @@ const secondary =
 
 /** Contato enxuto: e-mail, LinkedIn e CV. O CV em ingles fica como link de texto. */
 export function Contact() {
+  const { contactContent, developerInfo, whatsappContent, whatsappHref, uiText } = useContent();
   const { buttons } = contactContent;
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-28 px-6 lg:px-8 border-t border-border overflow-hidden">
@@ -25,9 +27,13 @@ export function Contact() {
             >
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>
+            <a href={whatsappHref} target="_blank" rel="noreferrer" data-track="contato_whatsapp" className={secondary}>
+              <FaWhatsapp aria-hidden className="size-4 text-[#25D366]" /> {whatsappContent.contactLabel}
+              <span className="sr-only">{uiText.newTab}</span>
+            </a>
             <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="contato_linkedin" className={secondary}>
               <Linkedin aria-hidden className="size-4" /> {buttons.linkedin.label}
-              <span className="sr-only"> (abre em nova aba)</span>
+              <span className="sr-only">{uiText.newTab}</span>
             </a>
             <a href={developerInfo.cvUrl} download data-track="contato_cv" className={secondary}>
               <Download aria-hidden className="size-4" /> {buttons.cv.label}

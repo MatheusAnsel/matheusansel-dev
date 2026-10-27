@@ -7,9 +7,8 @@ import { ProjectShots } from '@/components/projects/ProjectShots';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { trackOnce } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
-import { projectsContent, type Project } from '@/content';
-
-const { labels } = projectsContent;
+import type { Project } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 const external =
   'inline-flex items-center gap-2 px-5 py-3 rounded-full font-medium transition min-h-11';
@@ -30,12 +29,13 @@ interface Props {
 }
 
 function Heading({ p, index, total, titleId, featured = false }: { p: Project; index: number; total: number; titleId: string; featured?: boolean }) {
+  const { uiText } = useContent();
   return (
     <div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <span className="pill">{p.status}</span>
         <span className="eyebrow">{p.kicker}</span>
-        <span className="sr-only">Projeto {index + 1} de {total}</span>
+        <span className="sr-only">{uiText.projectOf(index + 1, total)}</span>
       </div>
       <h3 id={titleId} className={cn('mt-4 font-bold tracking-tight text-balance', featured ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl')}>{p.title}</h3>
       <p className="mt-4 text-muted-foreground leading-relaxed">{p.pitch}</p>
@@ -44,13 +44,14 @@ function Heading({ p, index, total, titleId, featured = false }: { p: Project; i
 }
 
 function Points({ p }: { p: Project }) {
+  const { projectsContent: { labels }, uiText } = useContent();
   return (
     <>
       <h4 className="eyebrow mb-3">{labels.engineering}</h4>
       <ul className="grid gap-3">
         {p.points.map((pt) => (
           <li key={pt.text} className="flex gap-3 text-sm leading-relaxed">
-            <span className="mt-px w-[4.6rem] shrink-0 text-xs font-medium text-foreground">{pt.tag}</span>
+            <span className="mt-px w-[4.6rem] shrink-0 text-xs font-medium text-foreground">{uiText.tags[pt.tag] ?? pt.tag}</span>
             <span className="text-foreground/90">{pt.text}</span>
           </li>
         ))}
@@ -60,6 +61,7 @@ function Points({ p }: { p: Project }) {
 }
 
 function Links({ p }: { p: Project }) {
+  const { projectsContent: { labels }, uiText } = useContent();
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
@@ -72,7 +74,7 @@ function Links({ p }: { p: Project }) {
             className={`${external} bg-white text-black font-semibold hover:bg-white/85`}
           >
             {labels.demo} <ArrowUpRight aria-hidden className="size-4" />
-            <span className="sr-only"> (abre em nova aba)</span>
+            <span className="sr-only">{uiText.newTab}</span>
           </a>
         )}
         {p.repo ? (
@@ -84,7 +86,7 @@ function Links({ p }: { p: Project }) {
             className={`${external} border border-white/25 hover:border-white`}
           >
             <Github aria-hidden className="size-4" /> {labels.repo} <ArrowUpRight aria-hidden className="size-4" />
-            <span className="sr-only"> (abre em nova aba)</span>
+            <span className="sr-only">{uiText.newTab}</span>
           </a>
         ) : (
           <span className={`${external} border border-white/15 text-muted-foreground`}>
@@ -98,6 +100,7 @@ function Links({ p }: { p: Project }) {
 }
 
 function Architecture({ p }: { p: Project }) {
+  const { labels } = useContent().projectsContent;
   if (!p.layers) return null;
   return (
     <div>
@@ -108,6 +111,7 @@ function Architecture({ p }: { p: Project }) {
 }
 
 function Findings({ p }: { p: Project }) {
+  const { labels } = useContent().projectsContent;
   if (!p.findings) return null;
   return (
     <div>
@@ -159,6 +163,7 @@ function useProjectView(id: string, ref: RefObject<HTMLElement>) {
 export function ProjectStage({ project: p, index, total, compact = false, featured = false }: Props) {
   const ref = useScrollProgress<HTMLElement>();
   const titleId = `project-title-${p.id}`;
+  const { labels } = useContent().projectsContent;
   useProjectView(p.id, ref);
 
   if (compact) {

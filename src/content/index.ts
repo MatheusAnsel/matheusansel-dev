@@ -10,3 +10,4 @@ export { syncedAt } from './projects';
 export { discovered } from './synced';
 export * from './content';
 export * from './navigation';
+export { contentFor, type SiteContent } from './localized';

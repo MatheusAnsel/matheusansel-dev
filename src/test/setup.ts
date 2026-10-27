@@ -1,9 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { afterEach, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { act, cleanup } from '@testing-library/react';
+import { setLang } from '@/lib/lang';
 
 afterEach(() => {
   cleanup();
+  act(() => setLang('pt'));
+  localStorage.clear();
   vi.restoreAllMocks();
 });
 

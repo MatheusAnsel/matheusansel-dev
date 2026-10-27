@@ -1,7 +1,7 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { Chip } from '@/components/common/Chip';
 import { Reveal } from '@/components/common/Reveal';
-import { moreProjects, moreProjectsContent as c } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 const link =
   'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition min-h-11';
@@ -12,6 +12,7 @@ const link =
  * Some sozinho se nao houver nenhum.
  */
 export function MoreProjects() {
+  const { moreProjects, moreProjectsContent: c, uiText } = useContent();
   if (!moreProjects.length) return null;
   return (
     <section aria-labelledby="more-projects-title" className="relative border-t border-border py-16 md:py-24">
@@ -59,7 +60,7 @@ export function MoreProjects() {
                         className={`${link} bg-white font-semibold text-black hover:bg-white/85`}
                       >
                         {c.demo} <ArrowUpRight aria-hidden className="size-4" />
-                        <span className="sr-only"> (abre em nova aba)</span>
+                        <span className="sr-only">{uiText.newTab}</span>
                       </a>
                     )}
                     <a
@@ -70,7 +71,7 @@ export function MoreProjects() {
                       className={`${link} border border-white/25 hover:border-white`}
                     >
                       <Github aria-hidden className="size-4" /> {c.repo} <ArrowUpRight aria-hidden className="size-4" />
-                      <span className="sr-only"> (abre em nova aba)</span>
+                      <span className="sr-only">{uiText.newTab}</span>
                     </a>
                   </div>
                 </article>

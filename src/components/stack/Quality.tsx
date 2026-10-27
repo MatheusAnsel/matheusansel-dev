@@ -1,15 +1,16 @@
 import { ChevronRight } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
-import { ciSteps, qualityContent, qualityStats, qualityTools } from '@/content';
+import { useContent } from '@/hooks/useContent';
 
 /** Testes, dentro de "Como construo": o numero do Syre, as ferramentas e o pipeline. */
 export function Quality() {
+  const { ciSteps, qualityContent, qualityStats, qualityTools, uiText } = useContent();
   return (
     <Reveal as="div" id="quality" aria-labelledby="quality-title" className="scroll-mt-28 tile p-7 md:p-9">
       <h3 id="quality-title" className="text-3xl font-bold tracking-tight">{qualityContent.title}</h3>
       <div className="mt-4 flex items-baseline gap-3">
         <p className="text-6xl font-extrabold tracking-tighter tabular-nums">{qualityStats.total}</p>
-        <p className="text-base">testes automatizados no Syre</p>
+        <p className="text-base">{uiText.qualityHeadline}</p>
       </div>
       <dl className="mt-3 grid gap-1.5 text-sm">
         {qualityStats.parts.map((p) => (

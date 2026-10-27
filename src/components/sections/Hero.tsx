@@ -1,11 +1,8 @@
 import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
-import { developerInfo, heroContent, projects } from '@/content';
+import { useContent } from '@/hooks/useContent';
+import { WhatsappBanner } from '@/components/common/WhatsappCta';
 import { Reveal } from '@/components/common/Reveal';
 
-// Lado direito do topo: uma tela real de produto, em vez de uma lista de tecnologias. Usa o painel
-// do ITSM para nao repetir a captura do primeiro projeto, que aparece logo abaixo; sem ela, a do primeiro.
-const lead = projects.find((p) => p.id === 'itsm' && p.shots?.length) ?? projects[0];
-const leadShot = lead?.shots?.[0];
 
 const secondary =
   'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium hover:border-white transition-colors min-h-11';
@@ -15,7 +12,12 @@ const iconLink =
   'inline-flex items-center justify-center size-11 rounded-full text-muted-foreground hover:text-signal hover:bg-secondary transition-colors';
 
 export function Hero() {
+  const { developerInfo, heroContent, projects, uiText } = useContent();
   const { ctas, proof } = heroContent;
+  // Lado direito do topo: uma tela real de produto, em vez de uma lista de tecnologias. Usa o painel
+  // do ITSM para nao repetir a captura do primeiro projeto, que aparece logo abaixo; sem ela, a do primeiro.
+  const lead = projects.find((p) => p.id === 'itsm' && p.shots?.length) ?? projects[0];
+  const leadShot = lead?.shots?.[0];
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
 
@@ -23,6 +25,7 @@ export function Hero() {
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <div className="lg:col-span-7">
             <Reveal>
+              <WhatsappBanner className="mb-6" />
               <p className="mb-6 max-w-xl text-base leading-snug text-muted-foreground">{heroContent.eyebrow}</p>
             </Reveal>
 
@@ -54,10 +57,10 @@ export function Hero() {
                 <Download aria-hidden className="size-4" /> {ctas.cv.label}
               </a>
               <span className="flex items-center gap-1 sm:ml-1">
-                <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label} (abre em nova aba)`}>
+                <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label}${uiText.newTab}`}>
                   <Github aria-hidden className="size-5" />
                 </a>
-                <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={iconLink} aria-label={`${ctas.linkedin.label} (abre em nova aba)`}>
+                <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={iconLink} aria-label={`${ctas.linkedin.label}${uiText.newTab}`}>
                   <Linkedin aria-hidden className="size-5" />
                 </a>
               </span>
@@ -103,7 +106,7 @@ export function Hero() {
         <Reveal
           as="ul"
           delay={120}
-          aria-label="Resumo do que entrego"
+          aria-label={uiText.heroProof}
           className="mt-12 md:mt-16 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"
         >
           {proof.map((item) => (

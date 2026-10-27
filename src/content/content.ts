@@ -102,3 +102,46 @@ export const contactContent = {
     cvEn: { label: 'CV em inglês (PDF)' },
   },
 };
+
+/** Numero do WhatsApp so com digitos (formato do wa.me), tirado do telefone do perfil. */
+export const whatsappNumber = developerInfo.phone.replace(/\D/g, '');
+
+/** Link do WhatsApp com a mensagem ja escrita, pronta para a pessoa so apertar enviar. */
+export const whatsappLink = (message: string) =>
+  `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+/** Botao flutuante de orcamento: para quem tem uma ideia de site ou sistema. */
+export const whatsappContent = {
+  question: 'Tem uma ideia de site ou sistema?',
+  cta: 'Peça um orçamento',
+  contactLabel: 'Orçamento pelo WhatsApp',
+  ariaLabel: 'Pedir orçamento de site ou sistema pelo WhatsApp',
+  message: 'Olá, Matheus! Vi seu portfólio e tenho uma ideia de site/sistema. Podemos conversar sobre um orçamento?',
+};
+
+/** Textos pequenos de interface (rotulos acessiveis, menu, 404, carregamento). */
+export const uiText = {
+  newTab: ' (abre em nova aba)',
+  skipToContent: 'Pular para o conteúdo',
+  loading: 'Carregando...',
+  projectOf: (n: number, total: number) => `Projeto ${n} de ${total}`,
+  usedIn: 'Usado em',
+  heroProof: 'Resumo do que entrego',
+  qualityHeadline: 'testes automatizados no Syre',
+  navMain: 'Principal',
+  openMenu: 'Abrir menu',
+  closeMenu: 'Fechar menu',
+  contactButton: 'Contato',
+  email: 'E-mail',
+  tags: { Segurança: 'Segurança', Dados: 'Dados', Testes: 'Testes', Infra: 'Infra', Produto: 'Produto' } as Record<string, string>,
+  notFound: {
+    title: 'Página não encontrada',
+    text: 'O endereço não existe ou foi movido. Volte ao portfólio para ver os projetos.',
+    back: 'Voltar ao início',
+  },
+  language: {
+    /** Rotulo acessivel do botao: diz para onde ele leva. */
+    switchTo: 'Mudar o site para inglês',
+    group: 'Idioma do site',
+  },
+};
