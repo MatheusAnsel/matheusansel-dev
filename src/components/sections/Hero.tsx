@@ -1,3 +1,5 @@
+import { heroShot, heroShotAltEn } from '@/content/heroShot';
+import { useLang } from '@/hooks/useLang';
 import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
 import { WhatsappBanner } from '@/components/common/WhatsappCta';
@@ -13,11 +15,12 @@ const iconLink =
 
 export function Hero() {
   const { developerInfo, heroContent, projects, uiText } = useContent();
+  const lang = useLang();
   const { ctas, proof } = heroContent;
-  // Lado direito do topo: uma tela real de produto, em vez de uma lista de tecnologias. Usa o painel
-  // do ITSM para nao repetir a captura do primeiro projeto, que aparece logo abaixo; sem ela, a do primeiro.
-  const lead = projects.find((p) => p.id === 'itsm' && p.shots?.length) ?? projects[0];
-  const leadShot = lead?.shots?.[0];
+  // Lado direito do topo: a gestao da oficina (o projeto numero 1, com cliente real), em modo
+  // demonstracao. E outra tela, diferente da captura do site que aparece no card do projeto logo abaixo.
+  const lead = projects.find((p) => p.id === 'oficina') ?? projects[0];
+  const leadShot = lead?.id === 'oficina' ? { ...heroShot, alt: lang === 'en' ? heroShotAltEn : heroShot.alt } : lead?.shots?.[0];
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
 
