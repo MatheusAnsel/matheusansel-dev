@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-23T17:14:12.412Z",
+  "generatedAt": "2026-10-28T22:39:53.553Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -17,7 +17,7 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "1c03978",
+      "readme": "8c1dcb9",
       "shots": [
         {
           "src": "/synced/oficina-1-073c99e5.png",
@@ -155,7 +155,7 @@
           "height": 698
         }
       ],
-      "readme": "0c04eca"
+      "readme": "5eb4f5f"
     },
     "ecanbuy": {
       "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
@@ -223,7 +223,7 @@
       {
         "repo": "MatheusAnsel/Sistema-para-oficina",
         "title": "Sistema para Oficina Mecânica",
-        "pitch": "Cliente real, em produção. Vendido por contrato e já com mais de 20 veículos cadastrados: gestão de ordens de serviço, clientes e veículos, com Row Level Security, testes e CI. Orçamento pelo WhatsApp Cloud API pronto para ativação.",
+        "pitch": "Cliente real, em produção. A oficina não aparecia nas pesquisas e não tinha controle de quem era cada carro nem do problema dele. Fiz sozinho, do levantamento ao deploy: site com domínio próprio e SEO local, e gestão de ordens de serviço, clientes e veículos, com Row Level Security, testes e CI. Vendido por contrato e já com mais de 20 veículos cadastrados. Orçamento pelo WhatsApp Cloud API pronto para ativação.",
         "stack": [
           "Next.js",
           "React",
@@ -331,6 +331,6 @@
         }
       }
     ],
-    "readme": "87ad9f2"
+    "readme": "1afeb6f"
   }
 }
