@@ -66,7 +66,7 @@ const baseProjects: Project[] = [
     kicker: 'Parada 799 · cliente real',
     status: 'Em produção',
     pitch:
-      'Do levantamento de requisitos ao deploy, para uma oficina real: site com orçamento automatizado pelo WhatsApp e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento.',
+      'Do levantamento de requisitos ao deploy, para uma oficina real: site com domínio próprio e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O orçamento automático pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.',
     layersLabel: 'Fluxo do sistema',
     layers: [
       { label: 'Entrada', tech: ['Google', 'Instagram', 'Site Next.js 15'], note: 'O cliente chega pelo Google ou Instagram e começa o pedido pelo site.' },

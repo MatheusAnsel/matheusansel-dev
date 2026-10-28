@@ -54,24 +54,40 @@ export const experience: Experience[] = [
   {
     title: 'Desenvolvedor Full Stack (autônomo)',
     period: 'jan/2024 – atual',
-    description: 'Sites e sistemas web sob demanda, do banco de dados ao deploy.',
+    description: 'Sites e sistemas web sob demanda, do levantamento de requisitos ao deploy.',
     items: [
-      'Entregas para um criador de conteúdo, uma oficina mecânica e uma barbearia',
-      'Front-end, back-end, modelagem de dados e deploy na Vercel, Render e Supabase',
-      'Levantamento de requisitos direto com o cliente',
+      'Três projetos entregues a clientes reais (oficina mecânica, barbearia e criador de conteúdo), como único responsável técnico',
+      'Sistema da oficina vendido por contrato de R$ 2.000 e já com mais de 20 veículos cadastrados',
+      'Infraestrutura no nome do cliente por cerca de US$ 14 por mês, contra US$ 45 da alternativa avaliada',
+      'CI no GitHub Actions (tipos, lint, testes e build) em 4 projetos',
     ],
   },
   {
     title: 'Suporte técnico de TI (autônomo)',
     period: '2019 – atual',
-    description: 'Atendimento prático de manutenção e diagnóstico.',
-    items: ['Atendimento a usuários', 'Diagnóstico e conserto de computadores, notebooks, impressoras e periféricos'],
+    description: 'Atendimento a clientes residenciais e pequenos negócios.',
+    items: [
+      'Diagnóstico, montagem, formatação e conserto de computadores, notebooks e periféricos',
+      'Suporte remoto via TeamViewer quando o problema é de software',
+      'Manutenção preventiva e corretiva recorrente de impressoras e multifuncionais',
+    ],
   },
   {
     title: 'Comércio digital (autônomo)',
     period: 'dez/2019 – atual',
-    description: 'Operação de comércio digital, com gestão de comunidade online como voluntário (fev/2023 – dez/2024).',
-    items: ['Atendimento ao cliente', 'Controle de estoque e vendas online', 'Moderação e organização de conteúdo'],
+    description: 'Vendas online de ponta a ponta.',
+    items: ['Cadastro de produtos e controle de estoque', 'Atendimento ao cliente e envio'],
+  },
+  {
+    title: 'Gestão de comunidade online (voluntário)',
+    period: 'fev/2023 – dez/2024',
+    description: 'Coordenação da equipe de moderação de uma comunidade com cerca de 230 membros ativos por dia.',
+    items: [
+      'Equipe cresceu de 8 para até 56 pessoas',
+      'Cerca de 30 novos membros recrutados e treinados',
+      '6 eventos de grande porte e dezenas de eventos menores',
+      'Distribuição de tarefas, acompanhamento da equipe e mediação de conflitos',
+    ],
   },
 ];
 

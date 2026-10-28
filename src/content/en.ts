@@ -48,24 +48,40 @@ export const experienceEn: Experience[] = [
   {
     title: 'Full Stack Developer (self-employed)',
     period: 'Jan 2024 – present',
-    description: 'Websites and web systems built on demand, from the database to deployment.',
+    description: 'Websites and web systems built on demand, from requirements to deployment.',
     items: [
-      'Delivered work for a content creator, an auto repair shop and a barbershop',
-      'Front-end, back-end, data modeling and deployment on Vercel, Render and Supabase',
-      'Requirements gathered directly with the client',
+      'Three projects delivered to real clients (auto repair shop, barbershop and content creator) as the sole technical lead',
+      'Auto repair shop system sold under a R$ 2,000 contract, already tracking more than 20 vehicles',
+      "Infrastructure in the client's name for about US$ 14 a month, versus US$ 45 for the alternative evaluated",
+      'CI on GitHub Actions (types, lint, tests and build) in 4 projects',
     ],
   },
   {
     title: 'IT Support (self-employed)',
     period: '2019 – present',
-    description: 'Hands-on maintenance and diagnosis.',
-    items: ['User support', 'Diagnosis and repair of computers, laptops, printers and peripherals'],
+    description: 'Support for home users and small businesses.',
+    items: [
+      'Diagnosis, assembly, OS reinstalls and repair of computers, laptops and peripherals',
+      'Remote support with TeamViewer when the issue is software',
+      'Recurring preventive and corrective maintenance of printers and multifunction devices',
+    ],
   },
   {
     title: 'Digital commerce (self-employed)',
     period: 'Dec 2019 – present',
-    description: 'Digital commerce operation, plus volunteer online community management (Feb 2023 – Dec 2024).',
-    items: ['Customer service', 'Inventory and online sales control', 'Content moderation and organization'],
+    description: 'End-to-end online sales.',
+    items: ['Product listings and inventory control', 'Customer service and shipping'],
+  },
+  {
+    title: 'Online community management (volunteer)',
+    period: 'Feb 2023 – Dec 2024',
+    description: 'Led the moderation team of a community with about 230 daily active members.',
+    items: [
+      'Grew the team from 8 to as many as 56 people',
+      'Recruited and trained about 30 new team members',
+      '6 large events and dozens of smaller ones',
+      'Task assignment, team follow-up and conflict mediation',
+    ],
   },
 ];
 
@@ -92,7 +108,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
     cvEn: 'CV in English (PDF)',
   },
   proof: [
-    { label: 'In production', text: 'Management system and WhatsApp customer service at a real auto repair shop', href: '#project-oficina' },
+    { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
     { label: 'Tests', text: `${tests} automated tests in Syre, with CI`, href: '#quality' },
     { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#security' },
     { label: 'Back-end', text: 'REST APIs with JWT and rate limiting; PostgreSQL with migrations and RLS', href: '#stack' },
@@ -250,7 +266,7 @@ export const projectsEn: Record<string, ProjectEn> = {
     kicker: 'Parada 799 · real client',
     status: 'In production',
     pitch:
-      'From requirements gathering to deployment, for a real auto repair shop: a website with automated quotes over WhatsApp and a management system with work orders, customers, vehicles and a revenue dashboard.',
+      'From requirements gathering to deployment, for a real auto repair shop: a website on its own domain and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. Automated WhatsApp quotes are built and go live once the shop activates its number.',
     layersLabel: 'System flow',
     layers: [
       { label: 'Entry', tech: ['Google', 'Instagram', 'Next.js 15 site'], note: 'Customers arrive from Google or Instagram and start the request on the website.' },
