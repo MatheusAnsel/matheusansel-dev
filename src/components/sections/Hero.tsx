@@ -56,7 +56,7 @@ export function Hero() {
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <a href={ctas.cv.href} download data-track="hero_cv" className={secondary}>
+              <a href={ctas.cv.href} data-track="hero_cv" className={secondary}>
                 <Download aria-hidden className="size-4" /> {ctas.cv.label}
               </a>
               <span className="flex items-center gap-1 sm:ml-1">

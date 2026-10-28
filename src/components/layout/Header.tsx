@@ -76,7 +76,6 @@ export function Header() {
             <LanguageToggle />
             <a
               href={headerCv.href}
-              download
               data-track="header_cv"
               className="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full surface text-sm hover:border-signal/40 transition-colors min-h-11"
             >
@@ -124,7 +123,6 @@ export function Header() {
             ))}
             <a
               href={headerCv.href}
-              download
               data-track="header_cv_mobile"
               className="mt-1 px-4 py-3 rounded-lg text-sm font-medium surface text-center"
             >

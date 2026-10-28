@@ -42,7 +42,11 @@ if (/\/src\//.test(html)) {
 const required = [
   '<h1',
   'Matheus',
-  'href="/cv-matheus-ansel.pdf"',
+  'id="curriculos"',
+  'href="/cv-matheus-ansel-desenvolvedor.pdf"',
+  'href="/cv-matheus-ansel-analista-sistemas.pdf"',
+  'href="/cv-matheus-ansel-analista-dados.pdf"',
+  'href="/cv-matheus-ansel-suporte-ti.pdf"',
   'href="/cv-matheus-ansel-en.pdf"',
   'id="projects"',
   'id="project-oficina"',

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  aboutBullets, certifications, developerInfo, education, experience, heroContent, navLinks, projects,
+  aboutBullets, certifications, cvOptions, developerInfo, education, experience, heroContent, navLinks, projects,
   moreProjects, qualityStats, securityContent, securityStages, stackLayers, stackRelations, workStyle,
 } from '@/content';
 import { techIcons } from '@/lib/techIcons';
@@ -20,8 +20,24 @@ describe('dados do portfolio', () => {
     expect(developerInfo.socials.linkedin).toMatch(/^https:\/\/(www\.)?linkedin\.com\/in\//);
   });
 
-  it('o PDF do curriculo existe em public/', () => {
+  it('os PDFs dos curriculos existem em public/', () => {
     expect(existsSync(resolve(root, 'public', developerInfo.cvUrl.replace(/^\//, '')))).toBe(true);
+    // Link antigo, que pode estar em candidaturas ja enviadas: continua abrindo.
+    expect(existsSync(resolve(root, 'public', 'cv-matheus-ansel.pdf'))).toBe(true);
+  });
+
+  it('ha um curriculo por tipo de vaga, cada um com seu PDF', () => {
+    expect(cvOptions.map((c) => c.id)).toEqual(['desenvolvedor', 'analista-sistemas', 'analista-dados', 'suporte-ti']);
+    expect(new Set(cvOptions.map((c) => c.href)).size).toBe(cvOptions.length);
+    cvOptions.forEach((c) => {
+      expect(existsSync(resolve(root, 'public', c.href.replace(/^\//, ''))), c.label).toBe(true);
+    });
+    expect(cvOptions.map((c) => c.href)).toContain(developerInfo.cvUrl);
+  });
+
+  it('o conteudo nao repete o que foi corrigido (impressoras, barbearia entregue, comercio)', () => {
+    const texto = JSON.stringify({ aboutBullets, experience });
+    expect(texto).not.toMatch(/impressora|pequenos neg[oó]cios|barbearia|Comércio digital/i);
   });
 
   it('todo link de repositorio aponta para um repositorio publico existente', () => {

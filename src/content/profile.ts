@@ -13,8 +13,10 @@ export const developerInfo = {
   location: 'Rio de Janeiro, RJ, Brasil (aberto a remoto)',
   email: 'contato.matheusansel@gmail.com',
   phone: '+55 (21) 98691-9858',
-  availability: 'Disponível para vagas de Desenvolvedor Back-end, Full Stack ou Analista de Sistemas',
-  cvUrl: '/cv-matheus-ansel.pdf',
+  availability:
+    'Disponível para vagas de Desenvolvedor Back-end ou Full Stack, e também de Analista de Sistemas, Analista de Dados ou Suporte de TI',
+  /** CV padrao (desenvolvedor). Os quatro por tipo de vaga ficam em cvOptions. */
+  cvUrl: '/cv-matheus-ansel-desenvolvedor.pdf',
   cvEnUrl: '/cv-matheus-ansel-en.pdf',
   socials: {
     github: 'https://github.com/MatheusAnsel',
@@ -27,7 +29,8 @@ export const developerInfo = {
 // "Sobre mim" do README do perfil.
 export const aboutBullets: string[] = [
   'Desenvolvedor full stack, do banco de dados à interface.',
-  'Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019, com atendimento a usuários e diagnóstico e conserto de computadores, notebooks, impressoras e periféricos.',
+  'Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019, atendendo pessoas presencialmente e por acesso remoto em formatação, montagem, troca de peças, remoção de vírus e lentidão de computadores e notebooks.',
+  'Também trabalho com dados: SQL, Excel avançado com tabelas dinâmicas e Power Query, e Power BI, aplicados no brasil-econ-dashboard.',
   'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês técnico intermediário.',
 ];
 
@@ -56,38 +59,67 @@ export const experience: Experience[] = [
     period: 'jan/2024 – atual',
     description: 'Sites e sistemas web sob demanda, do levantamento de requisitos ao deploy.',
     items: [
-      'Três projetos entregues a clientes reais (oficina mecânica, barbearia e criador de conteúdo), dois deles como único responsável técnico',
-      'Sistema da oficina vendido por contrato e já com mais de 20 veículos cadastrados',
+      'Sistema de uma oficina mecânica feito sozinho, do levantamento com o dono ao deploy: a oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele',
+      'Gestão de clientes, veículos e ordens de serviço vendida por contrato e em uso, com mais de 20 veículos cadastrados',
+      'Perfil da oficina no Google atualizado e ligado a um site com domínio próprio e SEO local',
       'Infraestrutura no nome do cliente por cerca de US$ 14 por mês, contra US$ 45 da alternativa avaliada',
       'CI no GitHub Actions (tipos, lint, testes e build) em 4 projetos',
     ],
   },
   {
     title: 'Suporte técnico de TI (autônomo)',
-    period: '2019 – atual',
-    description: 'Atendimento a clientes residenciais e pequenos negócios.',
-    items: [
-      'Diagnóstico, montagem, formatação e conserto de computadores, notebooks e periféricos',
-      'Suporte remoto via TeamViewer quando o problema é de software',
-      'Manutenção preventiva e corretiva recorrente de impressoras e multifuncionais',
-    ],
-  },
-  {
-    title: 'Comércio digital (autônomo)',
     period: 'dez/2019 – atual',
-    description: 'Vendas online de ponta a ponta.',
-    items: ['Cadastro de produtos e controle de estoque', 'Atendimento ao cliente e envio'],
+    description: 'Atendimento a pessoas físicas, presencial e remoto.',
+    items: [
+      'Diagnóstico, formatação e instalação de sistemas em computadores e notebooks',
+      'Montagem, troca de peças, remoção de vírus e correção de lentidão',
+      'Suporte remoto via TeamViewer quando o problema é de software',
+    ],
   },
   {
     title: 'Gestão de comunidade online (voluntário)',
     period: 'fev/2023 – dez/2024',
-    description: 'Coordenação da equipe de moderação de uma comunidade com cerca de 230 membros ativos por dia.',
+    description: 'Liderança da equipe de gestão de uma comunidade com cerca de 230 membros ativos por dia.',
     items: [
       'Equipe cresceu de 8 para até 56 pessoas',
-      'Cerca de 30 novos membros recrutados e treinados',
-      '6 eventos de grande porte e dezenas de eventos menores',
-      'Distribuição de tarefas, acompanhamento da equipe e mediação de conflitos',
+      'Cerca de 30 integrantes recrutados, selecionados e treinados',
+      'Cerca de 6 eventos de grande porte e vários menores',
     ],
+  },
+];
+
+export interface CvOption {
+  id: string;
+  label: string;
+  description: string;
+  href: string;
+}
+
+/** Os quatro curriculos por tipo de vaga (gerados por scripts/cv/build_cvs.py). */
+export const cvOptions: CvOption[] = [
+  {
+    id: 'desenvolvedor',
+    label: 'Desenvolvedor Back-end / Full Stack',
+    description: 'Oficina em produção, Syre, ITSM e o dashboard, com stack e testes.',
+    href: '/cv-matheus-ansel-desenvolvedor.pdf',
+  },
+  {
+    id: 'analista-sistemas',
+    label: 'Analista de Sistemas',
+    description: 'Requisitos, regras de negócio e casos de uso, com o ITSM em destaque.',
+    href: '/cv-matheus-ansel-analista-sistemas.pdf',
+  },
+  {
+    id: 'analista-dados',
+    label: 'Analista de Dados',
+    description: 'SQL, Power BI e Excel, com o projeto de dados do Banco Central em destaque.',
+    href: '/cv-matheus-ansel-analista-dados.pdf',
+  },
+  {
+    id: 'suporte-ti',
+    label: 'Suporte de TI / Help Desk',
+    description: 'Atendimento presencial e remoto desde 2019 e o service desk que construí.',
+    href: '/cv-matheus-ansel-suporte-ti.pdf',
   },
 ];
 

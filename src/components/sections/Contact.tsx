@@ -1,4 +1,4 @@
-import { Download, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Download, FileText, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useContent } from '@/hooks/useContent';
 import { Reveal } from '@/components/common/Reveal';
@@ -6,10 +6,10 @@ import { Reveal } from '@/components/common/Reveal';
 const secondary =
   'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium hover:border-white transition-colors min-h-11';
 
-/** Contato enxuto: e-mail, LinkedIn e CV. O CV em ingles fica como link de texto. */
+/** Contato enxuto: e-mail, WhatsApp, LinkedIn e os quatro curriculos por tipo de vaga. O CV em ingles fica como link de texto. */
 export function Contact() {
-  const { contactContent, developerInfo, whatsappContent, whatsappHref, uiText } = useContent();
-  const { buttons } = contactContent;
+  const { contactContent, cvOptions, developerInfo, whatsappContent, whatsappHref, uiText } = useContent();
+  const { buttons, cvs } = contactContent;
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-28 px-6 lg:px-8 border-t border-border overflow-hidden">
       <div className="relative max-w-3xl mx-auto text-center">
@@ -35,9 +35,32 @@ export function Contact() {
               <Linkedin aria-hidden className="size-4" /> {buttons.linkedin.label}
               <span className="sr-only">{uiText.newTab}</span>
             </a>
-            <a href={developerInfo.cvUrl} download data-track="contato_cv" className={secondary}>
-              <Download aria-hidden className="size-4" /> {buttons.cv.label}
-            </a>
+          </div>
+
+          <div id="curriculos" className="mt-12 scroll-mt-28 text-left">
+            <h3 className="text-center text-2xl font-semibold tracking-tight">{cvs.title}</h3>
+            <p className="mt-2 text-center text-sm text-muted-foreground">{cvs.description}</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {cvOptions.map((cv) => (
+                <li key={cv.id}>
+                  <a
+                    href={cv.href}
+                    download
+                    data-track={`contato_cv_${cv.id}`}
+                    className="group flex h-full items-start gap-3 rounded-2xl border border-white/15 p-4 hover:border-white transition-colors min-h-11"
+                  >
+                    <FileText aria-hidden className="mt-0.5 size-5 shrink-0 text-muted-foreground group-hover:text-signal" />
+                    <span className="min-w-0">
+                      <span className="block font-semibold">{cv.label}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground leading-snug">{cv.description}</span>
+                      <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-foreground/90">
+                        <Download aria-hidden className="size-4" /> {cvs.download}
+                      </span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <a

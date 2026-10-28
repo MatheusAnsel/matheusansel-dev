@@ -16,7 +16,7 @@ import {
   whatsappContent,
   whatsappLink,
 } from './content';
-import { aboutBullets, certifications, developerInfo, education, experience, workStyle } from './profile';
+import { aboutBullets, certifications, cvOptions, developerInfo, education, experience, workStyle } from './profile';
 import { moreProjects, projects, type Project, type Shot } from './projects';
 import { ciSteps, qualityStats, qualityTools, securityStages, stackLayers } from './stack';
 import { footerText, headerCv, navLinks } from './navigation';
@@ -32,6 +32,7 @@ const ptContent = {
   experience,
   education,
   certifications,
+  cvOptions,
   heroContent,
   projectsContent,
   moreProjectsContent,
@@ -92,6 +93,7 @@ function buildEn(): SiteContent {
     experience: en.experienceEn,
     education: en.educationEn,
     certifications: en.certificationsEn,
+    cvOptions: cvOptions.map((c) => ({ ...c, ...en.cvOptionsEn[c.id] })),
     heroContent: {
       eyebrow: hero.eyebrow,
       proof: hero.proof,

@@ -24,12 +24,14 @@ export const developerInfoEn = {
   role: 'Backend and Full Stack Developer',
   heroIntro: 'I build complete web systems, with secure APIs, automated tests and layered code.',
   location: 'Rio de Janeiro, RJ, Brazil (open to remote)',
-  availability: 'Available for Back-end Developer, Full Stack Developer or Systems Analyst roles',
+  availability:
+    'Available for Back-end or Full Stack Developer roles, and also for Systems Analyst, Data Analyst or IT Support roles',
 };
 
 export const aboutBulletsEn: string[] = [
   'Full stack developer, from the database to the interface.',
-  'Working as a developer since 2024 and in IT support since 2019, helping users and diagnosing and repairing computers, laptops, printers and peripherals.',
+  'Working as a developer since 2024 and in IT support since 2019, helping people on site and remotely with OS installs, assembly, part replacement, malware removal and slow computers and laptops.',
+  'I also work with data: SQL, advanced Excel with pivot tables and Power Query, and Power BI, applied in brasil-econ-dashboard.',
   "Associate degree in Systems Analysis and Development from UNISUAM (2022 to 2024). Intermediate technical English.",
 ];
 
@@ -50,40 +52,42 @@ export const experienceEn: Experience[] = [
     period: 'Jan 2024 – present',
     description: 'Websites and web systems built on demand, from requirements to deployment.',
     items: [
-      'Three projects delivered to real clients (auto repair shop, barbershop and content creator), two of them as the sole technical lead',
-      'Auto repair shop system sold under contract, already tracking more than 20 vehicles',
+      "An auto repair shop's system built on my own, from requirements with the owner to deployment: the shop did not show up in searches and did not know whose car was whose or what was wrong with it",
+      'Customer, vehicle and work order management sold under contract and in use, with more than 20 vehicles',
+      "The shop's Google profile updated and linked to a website on its own domain with local SEO",
       "Infrastructure in the client's name for about US$ 14 a month, versus US$ 45 for the alternative evaluated",
       'CI on GitHub Actions (types, lint, tests and build) in 4 projects',
     ],
   },
   {
     title: 'IT Support (self-employed)',
-    period: '2019 – present',
-    description: 'Support for home users and small businesses.',
-    items: [
-      'Diagnosis, assembly, OS reinstalls and repair of computers, laptops and peripherals',
-      'Remote support with TeamViewer when the issue is software',
-      'Recurring preventive and corrective maintenance of printers and multifunction devices',
-    ],
-  },
-  {
-    title: 'Digital commerce (self-employed)',
     period: 'Dec 2019 – present',
-    description: 'End-to-end online sales.',
-    items: ['Product listings and inventory control', 'Customer service and shipping'],
+    description: 'On-site and remote support for individuals.',
+    items: [
+      'Diagnosis and OS installs on desktops and laptops',
+      'Assembly, part replacement, malware removal and performance fixes',
+      'Remote support with TeamViewer when the issue is software',
+    ],
   },
   {
     title: 'Online community management (volunteer)',
     period: 'Feb 2023 – Dec 2024',
-    description: 'Led the moderation team of a community with about 230 daily active members.',
+    description: 'Led the management team of a community with about 230 daily active members.',
     items: [
       'Grew the team from 8 to as many as 56 people',
-      'Recruited and trained about 30 new team members',
-      '6 large events and dozens of smaller ones',
-      'Task assignment, team follow-up and conflict mediation',
+      'Recruited, selected and trained about 30 members',
+      'About 6 large events and several smaller ones',
     ],
   },
 ];
+
+/** Os quatro CVs, em ingles so o rotulo e a descricao (os PDFs sao em portugues). */
+export const cvOptionsEn: Record<string, { label: string; description: string }> = {
+  desenvolvedor: { label: 'Back-end / Full Stack Developer', description: 'Auto repair shop in production, Syre, ITSM and the dashboard, with stack and tests.' },
+  'analista-sistemas': { label: 'Systems Analyst', description: 'Requirements, business rules and use cases, featuring ITSM.' },
+  'analista-dados': { label: 'Data Analyst', description: 'SQL, Power BI and Excel, featuring the Central Bank data project.' },
+  'suporte-ti': { label: 'IT Support / Help Desk', description: 'On-site and remote support since 2019 and the service desk I built.' },
+};
 
 export const educationEn = {
   title: 'Associate Degree in Systems Analysis and Development',
@@ -186,11 +190,17 @@ export const aboutContentEn: typeof aboutContent = { title: 'About me' };
 
 export const contactContentEn: typeof contactContent = {
   title: 'Contact',
-  description: 'Open to opportunities as a Back-end Developer, Full Stack Developer or Systems Analyst.',
+  description:
+    'Open to opportunities as a Back-end or Full Stack Developer, Systems Analyst, Data Analyst or IT Support.',
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Download CV (Portuguese)' },
     cvEn: { label: 'CV in English (PDF)' },
+  },
+  cvs: {
+    title: 'Resumes',
+    description: 'One version for each kind of role, in Portuguese. All are one-page PDFs; the English one is for developer roles.',
+    download: 'Download PDF',
   },
 };
 
@@ -266,7 +276,7 @@ export const projectsEn: Record<string, ProjectEn> = {
     kicker: 'Parada 799 · real client',
     status: 'In production',
     pitch:
-      'From requirements gathering to deployment, for a real auto repair shop: a website on its own domain and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. Automated WhatsApp quotes are built and go live once the shop activates its number.',
+      'The shop did not show up in searches and did not know whose car was whose or what was wrong with it. I built it on my own, from requirements gathering to deployment: a website on its own domain with local SEO and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. Automated WhatsApp quotes are built and go live once the shop activates its number.',
     layersLabel: 'System flow',
     layers: [
       { label: 'Entry', tech: ['Google', 'Instagram', 'Next.js 15 site'], note: 'Customers arrive from Google or Instagram and start the request on the website.' },
@@ -395,10 +405,10 @@ export const projectsEn: Record<string, ProjectEn> = {
   },
   barbearia: {
     title: 'Booking platform for barbershops',
-    kicker: 'Barbearia do Barbio · real client',
-    status: 'Private code',
+    kicker: 'Barbearia do Barbio · in development',
+    status: 'In development · private code',
     pitch:
-      'Monorepo with a Next.js front-end and a layered REST API for a barbershop. The repository is private, so here you have the architecture and a real preview of the website.',
+      'Monorepo with a Next.js front-end and a layered REST API, in development for a barbershop with no contract signed yet. The repository is private, so here you have the architecture and a preview of the website.',
     layersLabel: 'Architecture',
     layers: [
       { label: 'Frontend', tech: ['Next.js 14', 'App Router', 'TypeScript', 'Tailwind CSS'], note: 'Custom visual identity and technical SEO with JSON-LD.' },
@@ -411,7 +421,7 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Produto', text: 'Bookings handed off to Trinks, which remains the official source of the schedule.' },
       { tag: 'Infra', text: 'TypeScript path alias bug that only appeared in the production Docker build, diagnosed and fixed.' },
     ],
-    shotsCaption: 'Real preview of the website. The code is not public.',
+    shotsCaption: 'Preview of the website in development. The code is not public.',
   },
 };
 

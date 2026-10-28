@@ -3,7 +3,7 @@ import { render, screen, waitFor, fireEvent, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
-import { developerInfo, discovered, navLinks, projects, stackLayers } from '@/content';
+import { cvOptions, developerInfo, discovered, navLinks, projects, stackLayers } from '@/content';
 
 const repos = [
   { id: 1, name: 'syre', description: 'Sistema financeiro', html_url: 'https://github.com/MatheusAnsel/syre', language: 'TypeScript', stargazers_count: 2, forks_count: 0, pushed_at: '2026-09-19T00:00:00Z', fork: false },
@@ -109,13 +109,17 @@ describe('Home', () => {
     expect(panel.getByText(/Prisma/)).toBeInTheDocument();
   });
 
-  it('o contato fica enxuto: e-mail, LinkedIn e CV, sem formulario', () => {
+  it('o contato fica enxuto: e-mail, LinkedIn e os curriculos, sem formulario', () => {
     mockGithub(true);
     const { container } = renderHome();
     const contact = within(container.querySelector<HTMLElement>('#contact')!);
     expect(contact.getByRole('link', { name: new RegExp(developerInfo.email) })).toHaveAttribute('href', `mailto:${developerInfo.email}`);
     expect(contact.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', developerInfo.socials.linkedin);
-    expect(contact.getByRole('link', { name: /Baixar CV/ })).toHaveAttribute('href', developerInfo.cvUrl);
+    const cvs = within(container.querySelector<HTMLElement>('#curriculos')!);
+    const links = cvs.getAllByRole('link');
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(cvOptions.map((c) => c.href));
+    links.forEach((l) => expect(l).toHaveAttribute('download'));
+    cvOptions.forEach((c) => expect(cvs.getByText(c.label)).toBeInTheDocument());
     expect(container.querySelector('#contact form')).toBeNull();
     expect(container.querySelector('#github')).toBeNull();
   });

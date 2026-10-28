@@ -66,7 +66,7 @@ const baseProjects: Project[] = [
     kicker: 'Parada 799 · cliente real',
     status: 'Em produção',
     pitch:
-      'Do levantamento de requisitos ao deploy, para uma oficina real: site com domínio próprio e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O orçamento automático pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.',
+      'A oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele. Fiz sozinho, do levantamento de requisitos ao deploy: site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O orçamento automático pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.',
     layersLabel: 'Fluxo do sistema',
     layers: [
       { label: 'Entrada', tech: ['Google', 'Instagram', 'Site Next.js 15'], note: 'O cliente chega pelo Google ou Instagram e começa o pedido pelo site.' },
@@ -254,10 +254,10 @@ const baseProjects: Project[] = [
   {
     id: 'barbearia',
     title: 'Plataforma de agendamento para barbearias',
-    kicker: 'Barbearia do Barbio · cliente real',
-    status: 'Código não público',
+    kicker: 'Barbearia do Barbio · em desenvolvimento',
+    status: 'Em desenvolvimento · código não público',
     pitch:
-      'Monorepo com front-end Next.js e API REST em camadas para uma barbearia. O repositório é privado, então aqui está a arquitetura e uma prévia real do site.',
+      'Monorepo com front-end Next.js e API REST em camadas, em desenvolvimento para uma barbearia, ainda sem contrato fechado. O repositório é privado, então aqui está a arquitetura e uma prévia do site.',
     layersLabel: 'Arquitetura',
     layers: [
       { label: 'Frontend', tech: ['Next.js 14', 'App Router', 'TypeScript', 'Tailwind CSS'], note: 'Identidade visual própria e SEO técnico com JSON-LD.' },
@@ -273,7 +273,7 @@ const baseProjects: Project[] = [
     stack: ['Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Docker'],
     shotKind: 'single',
     shots: [{ src: barbioPreview, alt: 'Prévia do site da Barbearia do Barbio, com tema preto e dourado', width: 1200, height: 585 }],
-    shotsCaption: 'Prévia real do site. O código não é público.',
+    shotsCaption: 'Prévia do site em desenvolvimento. O código não é público.',
   },
 ];
 

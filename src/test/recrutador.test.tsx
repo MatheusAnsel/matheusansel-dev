@@ -27,8 +27,10 @@ describe('curriculo em ingles', () => {
     const hero = within(top.container).getByRole('link', { name: heroContent.ctas.cvEn.label });
     expect(hero).toHaveAttribute('href', developerInfo.cvEnUrl);
     expect(hero).toHaveAttribute('download');
-    // O botao principal de CV continua sendo o de portugues, e continua unico.
-    expect(within(top.container).getAllByRole('link', { name: /Baixar CV/i })).toHaveLength(1);
+    // O botao principal de CV continua unico e leva para a escolha entre os quatro curriculos.
+    const cv = within(top.container).getAllByRole('link', { name: /Baixar CV/i });
+    expect(cv).toHaveLength(1);
+    expect(cv[0]).toHaveAttribute('href', '#curriculos');
     top.unmount();
 
     const bottom = render(<Contact />);

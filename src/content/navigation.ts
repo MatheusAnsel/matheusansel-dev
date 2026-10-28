@@ -2,8 +2,6 @@
 // NAVEGAÇÃO — Links do header e rodapé. A ordem aqui e a ordem das secoes na Home.
 // -------------------------------------------------------------------------
 
-import { developerInfo } from './profile';
-
 export interface NavLink {
   name: string;
   href: string;
@@ -28,7 +26,8 @@ export const navSectionIds = navLinks.flatMap((l) => [l.href.slice(1), ...(l.inc
 export const navHrefFor = (sectionId: string): string | undefined =>
   navLinks.find((l) => l.href.slice(1) === sectionId || l.includes?.includes(sectionId))?.href;
 
-export const headerCv = { label: 'Baixar CV', href: developerInfo.cvUrl };
+// O botao do topo leva para a escolha entre os quatro curriculos.
+export const headerCv = { label: 'Baixar CV', href: '#curriculos' };
 
 export const footerText = {
   copyrightSuffix: 'Todos os direitos reservados.',

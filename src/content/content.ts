@@ -9,7 +9,8 @@ export const heroContent = {
     projects: { label: 'Explorar projetos', href: '#projects' },
     github: { label: 'Ver GitHub', href: developerInfo.socials.github },
     linkedin: { label: 'LinkedIn', href: developerInfo.socials.linkedin },
-    cv: { label: 'Baixar CV', href: developerInfo.cvUrl },
+    // Leva para a escolha entre os quatro curriculos, no contato.
+    cv: { label: 'Baixar CV', href: '#curriculos' },
     cvEn: { label: 'CV em inglês (PDF)', href: developerInfo.cvEnUrl },
   },
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
@@ -95,11 +96,17 @@ export const aboutContent = {
 
 export const contactContent = {
   title: 'Contato',
-  description: 'Aberto a oportunidades como Desenvolvedor Back-end, Full Stack ou Analista de Sistemas.',
+  description:
+    'Aberto a oportunidades como Desenvolvedor Back-end ou Full Stack, Analista de Sistemas, Analista de Dados ou Suporte de TI.',
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Baixar CV' },
     cvEn: { label: 'CV em inglês (PDF)' },
+  },
+  cvs: {
+    title: 'Currículos',
+    description: 'Uma versão para cada tipo de vaga. Todas em PDF, com uma página.',
+    download: 'Baixar PDF',
   },
 };
 

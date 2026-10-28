@@ -115,7 +115,7 @@ src/
 
 - `src/content/profile.ts`, `projects.ts` e `stack.ts`: tudo que o site afirma. Cada fato vem do README do projeto ou do perfil; não inclua número ou tecnologia sem essa fonte. A fonte é o README do perfil no GitHub e o perfil do LinkedIn; se algo mudar lá, atualize aqui.
 - `src/content/content.ts` e `src/content/navigation.ts`: textos das seções e menu.
-- `public/cv-matheus-ansel.pdf`: currículo (mantenha o nome do arquivo).
+- Currículos: quatro versões em PDF, uma por tipo de vaga (desenvolvedor, analista de sistemas, analista de dados e suporte de TI), mais a de desenvolvedor em inglês. O texto fica em `scripts/cv/build_cvs.py`; rode `python3 scripts/cv/build_cvs.py` para gerar os arquivos em `public/`. A lista que aparece no site fica em `cvOptions`, em `src/content/profile.ts`. O `public/cv-matheus-ansel.pdf` é uma cópia da versão de desenvolvedor, mantida para links antigos.
 - `index.html`: título, descrição, Open Graph e JSON-LD. Mantenha `canonical`, `og:url` e `og:image` com URL absoluta.
 
 Ao adicionar um projeto com link de repositório, inclua o nome dele em `PUBLIC_REPOS` em `src/test/data.test.ts`; o teste impede link para repositório que não existe ou é privado.
