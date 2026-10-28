@@ -57,7 +57,7 @@ export const experience: Experience[] = [
     description: 'Sites e sistemas web sob demanda, do levantamento de requisitos ao deploy.',
     items: [
       'Três projetos entregues a clientes reais (oficina mecânica, barbearia e criador de conteúdo), como único responsável técnico',
-      'Sistema da oficina vendido por contrato de R$ 2.000 e já com mais de 20 veículos cadastrados',
+      'Sistema da oficina vendido por contrato e já com mais de 20 veículos cadastrados',
       'Infraestrutura no nome do cliente por cerca de US$ 14 por mês, contra US$ 45 da alternativa avaliada',
       'CI no GitHub Actions (tipos, lint, testes e build) em 4 projetos',
     ],

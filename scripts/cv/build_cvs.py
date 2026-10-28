@@ -100,7 +100,7 @@ PT = {
     "h_summary": "Resumo",
     "summary": (
         "Desenvolvedor Backend e Full Stack que conduz sistemas web sozinho, do levantamento de requisitos ao deploy. "
-        "Vendeu e entregou um sistema de gestão para uma oficina mecânica real (contrato de R$ 2.000), que já controla "
+        "Vendeu e entregou um sistema de gestão para uma oficina mecânica real, que já controla "
         "mais de 20 veículos. Atua há 7 anos em suporte técnico de TI e coordenou a equipe voluntária de uma comunidade "
         "online, que cresceu até 56 pessoas. "
         "Disponível para vagas de Desenvolvedor Back-end, Full Stack ou Analista de Sistemas."
@@ -110,7 +110,7 @@ PT = {
         {
             "head": "Sistema para Oficina Mecânica — cliente real, em produção | Next.js, TypeScript, PostgreSQL, Redis, Docker",
             "items": [
-                "Vendido por contrato de R$ 2.000 e entregue como único responsável: gestão de ordens de serviço, clientes e veículos, já com mais de 20 veículos cadastrados.",
+                "Vendido por contrato e entregue como único responsável: gestão de ordens de serviço, clientes e veículos, já com mais de 20 veículos cadastrados.",
                 "Custo de infraestrutura do cliente cerca de 69% menor (US$ 14 contra US$ 45 por mês); site no domínio próprio com SEO local.",
                 "Row Level Security em todas as tabelas e testes no CI; orçamento pelo WhatsApp Cloud API (webhook com HMAC) pronto para ativação.",
                 f"Demo: {site('https://parada799.vercel.app')} · Código: {gh('Sistema-para-oficina')}",
@@ -205,7 +205,7 @@ EN = {
     "h_summary": "Summary",
     "summary": (
         "Back-end and Full Stack developer who leads web systems end to end, from requirements to deployment. Sold and "
-        "delivered a management system to a real auto repair shop (R$ 2,000 contract), now tracking more than 20 vehicles. "
+        "delivered a management system to a real auto repair shop, now tracking more than 20 vehicles. "
         "7 years in IT support and volunteer lead of an online community moderation team that grew to 56 people. "
         "Looking for a Back-end, Full Stack or Systems Analyst role."
     ),
@@ -214,7 +214,7 @@ EN = {
         {
             "head": "Auto Repair Shop System — real client, in production | Next.js, TypeScript, PostgreSQL, Redis, Docker",
             "items": [
-                "Sold under a R$ 2,000 contract and delivered as sole developer: work orders, customers and vehicles, already tracking more than 20 vehicles.",
+                "Sold under contract and delivered as sole developer: work orders, customers and vehicles, already tracking more than 20 vehicles.",
                 "Client infrastructure about 69% cheaper (US$ 14 vs US$ 45 per month); website on its own domain with local SEO.",
                 "Row Level Security on every table and tests in CI; WhatsApp Cloud API quote flow (HMAC-validated webhook) ready for activation.",
                 f"Demo: {site('https://parada799.vercel.app')} · Code: {gh('Sistema-para-oficina')}",

@@ -51,7 +51,7 @@ export const experienceEn: Experience[] = [
     description: 'Websites and web systems built on demand, from requirements to deployment.',
     items: [
       'Three projects delivered to real clients (auto repair shop, barbershop and content creator) as the sole technical lead',
-      'Auto repair shop system sold under a R$ 2,000 contract, already tracking more than 20 vehicles',
+      'Auto repair shop system sold under contract, already tracking more than 20 vehicles',
       "Infrastructure in the client's name for about US$ 14 a month, versus US$ 45 for the alternative evaluated",
       'CI on GitHub Actions (types, lint, tests and build) in 4 projects',
     ],
