@@ -15,9 +15,8 @@ export const developerInfo = {
   phone: '+55 (21) 98691-9858',
   availability:
     'Disponível para vagas de Desenvolvedor Back-end ou Full Stack, e também de Analista de Sistemas, Analista de Dados ou Suporte de TI',
-  /** CV padrao (desenvolvedor). Os quatro por tipo de vaga ficam em cvOptions. */
+  /** CV padrao (desenvolvedor). Os quatro por tipo de vaga ficam em cvOptions; em ingles, cvOptionsEn. */
   cvUrl: '/cv-matheus-ansel-desenvolvedor.pdf',
-  cvEnUrl: '/cv-matheus-ansel-en.pdf',
   socials: {
     github: 'https://github.com/MatheusAnsel',
     githubUser: 'MatheusAnsel',

@@ -81,12 +81,12 @@ export const experienceEn: Experience[] = [
   },
 ];
 
-/** Os quatro CVs, em ingles so o rotulo e a descricao (os PDFs sao em portugues). */
-export const cvOptionsEn: Record<string, { label: string; description: string }> = {
-  desenvolvedor: { label: 'Back-end / Full Stack Developer', description: 'Auto repair shop in production, Syre, ITSM and the dashboard, with stack and tests.' },
-  'analista-sistemas': { label: 'Systems Analyst', description: 'Requirements, business rules and use cases, featuring ITSM.' },
-  'analista-dados': { label: 'Data Analyst', description: 'SQL, Power BI and Excel, featuring the Central Bank data project.' },
-  'suporte-ti': { label: 'IT Support / Help Desk', description: 'On-site and remote support since 2019 and the service desk I built.' },
+/** Os quatro CVs em ingles: rotulo, descricao e o PDF em ingles (gerado por scripts/cv/build_cvs.py). */
+export const cvOptionsEn: Record<string, { label: string; description: string; href: string }> = {
+  desenvolvedor: { label: 'Back-end / Full Stack Developer', description: 'Auto repair shop in production, Syre, ITSM and the dashboard, with stack and tests.', href: '/cv-matheus-ansel-desenvolvedor-en.pdf' },
+  'analista-sistemas': { label: 'Systems Analyst', description: 'Requirements, business rules and use cases, featuring ITSM.', href: '/cv-matheus-ansel-analista-sistemas-en.pdf' },
+  'analista-dados': { label: 'Data Analyst', description: 'SQL, Power BI and Excel, featuring the Central Bank data project.', href: '/cv-matheus-ansel-analista-dados-en.pdf' },
+  'suporte-ti': { label: 'IT Support / Help Desk', description: 'On-site and remote support since 2019 and the service desk I built.', href: '/cv-matheus-ansel-suporte-ti-en.pdf' },
 };
 
 export const educationEn = {
@@ -109,7 +109,6 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
     github: 'View GitHub',
     linkedin: 'LinkedIn',
     cv: 'Download CV',
-    cvEn: 'CV in English (PDF)',
   },
   proof: [
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
@@ -194,12 +193,11 @@ export const contactContentEn: typeof contactContent = {
     'Open to opportunities as a Back-end or Full Stack Developer, Systems Analyst, Data Analyst or IT Support.',
   buttons: {
     linkedin: { label: 'LinkedIn' },
-    cv: { label: 'Download CV (Portuguese)' },
-    cvEn: { label: 'CV in English (PDF)' },
+    cv: { label: 'Download CV' },
   },
   cvs: {
     title: 'Resumes',
-    description: 'One version for each kind of role, in Portuguese. All are one-page PDFs; the English one is for developer roles.',
+    description: 'One version for each kind of role. All are one-page PDFs.',
     download: 'Download PDF',
   },
 };

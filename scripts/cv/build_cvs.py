@@ -2,13 +2,14 @@
 
 Uso:  python3 scripts/cv/build_cvs.py
 
-Sao quatro versoes em portugues, uma por tipo de vaga, e uma em ingles (desenvolvedor):
+Sao quatro versoes, uma por tipo de vaga:
 - public/cv-matheus-ansel-desenvolvedor.pdf    Desenvolvedor Back-end / Full Stack
 - public/cv-matheus-ansel-analista-sistemas.pdf Analista de Sistemas
 - public/cv-matheus-ansel-analista-dados.pdf    Analista de Dados
 - public/cv-matheus-ansel-suporte-ti.pdf        Suporte de TI / Help Desk
-- public/cv-matheus-ansel-en.pdf                Developer (ingles)
+Cada uma tem a versao em ingles, com o mesmo nome terminado em -en.pdf (o site troca quando muda para EN).
 - public/cv-matheus-ansel.pdf                   copia da versao de desenvolvedor, para links antigos
+- public/cv-matheus-ansel-en.pdf                copia da versao de desenvolvedor em ingles, para links antigos
 
 Regras:
 - Uma pagina, layout simples (passa bem por sistemas de triagem), texto em preto e links em azul sublinhado.
@@ -391,17 +392,56 @@ SUPORTE = {
 # Ingles (desenvolvedor)
 # ---------------------------------------------------------------------------------------------
 
+CONTACT_EN = [
+    f"{link(LINKS['email'], 'contato.matheusansel@gmail.com')} · WhatsApp: {link(LINKS['whatsapp'], '+55 21 98691-9858')}"
+    " · Rio de Janeiro, Brazil (open to remote and hybrid work)",
+    f"{link(LINKS['linkedin'], 'linkedin.com/in/matheusansel')} · {link(LINKS['github'], 'github.com/MatheusAnsel')}"
+    f" · Portfolio: {link(LINKS['portfolio'], 'matheusansel-dev.vercel.app')}",
+]
+
+
+def dc(demo: str, repo: str) -> str:
+    return demo_code(demo, repo, "Demo", "Code")
+
+
+SHOP_DEMO_EN = dc("https://parada799.vercel.app", "Sistema-para-oficina")
+SYRE_DEMO_EN = dc("https://syre-six.vercel.app", "syre")
+ITSM_DEMO_EN = dc("https://itsm-demo-six.vercel.app", "ITSM")
+ECON_DEMO_EN = dc("https://brasil-econ-dashboard-apps.vercel.app", "brasil-econ-dashboard")
+
+SHOP_PROBLEM_EN = (
+    "Built on my own, from requirements with the owner to deployment, the system of an auto repair shop in Rio de "
+    "Janeiro that did not show up in searches and had no control over vehicles: staff often did not know whose car it "
+    "was or what was wrong with it, and cars were sometimes picked up by someone other than the person who left them."
+)
+DEV_HEAD_EN = "Full Stack Developer — Self-employed | Jan 2024 – Present"
+SUPPORT_HEAD_EN = "IT Support Technician — Self-employed | Dec 2019 – Present"
+SUPPORT_SHORT_EN = (
+    "On-site and remote (TeamViewer) support for individuals on desktops and laptops: diagnosis, OS installs, "
+    "assembly, part replacement, malware removal and performance fixes."
+)
+VOLUNTEER_HEAD_EN = "Online Community Management — Volunteer | Feb 2023 – Dec 2024"
+VOLUNTEER_TEAM_EN = (
+    "Led the management team of an online community with about 230 daily active members, in charge of recruiting, "
+    "selecting and training its members."
+)
+VOLUNTEER_NUMBERS_EN = (
+    "The team grew from 8 to as many as 56 people; I recruited and trained about 30 and organized about 6 large events "
+    "and several smaller ones."
+)
+EDUCATION_EN = [
+    "<b>Associate degree in Systems Analysis and Development</b> — UNISUAM (Centro Universitário Augusto Motta) | "
+    "Jun 2022 – Dec 2024",
+    "Programming Fundamentals with C# and .NET — Udemy (2026)",
+    "<b>Languages:</b> Portuguese (native) · English (intermediate)",
+]
+
 EN = {
-    "file": "cv-matheus-ansel-en.pdf",
+    "file": "cv-matheus-ansel-desenvolvedor-en.pdf",
     "doc_title": "Matheus de Almeida Ansel - Resume",
     "subject": "Back-end and Full Stack Developer resume",
     "role": "Back-end and Full Stack Developer | Node.js · TypeScript · React · PostgreSQL",
-    "contact": [
-        f"{link(LINKS['email'], 'contato.matheusansel@gmail.com')} · WhatsApp: {link(LINKS['whatsapp'], '+55 21 98691-9858')}"
-        " · Rio de Janeiro, Brazil (open to remote work)",
-        f"{link(LINKS['linkedin'], 'linkedin.com/in/matheusansel')} · {link(LINKS['github'], 'github.com/MatheusAnsel')}"
-        f" · Portfolio: {link(LINKS['portfolio'], 'matheusansel-dev.vercel.app')}",
-    ],
+    "contact": CONTACT_EN,
     "sections": [
         ("Summary", (
             "Back-end and Full Stack developer who takes web systems from requirements to deployment. I built on my own, and "
@@ -447,11 +487,7 @@ EN = {
                 demo_code("https://brasil-econ-dashboard-apps.vercel.app", "brasil-econ-dashboard", "Demo", "Code"),
             ]},
         ]),
-        ("Education and languages", [
-            "<b>Associate degree in Systems Analysis and Development</b> — UNISUAM | Jun 2022 – Dec 2024",
-            "Programming Fundamentals with C# and .NET — Udemy (2026)",
-            "<b>Languages:</b> Portuguese (native) · English (intermediate)",
-        ]),
+        ("Education and languages", EDUCATION_EN),
         ("Technical skills", [
             "<b>Back end:</b> Node.js, TypeScript, Express, NestJS, REST APIs, OpenAPI, JWT, Prisma, Zod, Python (FastAPI)",
             "<b>Front end and data:</b> React, Next.js, Tailwind CSS · PostgreSQL, Redis, MySQL, SQL, Power BI, Excel",
@@ -460,7 +496,156 @@ EN = {
     ],
 }
 
-CVS = [DEV, ANALISTA_SISTEMAS, ANALISTA_DADOS, SUPORTE, EN]
+SYSTEMS_EN = {
+    "file": "cv-matheus-ansel-analista-sistemas-en.pdf",
+    "doc_title": "Matheus de Almeida Ansel - Resume - Systems Analyst",
+    "subject": "Systems Analyst resume",
+    "role": "Systems Analyst | Requirements, business rules, SQL and web development",
+    "contact": CONTACT_EN,
+    "sections": [
+        ("Summary", (
+            "Systems Analysis and Development graduate with experience gathering needs with the client, documenting "
+            "requirements and business rules, and following the system through to real use. I built on my own the "
+            "management system of a real auto repair shop, now in use, and specified and built a service desk with SLA, "
+            "access profiles and an audit trail. I have supported users in IT support since 2019."
+        )),
+        ("Experience", [
+            {"head": DEV_HEAD_EN, "items": [
+                SHOP_PROBLEM_EN,
+                "Turned those problems into system rules: every vehicle with owner, contact, problem, photo, parts and labor "
+                "recorded, and work orders with a validated status flow. Sold under contract and in use, with more than 20 vehicles.",
+                "Updated the shop's Google profile, which was outdated and had no website, and connected it to a website on its "
+                "own domain, with service pages and local SEO, verified in Google Search Console.",
+                "Contract with scope, fix period and maintenance defined in writing; infrastructure in the client's name.",
+                SHOP_DEMO_EN,
+            ]},
+            {"head": SUPPORT_HEAD_EN, "items": [SUPPORT_SHORT_EN]},
+            {"head": VOLUNTEER_HEAD_EN, "items": [VOLUNTEER_TEAM_EN, VOLUNTEER_NUMBERS_EN]},
+        ]),
+        ("Projects", [
+            {"head": "ITSM — IT service desk and asset management | NestJS, Prisma, PostgreSQL, Next.js", "items": [
+                "Specification with scope, functional and non-functional requirements, business rules, use cases, critical "
+                "flows, an entity-relationship model and 5 recorded architecture decisions (ADRs).",
+                "Requester, agent, manager and administrator profiles; tickets with SLA, pause and automatic closing, IT "
+                "assets, management dashboard and audit trail.",
+                "Flows validated by unit, integration and browser (Playwright) tests. " + ITSM_DEMO_EN,
+            ]},
+            {"head": "brasil-econ-dashboard — Brazilian Central Bank data | PostgreSQL, SQL, Power BI, Node.js", "items": [
+                "Scheduled ETL of 5 series since 2005, 7 analytical SQL queries and a Power BI report with Power Query and DAX.",
+                ECON_DEMO_EN,
+            ]},
+            {"head": "Syre — financial management for small and mid-sized companies | React, Node.js, PostgreSQL", "items": [
+                "Customers, suppliers, inventory, sales and receivables, with partial payments, access profiles and 280 "
+                "automated tests. " + SYRE_DEMO_EN,
+            ]},
+        ]),
+        ("Education and languages", EDUCATION_EN),
+        ("Skills", [
+            "<b>Analysis:</b> requirements gathering, business rules, use cases, UML and data flow diagrams, technical "
+            "documentation, Scrum and Kanban",
+            "<b>Data:</b> SQL (PostgreSQL, MySQL), relational modeling, advanced Excel (pivot tables, Power Query), Power BI",
+            "<b>Development:</b> Node.js, TypeScript, React, Next.js, REST APIs, OpenAPI · Git, GitHub Actions, Docker",
+            "<b>From my degree:</b> ERP systems, Microsoft 365, TCP/IP networking, Windows Server, Linux and AWS fundamentals",
+        ]),
+    ],
+}
+
+DATA_EN = {
+    "file": "cv-matheus-ansel-analista-dados-en.pdf",
+    "doc_title": "Matheus de Almeida Ansel - Resume - Data Analyst",
+    "subject": "Data Analyst resume",
+    "role": "Data Analyst | SQL · Power BI · Advanced Excel · ETL",
+    "contact": CONTACT_EN,
+    "sections": [
+        ("Summary", (
+            "Systems Analysis and Development graduate with the technical base to work with data end to end: collection "
+            "and processing (ETL), analytical SQL queries, modeling and Power BI reports. I built a project with real "
+            "Brazilian Central Bank data, from 2005 to today, with tested SQL queries and a Power BI report. I also build "
+            "web systems and have supported users in IT since 2019."
+        )),
+        ("Data project", [
+            {"head": "brasil-econ-dashboard — interest rates, inflation and the dollar | PostgreSQL, SQL, Power BI, Power Query, DAX", "items": [
+                "Scheduled, idempotent ETL that collects 5 Central Bank series (Selic target, daily Selic, monthly IPCA, "
+                "12-month IPCA and the dollar) since 2005 and stores them in PostgreSQL.",
+                "7 analytical SQL queries, each answering a business question: compounded yearly inflation, central bank "
+                "rate decisions, real interest by the Fisher equation, lagged correlation between interest and inflation, "
+                "and dollar volatility (window functions, LAG, RANK and correlation).",
+                "3-page Power BI report on a star schema, with transformations in Power Query and measures in DAX; yearly "
+                "inflation matches the official IBGE figures (10.7% in 2015 and 10.1% in 2021).",
+                "Queries checked by automated tests in CI against a real PostgreSQL. " + ECON_DEMO_EN,
+            ]},
+        ]),
+        ("Experience", [
+            {"head": DEV_HEAD_EN, "items": [
+                SHOP_PROBLEM_EN,
+                "Structured customer, vehicle and work order data, with a revenue dashboard, date filters and CSV export. "
+                "Sold under contract and in use, with more than 20 vehicles.",
+                SHOP_DEMO_EN,
+            ]},
+            {"head": SUPPORT_HEAD_EN, "items": [SUPPORT_SHORT_EN]},
+            {"head": VOLUNTEER_HEAD_EN, "items": [VOLUNTEER_TEAM_EN + " " + VOLUNTEER_NUMBERS_EN]},
+        ]),
+        ("Other projects", [
+            {"head": "ITSM and Syre — systems with management dashboards | PostgreSQL, Node.js, React", "items": [
+                "ITSM: dashboard with ticket volume and SLA compliance, on a documented relational model. " + ITSM_DEMO_EN,
+                "Syre: sales and receivables dashboard for small and mid-sized companies. " + SYRE_DEMO_EN,
+            ]},
+        ]),
+        ("Education and languages", EDUCATION_EN),
+        ("Skills", [
+            "<b>SQL:</b> PostgreSQL and MySQL, JOINs, aggregations, window functions, relational modeling",
+            "<b>BI and spreadsheets:</b> Power BI (Power Query, DAX, star schema), advanced Excel (pivot tables, Power Query)",
+            "<b>Data engineering:</b> scheduled and idempotent ETL, public APIs, Node.js, TypeScript, Redis",
+            "<b>Tools:</b> Git, GitHub Actions, Docker",
+        ]),
+    ],
+}
+
+SUPPORT_EN = {
+    "file": "cv-matheus-ansel-suporte-ti-en.pdf",
+    "doc_title": "Matheus de Almeida Ansel - Resume - IT Support",
+    "subject": "IT Support and Help Desk resume",
+    "role": "IT Support Technician | Help Desk · Service Desk",
+    "contact": CONTACT_EN[:1] + [CONTACT_EN[1] + " · Driver's license (B) and own car"],
+    "sections": [
+        ("Summary", (
+            "IT support technician since 2019, providing on-site and remote support to users on desktops and laptops. "
+            "Systems Analysis and Development graduate; I built a service desk system with tickets, SLA and asset "
+            "management, so I understand support from both sides: the person who opens the ticket and the one who solves it."
+        )),
+        ("Experience", [
+            {"head": SUPPORT_HEAD_EN, "items": [
+                "On-site and remote (TeamViewer) support for individuals.",
+                "Diagnosis of hardware and software problems on desktops and laptops.",
+                "OS installs, assembly and part replacement.",
+                "Malware removal and performance fixes; remote support when the issue is software, avoiding a trip.",
+            ]},
+            {"head": DEV_HEAD_EN, "items": [
+                "Built on my own the system of a real auto repair shop, from requirements with the owner to deployment: "
+                "website, Google presence and customer, vehicle and work order management. Sold under contract and in use, "
+                "with more than 20 vehicles. " + SHOP_DEMO_EN,
+            ]},
+            {"head": VOLUNTEER_HEAD_EN, "items": [VOLUNTEER_TEAM_EN, VOLUNTEER_NUMBERS_EN]},
+        ]),
+        ("Service desk project", [
+            {"head": "ITSM — IT ticket and asset management | NestJS, PostgreSQL, Next.js", "items": [
+                "Opening and tracking tickets with priority, category, attachments and SLA, with pause and automatic closing.",
+                "Requester, agent and manager profiles; internal notes hidden from the requester and public comments.",
+                "IT asset records, SLA compliance dashboard and audit trail. " + ITSM_DEMO_EN,
+            ]},
+        ]),
+        ("Education and languages", EDUCATION_EN),
+        ("Knowledge", [
+            "<b>Systems:</b> Windows, Linux, Microsoft 365; installation, configuration and OS reinstalls",
+            "<b>Hardware:</b> assembly, diagnosis and part replacement on desktops and laptops",
+            "<b>Remote access:</b> TeamViewer",
+            "<b>From my degree:</b> TCP/IP and LAN networking, Active Directory, Windows Server, virtualization and backup; "
+            "basics of firewalls, switches, routers and access points",
+        ]),
+    ],
+}
+
+CVS = [DEV, ANALISTA_SISTEMAS, ANALISTA_DADOS, SUPORTE, EN, SYSTEMS_EN, DATA_EN, SUPPORT_EN]
 
 if __name__ == "__main__":
     for cv in CVS:
@@ -469,4 +654,5 @@ if __name__ == "__main__":
         if pages != 1:
             raise SystemExit(f"{cv['file']} passou de uma página")
     shutil.copyfile(PUBLIC / DEV["file"], PUBLIC / "cv-matheus-ansel.pdf")
-    print("cv-matheus-ansel.pdf: cópia da versão de desenvolvedor")
+    shutil.copyfile(PUBLIC / EN["file"], PUBLIC / "cv-matheus-ansel-en.pdf")
+    print("cv-matheus-ansel.pdf e cv-matheus-ansel-en.pdf: cópias da versão de desenvolvedor")

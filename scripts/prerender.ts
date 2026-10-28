@@ -47,7 +47,6 @@ const required = [
   'href="/cv-matheus-ansel-analista-sistemas.pdf"',
   'href="/cv-matheus-ansel-analista-dados.pdf"',
   'href="/cv-matheus-ansel-suporte-ti.pdf"',
-  'href="/cv-matheus-ansel-en.pdf"',
   'id="projects"',
   'id="project-oficina"',
   'id="project-itsm"',

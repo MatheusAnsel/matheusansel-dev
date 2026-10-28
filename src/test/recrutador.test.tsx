@@ -1,13 +1,14 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { render, within } from '@testing-library/react';
+import { act, render, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
 import { Contact } from '@/components/sections/Contact';
 import { Hero } from '@/components/sections/Hero';
 import { renderHome } from '@/prerender';
-import { developerInfo, heroContent, projects } from '@/content';
+import { contentFor, developerInfo, heroContent, projects } from '@/content';
+import { setLang } from '@/lib/lang';
 
 const root = resolve(__dirname, '../..');
 
@@ -16,27 +17,41 @@ vi.stubGlobal(
   vi.fn(async () => ({ ok: false, status: 403, json: async () => ({}) })),
 );
 
-describe('curriculo em ingles', () => {
-  it('o PDF existe em public/ e o caminho e diferente do curriculo em portugues', () => {
-    expect(existsSync(resolve(root, 'public', developerInfo.cvEnUrl.replace(/^\//, '')))).toBe(true);
-    expect(developerInfo.cvEnUrl).not.toBe(developerInfo.cvUrl);
+describe('curriculos em ingles', () => {
+  it('cada um dos quatro tem o PDF em ingles em public/, diferente do de portugues', () => {
+    const pt = contentFor('pt').cvOptions;
+    const en = contentFor('en').cvOptions;
+    expect(en.map((c) => c.id)).toEqual(pt.map((c) => c.id));
+    en.forEach((c, i) => {
+      expect(c.href, c.id).toMatch(/-en\.pdf$/);
+      expect(c.href).not.toBe(pt[i].href);
+      expect(existsSync(resolve(root, 'public', c.href.replace(/^\//, ''))), c.href).toBe(true);
+    });
+    // Link antigo do CV em ingles continua abrindo.
+    expect(existsSync(resolve(root, 'public', 'cv-matheus-ansel-en.pdf'))).toBe(true);
   });
 
-  it('aparece no topo e no contato, como download', () => {
+  it('nao ha mais botao separado de CV em ingles: o botao de idioma troca os quatro', () => {
+    act(() => setLang('pt'));
     const top = render(<Hero />);
-    const hero = within(top.container).getByRole('link', { name: heroContent.ctas.cvEn.label });
-    expect(hero).toHaveAttribute('href', developerInfo.cvEnUrl);
-    expect(hero).toHaveAttribute('download');
-    // O botao principal de CV continua unico e leva para a escolha entre os quatro curriculos.
+    expect(within(top.container).queryByRole('link', { name: /CV em inglês/i })).toBeNull();
     const cv = within(top.container).getAllByRole('link', { name: /Baixar CV/i });
     expect(cv).toHaveLength(1);
     expect(cv[0]).toHaveAttribute('href', '#curriculos');
     top.unmount();
 
-    const bottom = render(<Contact />);
-    const contact = within(bottom.container).getByRole('link', { name: /CV em inglês/i });
-    expect(contact).toHaveAttribute('href', developerInfo.cvEnUrl);
-    expect(contact).toHaveAttribute('download');
+    const pt = render(<Contact />);
+    expect(within(pt.container).queryByRole('link', { name: /CV em inglês/i })).toBeNull();
+    expect(within(pt.container).getAllByRole('link', { name: /Baixar PDF/ })[0]).toHaveAttribute('href', developerInfo.cvUrl);
+    pt.unmount();
+
+    act(() => setLang('en'));
+    const en = render(<Contact />);
+    const links = within(en.container.querySelector<HTMLElement>('#curriculos')!).getAllByRole('link');
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(contentFor('en').cvOptions.map((c) => c.href));
+    expect(within(en.container).getByText('Data Analyst')).toBeInTheDocument();
+    en.unmount();
+    act(() => setLang('pt'));
   });
 });
 
@@ -92,7 +107,6 @@ describe('pre-render do build', () => {
   it('traz o conteudo essencial sem depender de JavaScript', () => {
     expect(html).toContain('<h1');
     expect(html).toContain(`href="${developerInfo.cvUrl}"`);
-    expect(html).toContain(`href="${developerInfo.cvEnUrl}"`);
     expect(html).toContain('Sessão e acesso no ITSM');
     ['projects', 'security', 'quality', 'about', 'experience', 'contact', ...projects.map((p) => `project-${p.id}`)].forEach((id) => {
       expect(html, id).toContain(`id="${id}"`);

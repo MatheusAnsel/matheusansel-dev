@@ -6,7 +6,7 @@ import { Reveal } from '@/components/common/Reveal';
 const secondary =
   'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium hover:border-white transition-colors min-h-11';
 
-/** Contato enxuto: e-mail, WhatsApp, LinkedIn e os quatro curriculos por tipo de vaga. O CV em ingles fica como link de texto. */
+/** Contato enxuto: e-mail, WhatsApp, LinkedIn e os quatro curriculos por tipo de vaga (em ingles quando o site esta em EN). */
 export function Contact() {
   const { contactContent, cvOptions, developerInfo, whatsappContent, whatsappHref, uiText } = useContent();
   const { buttons, cvs } = contactContent;
@@ -63,16 +63,7 @@ export function Contact() {
             </ul>
           </div>
 
-          <a
-            href={developerInfo.cvEnUrl}
-            download
-            data-track="contato_cv_en"
-            className="mt-4 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 decoration-border hover:text-signal hover:decoration-signal transition-colors"
-          >
-            {buttons.cvEn.label}
-          </a>
-
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2"><Phone aria-hidden className="size-4" /> {developerInfo.phone}</span>
             <span className="inline-flex items-center gap-2"><MapPin aria-hidden className="size-4" /> {developerInfo.location}</span>
           </div>

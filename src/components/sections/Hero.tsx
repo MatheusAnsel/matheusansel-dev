@@ -68,17 +68,6 @@ export function Hero() {
                 </a>
               </span>
             </Reveal>
-
-            <Reveal delay={280}>
-              <a
-                href={ctas.cvEn.href}
-                download
-                data-track="hero_cv_en"
-                className="mt-3 inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 decoration-border hover:text-signal hover:decoration-signal transition-colors"
-              >
-                {ctas.cvEn.label}
-              </a>
-            </Reveal>
           </div>
 
           {leadShot && (

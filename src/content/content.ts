@@ -11,7 +11,6 @@ export const heroContent = {
     linkedin: { label: 'LinkedIn', href: developerInfo.socials.linkedin },
     // Leva para a escolha entre os quatro curriculos, no contato.
     cv: { label: 'Baixar CV', href: '#curriculos' },
-    cvEn: { label: 'CV em inglês (PDF)', href: developerInfo.cvEnUrl },
   },
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [
@@ -101,7 +100,6 @@ export const contactContent = {
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Baixar CV' },
-    cvEn: { label: 'CV em inglês (PDF)' },
   },
   cvs: {
     title: 'Currículos',
