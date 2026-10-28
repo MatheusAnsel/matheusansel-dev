@@ -119,7 +119,8 @@ export const whatsappLink = (message: string) =>
 export const whatsappContent = {
   question: 'Tem uma ideia de site ou sistema?',
   cta: 'Peça um orçamento',
-  contactLabel: 'Orçamento pelo WhatsApp',
+  // O botao do contato mostra o proprio numero.
+  contactLabel: '(21) 98691-9858',
   ariaLabel: 'Pedir orçamento de site ou sistema pelo WhatsApp',
   message: 'Olá, Matheus! Vi seu portfólio e tenho uma ideia de site/sistema. Podemos conversar sobre um orçamento?',
 };

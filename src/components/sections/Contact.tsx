@@ -1,4 +1,4 @@
-import { Download, FileText, Linkedin, Mail, MapPin, Phone } from 'lucide-react';
+import { Download, FileText, Linkedin, Mail, MapPin } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useContent } from '@/hooks/useContent';
 import { Reveal } from '@/components/common/Reveal';
@@ -28,7 +28,7 @@ export function Contact() {
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>
             <a href={whatsappHref} target="_blank" rel="noreferrer" data-track="contato_whatsapp" className={secondary}>
-              <FaWhatsapp aria-hidden className="size-4 text-[#25D366]" /> {whatsappContent.contactLabel}
+              <FaWhatsapp aria-hidden className="size-4 text-[#25D366]" /> <span className="sr-only">WhatsApp: </span>{whatsappContent.contactLabel}
               <span className="sr-only">{uiText.newTab}</span>
             </a>
             <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="contato_linkedin" className={secondary}>
@@ -64,7 +64,6 @@ export function Contact() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-            <span className="inline-flex items-center gap-2"><Phone aria-hidden className="size-4" /> {developerInfo.phone}</span>
             <span className="inline-flex items-center gap-2"><MapPin aria-hidden className="size-4" /> {developerInfo.location}</span>
           </div>
         </Reveal>

@@ -101,7 +101,7 @@ describe('orcamento pelo WhatsApp', () => {
   it('o contato tambem tem o botao do WhatsApp', () => {
     const { container } = render(<Contact />);
     const contact = within(container.querySelector<HTMLElement>('#contact')!);
-    expect(contact.getByRole('link', { name: /Orçamento pelo WhatsApp/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5521986919858\?text=/);
+    expect(contact.getByRole('link', { name: /WhatsApp: \(21\) 98691-9858/ }).getAttribute('href')).toMatch(/^https:\/\/wa\.me\/5521986919858\?text=/);
   });
 
   it('o botao flutuante so aparece depois de sair do topo', () => {

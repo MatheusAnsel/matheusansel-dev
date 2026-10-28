@@ -205,7 +205,7 @@ export const contactContentEn: typeof contactContent = {
 export const whatsappContentEn: typeof whatsappContent = {
   question: 'Have an idea for a website or system?',
   cta: 'Get a quote',
-  contactLabel: 'Quote via WhatsApp',
+  contactLabel: '+55 21 98691-9858',
   ariaLabel: 'Ask for a website or system quote on WhatsApp',
   message: "Hi, Matheus! I saw your portfolio and I have an idea for a website/system. Can we talk about a quote?",
 };
