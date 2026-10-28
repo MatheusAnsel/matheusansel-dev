@@ -99,7 +99,7 @@ PT = {
     ],
     "h_summary": "Resumo",
     "summary": (
-        "Desenvolvedor Backend e Full Stack que conduz sistemas web sozinho, do levantamento de requisitos ao deploy. "
+        "Desenvolvedor Backend e Full Stack que conduz sistemas web do levantamento de requisitos ao deploy. "
         "Vendeu e entregou um sistema de gestão para uma oficina mecânica real, que já controla "
         "mais de 20 veículos. Atua há 7 anos em suporte técnico de TI e coordenou a equipe voluntária de uma comunidade "
         "online, que cresceu até 56 pessoas. "
@@ -155,7 +155,7 @@ PT = {
         {
             "head": "Desenvolvedor Full Stack — Autônomo | jan/2024 – atual",
             "items": [
-                "Entregou 3 projetos para clientes reais (oficina mecânica, barbearia e criador de conteúdo) como único responsável técnico, do requisito ao deploy na Vercel, Render e Supabase.",
+                "Entregou 3 projetos para clientes reais (oficina mecânica, barbearia e criador de conteúdo), dois deles como único responsável técnico, do requisito ao deploy na Vercel, Render e Supabase.",
                 "Fechou a venda da oficina em contrato próprio, com escopo, prazo de correções e manutenção definidos; sistemas entregues que o cliente opera sozinho.",
             ],
         },
@@ -259,7 +259,7 @@ EN = {
         {
             "head": "Full Stack Developer — Self-employed | Jan 2024 – Present",
             "items": [
-                "Delivered 3 projects to real clients (auto repair shop, barbershop and content creator) as sole technical lead, from requirements to deployment on Vercel, Render and Supabase.",
+                "Delivered 3 projects to real clients (auto repair shop, barbershop and content creator), two of them as sole technical lead, from requirements to deployment on Vercel, Render and Supabase.",
                 "Closed the auto repair shop sale under my own contract, with scope, fix period and maintenance defined; systems the client runs on their own.",
             ],
         },
