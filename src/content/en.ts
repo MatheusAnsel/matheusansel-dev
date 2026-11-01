@@ -383,8 +383,8 @@ export const projectsEn: Record<string, ProjectEn> = {
     shotsCaption: 'Real screenshots of the live website.',
   },
   ecanbuy: {
-    kicker: 'Headless dropshipping store',
-    status: 'Personal project',
+    kicker: 'Headless dropshipping store · in development',
+    status: 'In development · private code',
     pitch:
       'Front-end of a dropshipping store integrated with Shopify through the Storefront API: catalog, cart, coupons and checkout come from Shopify, and DropshipBot imports the products and fulfills the orders.',
     layersLabel: 'Purchase flow',
@@ -399,7 +399,7 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Segurança', text: 'Inputs validated in the Server Actions, security headers and dependencies with no known vulnerabilities in npm audit.' },
       { tag: 'Produto', text: 'Demo mode with a local catalog, to build the interface without Shopify configured.' },
     ],
-    shotsCaption: "Real screenshots of the store in demo mode, with the repository's local catalog.",
+    shotsCaption: 'Preview of the store in development, in demo mode. The code is not public.',
   },
   barbearia: {
     title: 'Booking platform for barbershops',

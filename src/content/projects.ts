@@ -225,8 +225,8 @@ const baseProjects: Project[] = [
   {
     id: 'ecanbuy',
     title: 'EcanBuy',
-    kicker: 'Loja de dropshipping headless',
-    status: 'Projeto próprio',
+    kicker: 'Loja de dropshipping headless · em desenvolvimento',
+    status: 'Em desenvolvimento · código não público',
     pitch:
       'Front-end de uma loja de dropshipping integrado à Shopify pela Storefront API: catálogo, carrinho, cupons e checkout vêm da Shopify, e o DropshipBot importa os produtos e cumpre os pedidos.',
     layersLabel: 'Fluxo de compra',
@@ -247,9 +247,7 @@ const baseProjects: Project[] = [
       { src: ecanbuyHome, alt: 'Página inicial da EcanBuy com chamada Vista o seu ritmo e um tênis ilustrado ao fundo', width: 1200, height: 750 },
       { src: ecanbuyProdutos, alt: 'Listagem de produtos da EcanBuy com filtros por categoria e cartões com preço', width: 1200, height: 750 },
     ],
-    shotsCaption: 'Capturas reais da loja em modo demonstração, com o catálogo local do repositório.',
-    repo: 'https://github.com/MatheusAnsel/Ecanbuy',
-    demo: 'https://ecanbuy.vercel.app/',
+    shotsCaption: 'Prévia da loja em desenvolvimento, em modo demonstração. O código não é público.',
   },
   {
     id: 'barbearia',
