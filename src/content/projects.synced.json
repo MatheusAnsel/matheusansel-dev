@@ -307,24 +307,6 @@
         }
       },
       {
-        "repo": "MatheusAnsel/Ecanbuy",
-        "title": "Ecanbuy",
-        "pitch": "Loja de dropshipping headless integrada à Shopify Storefront API, com catálogo, carrinho, cupons e checkout.",
-        "stack": [
-          "Next.js",
-          "React",
-          "TypeScript",
-          "GraphQL"
-        ],
-        "demo": "https://ecanbuy.vercel.app/",
-        "cover": {
-          "src": "/synced/perfil-ecanbuy-1-532b847f.jpg",
-          "alt": "Página inicial da loja Ecanbuy",
-          "width": 800,
-          "height": 500
-        }
-      },
-      {
         "repo": "MatheusAnsel/streamer-landing-page",
         "title": "JotaJogaDBD",
         "pitch": "Entregue a um criador de conteúdo real, em colaboração com Marina Barbs. Landing page com o conteúdo editável isolado em arquivos de configuração.",

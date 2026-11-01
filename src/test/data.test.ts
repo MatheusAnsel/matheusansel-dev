@@ -49,7 +49,7 @@ describe('dados do portfolio', () => {
   });
 
   it('projetos seguem a ordem da vitrine do perfil do GitHub e os de fora dela vem depois', () => {
-    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'ecanbuy', 'jotajogadbd', 'barbearia']);
+    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd', 'ecanbuy', 'barbearia']);
   });
 
   it('demos usam https, ids e titulos nao se repetem e cada projeto traz arquitetura ou achados', () => {
