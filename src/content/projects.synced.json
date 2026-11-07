@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T21:42:08.358Z",
+  "generatedAt": "2026-11-07T21:56:58.705Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -234,7 +234,7 @@
       {
         "repo": "MatheusAnsel/Sistema-para-oficina",
         "title": "Sistema para Oficina Mecânica",
-        "pitch": "Cliente real, em produção. A oficina não aparecia nas pesquisas e não tinha controle de quem era cada carro nem do problema dele. Fiz sozinho, do levantamento ao deploy: site com domínio próprio e SEO local, e gestão de ordens de serviço, clientes e veículos, com Row Level Security, testes e CI. Vendido por contrato e já com mais de 20 veículos cadastrados. Orçamento pelo WhatsApp Cloud API pronto para ativação.",
+        "pitch": "Cliente real, em produção. A oficina, em Irajá (RJ), não aparecia nas pesquisas e não tinha registro centralizado dos veículos. Fiz sozinho, do levantamento com o dono ao deploy: site com domínio próprio, páginas por serviço e SEO local verificado no Google Search Console, e gestão de ordens de serviço, clientes e veículos com Row Level Security, testes e CI.",
         "stack": [
           "Next.js",
           "React",
@@ -305,25 +305,8 @@
           "width": 800,
           "height": 500
         }
-      },
-      {
-        "repo": "MatheusAnsel/streamer-landing-page",
-        "title": "JotaJogaDBD",
-        "pitch": "Entregue a um criador de conteúdo real, em colaboração com Marina Barbs. Landing page com o conteúdo editável isolado em arquivos de configuração.",
-        "stack": [
-          "Next.js",
-          "TypeScript",
-          "Tailwind CSS"
-        ],
-        "demo": "https://streamer-landing-page-sigma.vercel.app/",
-        "cover": {
-          "src": "/synced/perfil-jotajogadbd-1-93b02209.jpg",
-          "alt": "Página inicial do site do JotaJogaDBD",
-          "width": 800,
-          "height": 500
-        }
       }
     ],
-    "readme": "1afeb6f"
+    "readme": "120dad2"
   }
 }
