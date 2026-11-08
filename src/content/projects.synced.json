@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-07T21:56:58.705Z",
+  "generatedAt": "2026-11-08T06:12:52.959Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -187,12 +187,28 @@
   },
   "discovered": [
     {
+      "id": "desafio-banco-terminal",
+      "repo": "MatheusAnsel/desafio-banco-terminal",
+      "title": "Simulando uma Conta Bancária pelo Terminal",
+      "pitch": "Desafio de projeto do Santander Bootcamp 2024 (Backend com Java) na DIO.",
+      "status": "Repositório público",
+      "stack": [
+        "Java"
+      ],
+      "language": "Java",
+      "createdAt": "2026-11-08T02:32:14Z",
+      "readme": "38f7b7c"
+    },
+    {
       "id": "suporte-ti-lab",
       "repo": "MatheusAnsel/suporte-ti-lab",
       "title": "Laboratorio de Suporte de TI",
       "pitch": "Ambiente de laboratorio que reproduz a rotina de um service desk: dominio Active Directory com usuarios, grupos e politicas, ferramenta de chamados GLPI com SLA e base de conhecimento, e scripts PowerShell para os atendimentos mais comuns de N1.",
       "status": "Repositório público",
-      "stack": [],
+      "stack": [
+        "Docker"
+      ],
+      "demo": "https://matheusansel-dev.vercel.app/",
       "language": "PowerShell",
       "createdAt": "2026-10-31T19:31:57Z",
       "readme": "4020529"
