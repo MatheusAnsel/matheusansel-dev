@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08T06:12:52.959Z",
+  "generatedAt": "2026-11-09T22:27:55.126Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -186,6 +186,20 @@
     }
   },
   "discovered": [
+    {
+      "id": "borrachariasilva",
+      "repo": "MatheusAnsel/borrachariasilva",
+      "title": "Silva Pneus - Borracharia Móvel 24 Horas",
+      "pitch": "Site institucional da Silva Pneus, borracharia móvel com atendimento 24 horas na Av. Brasil e região, no Rio de Janeiro.",
+      "status": "Repositório público",
+      "stack": [
+        "JavaScript"
+      ],
+      "demo": "https://borrachariasilva.vercel.app/",
+      "language": "HTML",
+      "createdAt": "2026-11-09T17:30:00Z",
+      "readme": "87e0850"
+    },
     {
       "id": "desafio-banco-terminal",
       "repo": "MatheusAnsel/desafio-banco-terminal",
