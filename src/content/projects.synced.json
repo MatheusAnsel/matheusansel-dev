@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T22:27:55.126Z",
+  "generatedAt": "2026-11-11T19:41:05.170Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -189,16 +189,35 @@
     {
       "id": "borrachariasilva",
       "repo": "MatheusAnsel/borrachariasilva",
-      "title": "Silva Pneus - Borracharia Móvel 24 Horas",
-      "pitch": "Site institucional da Silva Pneus, borracharia móvel com atendimento 24 horas na Av. Brasil e região, no Rio de Janeiro.",
+      "title": "Silva Pneus - Site da borracharia móvel",
+      "pitch": "Site do cliente Borracharia Silva Pneus, borracharia móvel do Rio de Janeiro com 3 bases (Parada de Lucas, Padre Miguel e Barra da Tijuca) que atende 60 bairros da Zona Norte, Zona Oeste, Barra e Jacarepaguá e da Baixada Fluminense (Duque de Caxias, São João de Meriti, Nilópolis e Mesquita).",
       "status": "Repositório público",
       "stack": [
-        "JavaScript"
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "Vercel"
       ],
       "demo": "https://borrachariasilva.vercel.app/",
-      "language": "HTML",
+      "language": "TypeScript",
       "createdAt": "2026-11-09T17:30:00Z",
-      "readme": "87e0850"
+      "shots": [
+        {
+          "src": "/synced/borrachariasilva-1-3a3a6c03.jpg",
+          "alt": "Topo do site no desktop",
+          "width": 1440,
+          "height": 860
+        },
+        {
+          "src": "/synced/borrachariasilva-2-a01d5ded.jpg",
+          "alt": "Captura de tela de Silva Pneus - Site da borracharia móvel: Site no celular",
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "readme": "4f9f942"
     },
     {
       "id": "desafio-banco-terminal",
