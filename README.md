@@ -12,21 +12,20 @@ React 18, TypeScript, Vite e Tailwind CSS 4. Testes com Vitest e Testing Library
 
 ## Movimento
 
-Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`, `--ease-out`, `--dur-fast`, `--dur-base`, `--dur-slow`, `--stagger`):
+Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`, `--ease-out`, `--dur-fast`, `--dur-base`, `--dur-slow`, `--stagger`), toda em CSS com `IntersectionObserver` e alguns listeners de ponteiro, sem biblioteca de animação:
 
-- cortina de abertura na primeira visita da sessão (só CSS, não bloqueia cliques);
-- títulos revelados palavra por palavra (`SplitWords` + `Reveal variant="mask"`);
-- capturas que abrem de baixo para cima com zoom leve (`Reveal variant="clip"`);
-- faixa de tecnologias rolando (`TechMarquee`, decorativa);
-- botões magnéticos (`data-magnetic`) e spotlight nos cartões (`PointerFx`), só com mouse;
-- menu mobile com itens em sequência.
-- vitrine do projeto em destaque: texto fixo enquanto as capturas passam ao lado, com indicador da tela ativa;
-- números que contam até o valor ao aparecer (`CountUp`);
-- foto no "Sobre" com o mesmo reveal das capturas.
-
-A entrada do topo é só CSS e começa no primeiro desenho da página. O HTML pré-renderizado é hidratado pelo React (`hydrateRoot` em `src/main.tsx`), então o texto aparece sem esperar o JavaScript. Por isso `src/prerender.tsx` precisa manter a mesma estrutura do `App.tsx` (ErrorBoundary, roteador e Suspense).
+- cortina de abertura branca na primeira visita da sessão: as tecnologias passam uma a uma, depois o nome, e a folha sobe com a base curva (só CSS, não bloqueia cliques);
+- topo em tela cheia com o retrato se dissolvendo no preto e o nome numa faixa em movimento (o `<h1>` é a primeira passagem; as repetições são decorativas);
+- barra do topo que some ao rolar e dá lugar a um botão redondo, que abre o menu lateral (painel branco com a borda curva, `Header.tsx`);
+- projetos como lista de linhas grandes; no desktop a captura segue o cursor (`ProjectPreview`) e clicar na linha abre os detalhes;
+- faixas de telas que deslizam em sentidos opostos com a rolagem (`ScrollGallery`);
+- títulos revelados palavra por palavra (`SplitWords` + `Reveal variant="mask"`) e imagens que abrem de baixo para cima (`Reveal variant="clip"`);
+- botões magnéticos (`data-magnetic`, `PointerFx`), preenchimento que sobe no hover (`.fill-hover`) e números que contam até o valor (`CountUp`);
+- fecho em uma folha com o topo arredondado, convite em letras grandes e botão redondo para o WhatsApp.
 
 Com "reduzir movimento" ou no modo leve (sem aceleração de hardware, `?perf=lite` para testar), tudo isso é desligado e o conteúdo aparece direto. Sem JavaScript, o HTML pré-renderizado aparece completo.
+
+A entrada do topo é só CSS e começa no primeiro desenho da página. O HTML pré-renderizado é hidratado pelo React (`hydrateRoot` em `src/main.tsx`), então o texto aparece sem esperar o JavaScript. Por isso `src/prerender.tsx` precisa manter a mesma estrutura do `App.tsx` (ErrorBoundary, roteador e Suspense).
 
 ## Como rodar
 

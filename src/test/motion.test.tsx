@@ -53,22 +53,29 @@ describe('foto, contadores e vitrine', () => {
     expect(html.replace(/<[^>]+>/g, '')).toBe('280 testes automatizados');
   });
 
-  it('o Sobre traz a foto com texto alternativo e tamanho definido (sem layout shift)', async () => {
+  it('o topo traz o retrato com texto alternativo e tamanho definido (sem layout shift)', async () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
-    expect(html).toMatch(/<img[^>]*src="\/about\/matheus-ansel-1080\.webp"[^>]*>/);
-    const img = html.match(/<img[^>]*matheus-ansel-1080\.webp"[^>]*>/)![0];
+    const hero = html.slice(html.indexOf('id="hero"'), html.indexOf('id="projects"'));
+    const img = hero.match(/<img[^>]*matheus-ansel-1254\.webp"[^>]*>/)![0];
     expect(img).toContain('alt="Retrato de Matheus Ansel"');
-    expect(img).toContain('width="1080"');
-    expect(img).toContain('height="1080"');
+    expect(img).toContain('width="1254"');
+    expect(img).toContain('height="1254"');
+    // Um unico h1; as repeticoes do nome na faixa sao decorativas.
+    expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
-  it('a vitrine da oficina mostra as capturas do site e a tela da gestao', async () => {
+  it('cada projeto e uma linha com previa; os detalhes da oficina trazem a tela da gestao', async () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
+    expect((html.match(/data-preview="/g) ?? []).length).toBeGreaterThanOrEqual(5);
     const oficina = html.slice(html.indexOf('id="project-oficina"'));
-    expect((oficina.slice(0, oficina.indexOf('</article>')).match(/data-shot="/g) ?? []).length).toBe(3);
-    expect(oficina).toContain('/hero/oficina-gestao.png');
+    expect(oficina.slice(0, oficina.indexOf('</article>'))).toContain('/hero/oficina-gestao.png');
+  });
+
+  it('menu lateral fica fora da leitura enquanto fechado', async () => {
+    const { renderHome } = await import('@/prerender');
+    expect(renderHome()).toMatch(/id="menu-lateral"[^>]*aria-hidden="true"[^>]*inert/);
   });
 
   it('o HTML pre-renderizado tem a mesma estrutura do App (com Suspense) para o React hidratar', async () => {

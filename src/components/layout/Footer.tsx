@@ -1,21 +1,51 @@
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useContent } from '@/hooks/useContent';
+import { useMotionText } from '@/hooks/useMotionText';
+
+/** Hora no Rio, atualizada a cada meio minuto. So no navegador (vazio no HTML pre-renderizado). */
+function useLocalTime() {
+  const [time, setTime] = useState('');
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    const tick = () => setTime(`${fmt.format(new Date())} GMT-3`);
+    tick();
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return time;
+}
 
 export function Footer() {
   const { developerInfo, footerText, uiText } = useContent();
+  const t = useMotionText();
+  const time = useLocalTime();
   const year = new Date().getFullYear();
+  const label = 'text-xs font-medium uppercase tracking-widest text-muted-foreground';
   return (
-    <footer className="relative z-10 border-t border-border bg-background">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <p className="text-sm text-muted-foreground">
-          © {year} {developerInfo.fullName}. {footerText.copyrightSuffix}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-1">
-          <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" data-track="footer_github" className="p-2.5 rounded-lg hover:bg-secondary transition-colors min-h-11 min-w-11 inline-flex items-center justify-center" aria-label={`GitHub${uiText.newTab}`}><Github aria-hidden className="size-4" /></a>
-          <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="footer_linkedin" className="p-2.5 rounded-lg hover:bg-secondary transition-colors min-h-11 min-w-11 inline-flex items-center justify-center" aria-label={`LinkedIn${uiText.newTab}`}><Linkedin aria-hidden className="size-4" /></a>
-          <a href={`mailto:${developerInfo.email}`} data-track="footer_email" className="p-2.5 rounded-lg hover:bg-secondary transition-colors min-h-11 min-w-11 inline-flex items-center justify-center" aria-label={uiText.email}><Mail aria-hidden className="size-4" /></a>
+    <footer className="contact-footer relative z-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-end md:justify-between lg:px-8">
+        <div className="flex gap-12">
+          <div>
+            <p className={label}>{t.version}</p>
+            <p className="mt-2 text-sm">{year} ©</p>
+          </div>
+          <div>
+            <p className={label}>{t.localTime}</p>
+            <p className="mt-2 min-h-5 text-sm tabular-nums">{time}</p>
+          </div>
+        </div>
+        <div>
+          <p className={label}>{t.socials}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" data-track="footer_github" className="link-underline inline-flex min-h-11 items-center">GitHub<span className="sr-only">{uiText.newTab}</span></a>
+            <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="footer_linkedin" className="link-underline inline-flex min-h-11 items-center">LinkedIn<span className="sr-only">{uiText.newTab}</span></a>
+            <a href={`mailto:${developerInfo.email}`} data-track="footer_email" className="link-underline inline-flex min-h-11 items-center">{uiText.email}</a>
+          </div>
         </div>
       </div>
+      <p className="mx-auto max-w-6xl px-6 pb-8 text-xs text-muted-foreground lg:px-8">
+        © {year} {developerInfo.fullName}. {footerText.copyrightSuffix}
+      </p>
     </footer>
   );
 }

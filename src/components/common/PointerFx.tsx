@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { useFinePointer, useReducedMotion } from '@/hooks/useMotionPrefs';
 
-const MAX_PULL = 8; // px que o botao magnetico pode andar na direcao do cursor
+// px que o botao magnetico pode andar na direcao do cursor (data-magnetic="strong" anda mais)
+const PULL = 10;
+const PULL_STRONG = 26;
 
 /**
  * Efeitos de cursor do site inteiro, com um unico listener (delegacao):
@@ -38,6 +40,7 @@ export function PointerFx() {
       }
       if (magnet) {
         const r = magnet.getBoundingClientRect();
+        const MAX_PULL = magnet.dataset.magnetic === 'strong' ? PULL_STRONG : PULL;
         const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * MAX_PULL;
         const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * MAX_PULL * 0.6;
         magnet.style.setProperty('--tx', `${Math.max(-MAX_PULL, Math.min(MAX_PULL, dx)).toFixed(1)}px`);
