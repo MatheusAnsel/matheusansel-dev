@@ -86,7 +86,7 @@ export const experienceContent = {
   title: 'Experiência',
   description: 'Do suporte técnico ao desenvolvimento de sistemas completos.',
   detailsTitle: 'Atuação e formação',
-  certificationsTitle: 'Cursos complementares',
+  certificationsTitle: 'Certificações e cursos',
 };
 
 export const aboutContent = {

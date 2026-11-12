@@ -166,7 +166,7 @@ DEV_HEAD = "Desenvolvedor Full Stack — Autônomo | jan/2024 – atual"
 FORMACAO_PT = [
     "<b>Tecnologia em Análise e Desenvolvimento de Sistemas</b> — UNISUAM (Centro Universitário Augusto Motta) | "
     "jun/2022 – dez/2024",
-    "Fundamentos de Programação com C# e .NET — Udemy (2026)",
+    "<b>Certificados e cursos (2026):</b> Cisco (Fundamentos da Análise de Dados, Data Science Essentials with Python, Conceitos Básicos de Redes) · AWS Cloud Practitioner Essentials (curso) · Google Analytics · OpenAI e Anthropic (fundamentos de IA) · DIO (Introdução à Plataforma Java) · Udemy (C# e .NET)",
 ]
 IDIOMAS_PT = "Português (nativo) · Inglês técnico intermediário"
 
@@ -334,6 +334,7 @@ ANALISTA_DADOS = {
         ("Competências", [
             "<b>SQL:</b> PostgreSQL e MySQL, JOINs, agregações, funções de janela, modelagem relacional",
             "<b>BI e planilhas:</b> Power BI (Power Query, DAX, modelo estrela), Excel avançado (tabelas dinâmicas, Power Query)",
+            "<b>Python:</b> pandas para limpeza, transformação e análise exploratória de dados",
             "<b>Engenharia de dados:</b> ETL agendado e idempotente, consumo de APIs públicas, Node.js, TypeScript, Redis",
             "<b>Ferramentas:</b> Git, GitHub Actions, Docker",
         ]),
@@ -432,7 +433,7 @@ VOLUNTEER_NUMBERS_EN = (
 EDUCATION_EN = [
     "<b>Associate degree in Systems Analysis and Development</b> — UNISUAM (Centro Universitário Augusto Motta) | "
     "Jun 2022 – Dec 2024",
-    "Programming Fundamentals with C# and .NET — Udemy (2026)",
+    "<b>Certificates and courses (2026):</b> Cisco (Data Analytics Essentials, Data Science Essentials with Python, Networking Basics) · AWS Cloud Practitioner Essentials (course) · Google Analytics · OpenAI and Anthropic (AI foundations) · DIO (Introduction to the Java Platform) · Udemy (C# and .NET)",
     "<b>Languages:</b> Portuguese (native) · English (intermediate)",
 ]
 
@@ -595,6 +596,7 @@ DATA_EN = {
         ("Skills", [
             "<b>SQL:</b> PostgreSQL and MySQL, JOINs, aggregations, window functions, relational modeling",
             "<b>BI and spreadsheets:</b> Power BI (Power Query, DAX, star schema), advanced Excel (pivot tables, Power Query)",
+            "<b>Python:</b> pandas for data cleaning, transformation and exploratory analysis",
             "<b>Data engineering:</b> scheduled and idempotent ETL, public APIs, Node.js, TypeScript, Redis",
             "<b>Tools:</b> Git, GitHub Actions, Docker",
         ]),

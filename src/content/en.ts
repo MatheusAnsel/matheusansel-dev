@@ -31,7 +31,7 @@ export const developerInfoEn = {
 export const aboutBulletsEn: string[] = [
   'Full stack developer, from the database to the interface.',
   'Working as a developer since 2024 and in IT support since 2019, helping people on site and remotely with OS installs, assembly, part replacement, malware removal and slow computers and laptops.',
-  'I also work with data: SQL, advanced Excel with pivot tables and Power Query, and Power BI, applied in brasil-econ-dashboard.',
+  'I also work with data: SQL, Python with pandas, advanced Excel with pivot tables and Power Query, and Power BI, applied in brasil-econ-dashboard.',
   "Associate degree in Systems Analysis and Development from UNISUAM (2022 to 2024). Intermediate technical English.",
 ];
 
@@ -85,7 +85,7 @@ export const experienceEn: Experience[] = [
 export const cvOptionsEn: Record<string, { label: string; description: string; href: string }> = {
   desenvolvedor: { label: 'Back-end / Full Stack Developer', description: 'Auto repair shop in production, Syre, ITSM and the dashboard, with stack and tests.', href: '/cv-matheus-ansel-desenvolvedor-en.pdf' },
   'analista-sistemas': { label: 'Systems Analyst', description: 'Requirements, business rules and use cases, featuring ITSM.', href: '/cv-matheus-ansel-analista-sistemas-en.pdf' },
-  'analista-dados': { label: 'Data Analyst', description: 'SQL, Power BI and Excel, featuring the Central Bank data project.', href: '/cv-matheus-ansel-analista-dados-en.pdf' },
+  'analista-dados': { label: 'Data Analyst', description: 'SQL, Python, Power BI and Excel, featuring the Central Bank data project.', href: '/cv-matheus-ansel-analista-dados-en.pdf' },
   'suporte-ti': { label: 'IT Support / Help Desk', description: 'On-site and remote support since 2019 and the service desk I built.', href: '/cv-matheus-ansel-suporte-ti-en.pdf' },
 };
 
@@ -96,6 +96,14 @@ export const educationEn = {
 };
 
 export const certificationsEn: Certification[] = [
+  { title: 'Data Analytics Essentials', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Networking Basics', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'AWS Cloud Practitioner Essentials (course)', issuer: 'Amazon Web Services', year: '2026' },
+  { title: 'Google Analytics Certification', issuer: 'Google', year: '2026' },
+  { title: 'AI Foundations and Applied AI Foundations', issuer: 'OpenAI', year: '2026' },
+  { title: 'AI Fluency: Framework and Foundations and Introduction to Claude Cowork', issuer: 'Anthropic', year: '2026' },
+  { title: 'Introduction to the Java Platform', issuer: 'DIO', year: '2026' },
   { title: 'Programming Fundamentals with C# and .NET', issuer: 'Udemy', year: '2026' },
 ];
 
@@ -182,7 +190,7 @@ export const experienceContentEn: typeof experienceContent = {
   title: 'Experience',
   description: 'From IT support to building complete systems.',
   detailsTitle: 'Work and education',
-  certificationsTitle: 'Additional courses',
+  certificationsTitle: 'Certifications and courses',
 };
 
 export const aboutContentEn: typeof aboutContent = { title: 'About me' };

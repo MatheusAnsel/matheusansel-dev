@@ -29,7 +29,7 @@ export const developerInfo = {
 export const aboutBullets: string[] = [
   'Desenvolvedor full stack, do banco de dados à interface.',
   'Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019, atendendo pessoas presencialmente e por acesso remoto em formatação, montagem, troca de peças, remoção de vírus e lentidão de computadores e notebooks.',
-  'Também trabalho com dados: SQL, Excel avançado com tabelas dinâmicas e Power Query, e Power BI, aplicados no brasil-econ-dashboard.',
+  'Também trabalho com dados: SQL, Python com pandas, Excel avançado com tabelas dinâmicas e Power Query, e Power BI, aplicados no brasil-econ-dashboard.',
   'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês técnico intermediário.',
 ];
 
@@ -111,7 +111,7 @@ export const cvOptions: CvOption[] = [
   {
     id: 'analista-dados',
     label: 'Analista de Dados',
-    description: 'SQL, Power BI e Excel, com o projeto de dados do Banco Central em destaque.',
+    description: 'SQL, Python, Power BI e Excel, com o projeto de dados do Banco Central em destaque.',
     href: '/cv-matheus-ansel-analista-dados.pdf',
   },
   {
@@ -135,5 +135,13 @@ export interface Certification {
 }
 
 export const certifications: Certification[] = [
+  { title: 'Fundamentos da Análise de Dados', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Conceitos Básicos de Redes', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'AWS Cloud Practitioner Essentials (curso)', issuer: 'Amazon Web Services', year: '2026' },
+  { title: 'Certificação do Google Analytics', issuer: 'Google', year: '2026' },
+  { title: 'AI Foundations e Applied AI Foundations', issuer: 'OpenAI', year: '2026' },
+  { title: 'AI Fluency: Framework and Foundations e Introduction to Claude Cowork', issuer: 'Anthropic', year: '2026' },
+  { title: 'Introdução à Plataforma Java', issuer: 'DIO', year: '2026' },
   { title: 'Fundamentos de Programação com C# e .NET', issuer: 'Udemy', year: '2026' },
 ];
