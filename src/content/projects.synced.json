@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-11T19:41:05.170Z",
+  "generatedAt": "2026-11-12T20:01:32.923Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -187,6 +187,19 @@
   },
   "discovered": [
     {
+      "id": "dio-processo-seletivo-java",
+      "repo": "MatheusAnsel/dio-processo-seletivo-java",
+      "title": "Processo Seletivo e Contador em Java",
+      "pitch": "Desafio de projeto da DIO (trilha Santander 2024 - Backend com Java). Trabalhei com estruturas condicionais, laços de repetição e tratamento de exceções.",
+      "status": "Repositório público",
+      "stack": [
+        "Java"
+      ],
+      "language": "Java",
+      "createdAt": "2026-11-12T19:54:01Z",
+      "readme": "6110026"
+    },
+    {
       "id": "borrachariasilva",
       "repo": "MatheusAnsel/borrachariasilva",
       "title": "Silva Pneus - Site da borracharia móvel",
@@ -356,6 +369,6 @@
         }
       }
     ],
-    "readme": "120dad2"
+    "readme": "d987362"
   }
 }
