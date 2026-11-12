@@ -2,7 +2,7 @@ name: Sincronizar projetos com os READMEs
 
 # Mantem descricao, tecnologias, link de demo, capturas de tela, achados do Telecall e numero de
 # testes do Syre iguais aos READMEs dos repositorios. Se algo mudar, valida (tipos, lint, testes e build) e
-# publica em main; a Vercel faz o deploy sozinha. Se a validacao falhar, nada e publicado.
+# publica em main; o Cloudflare Pages faz o deploy sozinho. Se a validacao falhar, nada e publicado.
 on:
   schedule:
     - cron: '17 */6 * * *' # a cada 6 horas
@@ -56,7 +56,7 @@ jobs:
       - name: Publicar em main
         if: steps.diff.outputs.changed == 'true'
         run: |
-          # Mesmo e-mail noreply da conta: a Vercel so faz deploy de commits de um usuario conhecido.
+          # Mesmo e-mail noreply da conta, para o commit aparecer em nome do Matheus.
           git config user.name "Matheus Ansel"
           git config user.email "165593182+MatheusAnsel@users.noreply.github.com"
           git add -A src/content/projects.synced.json public/synced

@@ -37,7 +37,7 @@ LINKS = {
     "whatsapp": "https://wa.me/5521986919858",
     "linkedin": "https://www.linkedin.com/in/matheusansel",
     "github": "https://github.com/MatheusAnsel",
-    "portfolio": "https://matheusansel-dev.vercel.app",
+    "portfolio": "https://matheusansel.pages.dev",
 }
 
 
@@ -118,7 +118,7 @@ CONTACT_PT = [
     f"WhatsApp: {link(LINKS['whatsapp'], '(21) 98691-9858')} · {link(LINKS['email'], 'contato.matheusansel@gmail.com')}"
     " · Rio de Janeiro, RJ (aberto a remoto e híbrido)",
     f"{link(LINKS['linkedin'], 'linkedin.com/in/matheusansel')} · {link(LINKS['github'], 'github.com/MatheusAnsel')}"
-    f" · Portfólio: {link(LINKS['portfolio'], 'matheusansel-dev.vercel.app')}",
+    f" · Portfólio: {link(LINKS['portfolio'], 'matheusansel.pages.dev')}",
 ]
 
 OFICINA_DEMO = demo_code("https://parada799.vercel.app", "Sistema-para-oficina")
@@ -397,7 +397,7 @@ CONTACT_EN = [
     f"{link(LINKS['email'], 'contato.matheusansel@gmail.com')} · WhatsApp: {link(LINKS['whatsapp'], '+55 21 98691-9858')}"
     " · Rio de Janeiro, Brazil (open to remote and hybrid work)",
     f"{link(LINKS['linkedin'], 'linkedin.com/in/matheusansel')} · {link(LINKS['github'], 'github.com/MatheusAnsel')}"
-    f" · Portfolio: {link(LINKS['portfolio'], 'matheusansel-dev.vercel.app')}",
+    f" · Portfolio: {link(LINKS['portfolio'], 'matheusansel.pages.dev')}",
 ]
 
 

@@ -21,7 +21,7 @@ export const developerInfo = {
     github: 'https://github.com/MatheusAnsel',
     githubUser: 'MatheusAnsel',
     linkedin: 'https://linkedin.com/in/matheusansel',
-    portfolio: 'https://matheusansel-dev.vercel.app',
+    portfolio: 'https://matheusansel.pages.dev',
   },
 };
 

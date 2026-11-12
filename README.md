@@ -4,7 +4,7 @@
 
 Portfólio pessoal de Matheus Ansel (V3): projetos como experiências com a arquitetura à mostra, stack como mapa de conexões, camada de segurança, testes, trajetória e contato.
 
-Site: https://matheusansel-dev.vercel.app
+Site: https://matheusansel.pages.dev
 
 ## Stack
 
@@ -31,8 +31,8 @@ npm run dev        # servidor local em http://localhost:8080
 
 ## Versões
 
-- `main`: V2, a versão publicada na Vercel (também marcada na tag `v2-portfolio`). Não foi alterada.
-- `v3`: esta versão. A Vercel gera um preview da branch; só vira produção se você fizer o merge em `main`.
+- `main`: a versão publicada no Cloudflare Pages.
+- Tag `v2-portfolio`: a V2, preservada. Outras branches geram preview no Cloudflare Pages; só viram produção com o merge em `main`.
 
 ## Métricas (V2 x V3)
 
@@ -47,7 +47,7 @@ Cada evento é um `CustomEvent` `portfolio:track` no `window` e também é repas
 Os projetos acompanham os READMEs dos repositórios sozinhos. A Action `.github/workflows/sync-projects.yml`
 roda a cada 6 horas (e pelo botão "Run workflow"), lê o README e os metadados de cada repositório listado
 em `src/content/sync.ts` e grava o resultado em `src/content/projects.synced.json`. Se algo mudou, ela roda
-tipos, lint, testes e build e só então publica em `main` (a Vercel faz o deploy). Se a validação falhar,
+tipos, lint, testes e build e só então publica em `main` (o Cloudflare Pages faz o deploy). Se a validação falhar,
 nada é publicado e o GitHub avisa por e-mail.
 
 - **Sincronizado:** descrição (primeiro parágrafo do README), tecnologias (badges, seção Stack/Tecnologias e
@@ -122,4 +122,19 @@ Ao adicionar um projeto com link de repositório, inclua o nome dele em `PUBLIC_
 
 ## Deploy
 
-O deploy é feito na Vercel a cada push na branch `main` (as demais branches geram preview). Antes de abrir um PR, rode `npm run typecheck && npm run lint && npm test && npm run build`. O CI (`.github/workflows/ci.yml`) repete esses quatro passos, mais `npm audit` das dependências de produção, em todo push na `main` e em todo pull request.
+O site é hospedado no Cloudflare Pages (https://matheusansel.pages.dev), conectado a este repositório pelo GitHub. Cada push na `main` publica em produção e as demais branches geram preview.
+
+Configuração do projeto no Cloudflare Pages:
+
+| Campo | Valor |
+|---|---|
+| Framework preset | None (ou Vite) |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node | 22 (lido de `.node-version`) |
+
+`public/_headers` define os cabeçalhos de segurança e o cache dos arquivos de `assets/`. Não há `404.html`, então o Pages entrega o `index.html` em qualquer rota e o React Router mostra a página de "não encontrado".
+
+Para trocar o endereço oficial (por exemplo, para um domínio próprio), atualize `canonical`, `og:url`, `og:image` e o JSON-LD em `index.html`, `public/sitemap.xml`, `public/robots.txt`, `socials.portfolio` em `src/content/profile.ts` e `LINKS['portfolio']` em `scripts/cv/build_cvs.py` (depois rode o script para regerar os currículos).
+
+Antes de abrir um PR, rode `npm run typecheck && npm run lint && npm test && npm run build`. O CI (`.github/workflows/ci.yml`) repete esses quatro passos, mais `npm audit` das dependências de produção, em todo push na `main` e em todo pull request.
