@@ -43,3 +43,36 @@ describe('movimento', () => {
     expect(html).not.toMatch(/\bV3\b/);
   });
 });
+
+describe('foto, contadores e vitrine', () => {
+  it('CountUp mostra o valor final no HTML e preserva o texto', async () => {
+    const { CountUp } = await import('@/components/common/CountUp');
+    const { renderToString } = await import('react-dom/server');
+    const html = renderToString(<CountUp text="280 testes automatizados" />);
+    expect(html).toContain('280');
+    expect(html.replace(/<[^>]+>/g, '')).toBe('280 testes automatizados');
+  });
+
+  it('o Sobre traz a foto com texto alternativo e tamanho definido (sem layout shift)', async () => {
+    const { renderHome } = await import('@/prerender');
+    const html = renderHome();
+    expect(html).toMatch(/<img[^>]*src="\/about\/matheus-ansel-1080\.webp"[^>]*>/);
+    const img = html.match(/<img[^>]*matheus-ansel-1080\.webp"[^>]*>/)![0];
+    expect(img).toContain('alt="Retrato de Matheus Ansel"');
+    expect(img).toContain('width="1080"');
+    expect(img).toContain('height="1080"');
+  });
+
+  it('a vitrine da oficina mostra as capturas do site e a tela da gestao', async () => {
+    const { renderHome } = await import('@/prerender');
+    const html = renderHome();
+    const oficina = html.slice(html.indexOf('id="project-oficina"'));
+    expect((oficina.slice(0, oficina.indexOf('</article>')).match(/data-shot="/g) ?? []).length).toBe(3);
+    expect(oficina).toContain('/hero/oficina-gestao.png');
+  });
+
+  it('o HTML pre-renderizado tem a mesma estrutura do App (com Suspense) para o React hidratar', async () => {
+    const { renderHome } = await import('@/prerender');
+    expect(renderHome()).toContain('<!--$-->');
+  });
+});

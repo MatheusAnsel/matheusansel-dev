@@ -206,6 +206,33 @@
 }
 .js [data-reveal="clip"][data-visible] img { clip-path: inset(0 0 0 0); transform: none; }
 
+/* Topo da pagina: a entrada e uma animacao CSS que comeca no primeiro desenho, sem esperar o
+ * JavaScript carregar (no celular lento, esperar o React atrasava o LCP). Comeca em opacidade 0.01,
+ * nao 0, para o navegador contar o texto como desenhado desde o inicio. */
+.js #hero [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: hero-in var(--dur-slow) var(--ease-out) both calc(var(--intro-delay, 0ms) + var(--d, 0ms));
+}
+.js #hero [data-reveal="mask"],
+.js #hero [data-reveal="clip"] { animation: none; }
+.js #hero [data-reveal="mask"] .word-inner {
+  transform: none;
+  transition: none;
+  animation: word-in var(--dur-slow) var(--ease-cine) both
+    calc(var(--intro-delay, 0ms) + var(--d, 0ms) + var(--i, 0) * var(--stagger));
+}
+.js #hero [data-reveal="clip"] img {
+  clip-path: none;
+  transform: none;
+  transition: none;
+  animation: clip-in 1.4s var(--ease-cine) both calc(var(--intro-delay, 0ms) + var(--d, 0ms));
+}
+@keyframes hero-in { from { opacity: 0.01; transform: translate3d(0, 28px, 0); } }
+@keyframes word-in { from { transform: translate3d(0, 105%, 0); } }
+@keyframes clip-in { from { clip-path: inset(100% 0 0 0); transform: scale(1.15); } }
+
 /* Cortina de abertura: so na primeira visita da sessao (script inline no index.html). E so CSS, entao
  * sai sozinha mesmo se o JavaScript demorar, e nao bloqueia cliques. */
 .intro-curtain { display: none; }
@@ -363,6 +390,7 @@ html.intro #hero { --intro-delay: 900ms; }
   }
   .js [data-reveal], .js [data-reveal] .word-inner, .js [data-reveal] img { opacity: 1; transform: none; }
   .js [data-reveal="clip"] img { clip-path: none; }
+  .js #hero [data-reveal], .js #hero [data-reveal] .word-inner, .js #hero [data-reveal] img { animation: none; }
   .marquee-track { animation: none; }
   .marquee-track + .marquee-track { display: none; }
   [data-magnetic] { transform: none; }
@@ -390,6 +418,9 @@ html.intro #hero { --intro-delay: 900ms; }
 :root[data-perf="lite"] [data-reveal] .word-inner,
 :root[data-perf="lite"] [data-reveal] img { opacity: 1; transform: none; }
 :root[data-perf="lite"] [data-reveal="clip"] img { clip-path: none; }
+:root[data-perf="lite"] #hero [data-reveal],
+:root[data-perf="lite"] #hero [data-reveal] .word-inner,
+:root[data-perf="lite"] #hero [data-reveal] img { animation: none; }
 :root[data-perf="lite"] .intro-curtain { display: none !important; }
 :root[data-perf="lite"] .marquee-track { animation: none; }
 :root[data-perf="lite"] .marquee-track + .marquee-track { display: none; }

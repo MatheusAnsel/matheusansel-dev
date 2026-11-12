@@ -5,6 +5,7 @@ import { useContent } from '@/hooks/useContent';
 import { WhatsappBanner } from '@/components/common/WhatsappCta';
 import { Reveal } from '@/components/common/Reveal';
 import { SplitWords } from '@/components/common/SplitWords';
+import { CountUp } from '@/components/common/CountUp';
 
 
 const secondary =
@@ -110,7 +111,7 @@ export function Hero() {
                 className="group block h-full border-t border-border pt-4 pr-2 hover:border-signal/60 transition-colors"
               >
                 <span className="eyebrow group-hover:!text-signal transition-colors">{item.label}</span>
-                <span className="mt-2 block text-sm sm:text-[0.9375rem] text-foreground/90 leading-snug">{item.text}</span>
+                <CountUp text={item.text} className="mt-2 block text-sm sm:text-[0.9375rem] text-foreground/90 leading-snug" />
               </a>
             </li>
           ))}

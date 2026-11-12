@@ -20,6 +20,11 @@ Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`,
 - faixa de tecnologias rolando (`TechMarquee`, decorativa);
 - botões magnéticos (`data-magnetic`) e spotlight nos cartões (`PointerFx`), só com mouse;
 - menu mobile com itens em sequência.
+- vitrine do projeto em destaque: texto fixo enquanto as capturas passam ao lado, com indicador da tela ativa;
+- números que contam até o valor ao aparecer (`CountUp`);
+- foto no "Sobre" com o mesmo reveal das capturas.
+
+A entrada do topo é só CSS e começa no primeiro desenho da página. O HTML pré-renderizado é hidratado pelo React (`hydrateRoot` em `src/main.tsx`), então o texto aparece sem esperar o JavaScript. Por isso `src/prerender.tsx` precisa manter a mesma estrutura do `App.tsx` (ErrorBoundary, roteador e Suspense).
 
 Com "reduzir movimento" ou no modo leve (sem aceleração de hardware, `?perf=lite` para testar), tudo isso é desligado e o conteúdo aparece direto. Sem JavaScript, o HTML pré-renderizado aparece completo.
 

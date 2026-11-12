@@ -1,4 +1,4 @@
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 // Fontes hospedadas no proprio site (so o subconjunto latino, que cobre o portugues): sem
 // requisicao ao Google Fonts, e o texto aparece com a fonte certa mais cedo.
@@ -17,4 +17,12 @@ if (initPerfTier() === 'lite') document.documentElement.classList.remove('intro'
 // Quem ja escolheu ingles numa visita anterior abre o site direto em ingles (lang, titulo e descricao).
 applyDocumentLang();
 
-createRoot(document.getElementById("root")!).render(<App />);
+// No build, o #root ja vem com a Home pre-renderizada: o React hidrata em vez de apagar e redesenhar,
+// e o texto do topo aparece sem esperar o JavaScript (melhor LCP no celular). Em dev ou em outra rota,
+// desenha do zero.
+const container = document.getElementById("root")!;
+if (container.firstElementChild && window.location.pathname === "/") {
+  hydrateRoot(container, <App />);
+} else {
+  createRoot(container).render(<App />);
+}

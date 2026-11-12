@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { ArrowUpRight, ChevronDown, Github, Lock } from 'lucide-react';
 import { Chip } from '@/components/common/Chip';
 import { LayerStack } from '@/components/common/LayerStack';
@@ -9,6 +9,9 @@ import { trackOnce } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import type { Project } from '@/content';
 import { useContent } from '@/hooks/useContent';
+import { useLang } from '@/hooks/useLang';
+import { heroShot, heroShotAltEn } from '@/content/heroShot';
+import type { Shot } from '@/content';
 
 const external =
   'inline-flex items-center gap-2 px-5 py-3 rounded-full font-medium transition min-h-11';
@@ -155,6 +158,72 @@ function useProjectView(id: string, ref: RefObject<HTMLElement>) {
   }, [id, ref]);
 }
 
+/** Indice da captura que esta no meio da tela (para o indicador da vitrine). */
+function useActiveShot(count: number) {
+  const refs = useRef<(HTMLElement | null)[]>([]);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.shot));
+        });
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    refs.current.slice(0, count).forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [count]);
+  return { refs, active };
+}
+
+/**
+ * Vitrine do projeto em destaque: no desktop o texto fica parado (sticky) enquanto as capturas reais
+ * passam ao lado, cada uma abrindo com o reveal "clip", e um indicador mostra em qual delas a pessoa
+ * esta. No celular vira uma sequencia normal: texto e depois as imagens.
+ */
+function FeaturedReel({ p, index, total, titleId, shots }: { p: Project; index: number; total: number; titleId: string; shots: Shot[] }) {
+  const { refs, active } = useActiveShot(shots.length);
+  return (
+    <div className="grid lg:grid-cols-2 lg:items-start">
+      <div className="lg:sticky lg:top-24 grid content-start gap-5 p-6 md:p-8 lg:p-10">
+        <Heading p={p} index={index} total={total} titleId={titleId} featured />
+        <div className="flex flex-wrap gap-1.5">
+          {p.stack.map((s) => <Chip key={s} label={s} />)}
+        </div>
+        <Links p={p} />
+        <ol aria-hidden className="mt-2 hidden lg:grid gap-2">
+          {shots.map((s, i) => (
+            <li key={s.src} className={cn('flex items-center gap-3 text-sm transition-colors duration-300', i === active ? 'text-foreground' : 'text-muted-foreground/60')}>
+              <span className="mono w-6 tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <span className={cn('h-px bg-current transition-[width] duration-500', i === active ? 'w-10' : 'w-4')} />
+              <span className="line-clamp-1">{s.alt}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="grid gap-4 p-4 pt-0 md:p-6 md:pt-0 lg:p-6 lg:pl-0">
+        {shots.map((s, i) => (
+          <figure key={s.src} ref={(el) => { refs.current[i] = el; }} data-shot={i}>
+            <Reveal variant="clip" className="tile-media rounded-[1.25rem]">
+              <img
+                src={s.src}
+                alt={s.alt}
+                width={s.width}
+                height={s.height}
+                loading="lazy"
+                decoding="async"
+                className="block h-full w-full object-cover object-top"
+              />
+            </Reveal>
+            <figcaption className="mt-2 px-1 text-xs text-muted-foreground leading-snug lg:sr-only">{s.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Um projeto como "experiencia": a coluna da esquerda fica fixa (identidade, pontos de engenharia,
  * links) enquanto as capturas reais e a arquitetura passam em profundidade pela direita.
@@ -164,10 +233,16 @@ export function ProjectStage({ project: p, index, total, compact = false, featur
   const ref = useScrollProgress<HTMLElement>();
   const titleId = `project-title-${p.id}`;
   const { labels } = useContent().projectsContent;
+  const lang = useLang();
   useProjectView(p.id, ref);
 
   if (compact) {
     const [first, ...rest] = p.shots ?? [];
+    // Na vitrine da oficina entra tambem a tela da gestao (a mesma do topo do site).
+    const reelShots: Shot[] = featured
+      ? [...(p.shots ?? []), ...(p.id === 'oficina' ? [{ ...heroShot, alt: lang === 'en' ? heroShotAltEn : heroShot.alt }] : [])]
+      : [];
+    const reel = reelShots.length > 1;
     // Sem arquitetura em camadas, o que prova o projeto sao os achados: ja chegam abertos.
     const openByDefault = !p.layers?.length && Boolean(p.findings?.length);
     return (
@@ -175,8 +250,12 @@ export function ProjectStage({ project: p, index, total, compact = false, featur
         ref={ref}
         id={`project-${p.id}`}
         aria-labelledby={titleId}
-        className={cn('tile flex flex-col overflow-hidden', featured && 'md:col-span-2')}
+        // overflow-clip (e nao hidden): corta os cantos sem quebrar o sticky da vitrine.
+        className={cn('tile flex flex-col overflow-clip', featured && 'md:col-span-2')}
       >
+        {reel ? (
+          <FeaturedReel p={p} index={index} total={total} titleId={titleId} shots={reelShots} />
+        ) : (
         <div className={cn('grid', featured && first && 'lg:grid-cols-2 lg:items-stretch')}>
           {first && (
             <Reveal as="figure" variant="clip" className={cn('tile-media', featured && 'lg:order-2')}>
@@ -200,6 +279,7 @@ export function ProjectStage({ project: p, index, total, compact = false, featur
             <Links p={p} />
           </Reveal>
         </div>
+        )}
 
         <details open={openByDefault} className="group mt-auto border-t border-border">
           <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-6 py-4 text-sm font-medium text-muted-foreground hover:text-foreground md:px-8 [&::-webkit-details-marker]:hidden">
@@ -213,7 +293,7 @@ export function ProjectStage({ project: p, index, total, compact = false, featur
             <div className="grid content-start gap-10">
               <Architecture p={p} />
               <Findings p={p} />
-              {rest.map((s) => (
+              {!reel && rest.map((s) => (
                 <div key={s.src} className="overflow-hidden rounded-2xl">
                   <img src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" className="block h-auto w-full" />
                 </div>
