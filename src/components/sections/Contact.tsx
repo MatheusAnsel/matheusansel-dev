@@ -2,6 +2,7 @@ import { Download, FileText, Linkedin, Mail, MapPin } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { useContent } from '@/hooks/useContent';
 import { Reveal } from '@/components/common/Reveal';
+import { SplitWords } from '@/components/common/SplitWords';
 
 const secondary =
   'inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium hover:border-white transition-colors min-h-11';
@@ -13,17 +14,20 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative py-20 md:py-28 px-6 lg:px-8 border-t border-border overflow-hidden">
       <div className="relative max-w-3xl mx-auto text-center">
-        <Reveal>
+        <Reveal variant="mask">
           <h2 id="contact-title" className="text-5xl md:text-7xl font-bold tracking-tight">
-            {contactContent.title}
+            <SplitWords text={contactContent.title} />
           </h2>
+        </Reveal>
+        <Reveal delay={250}>
           <p className="mt-5 text-lg text-muted-foreground leading-relaxed">{contactContent.description}</p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href={`mailto:${developerInfo.email}`}
               data-track="contato_email"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-11"
+              data-magnetic=""
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 min-h-11"
             >
               <Mail aria-hidden className="size-4" /> {developerInfo.email}
             </a>

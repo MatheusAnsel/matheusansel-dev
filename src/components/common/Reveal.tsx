@@ -2,6 +2,8 @@ import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode
 
 // Um unico IntersectionObserver para todos os reveals. A animacao e so CSS (index.css,
 // [data-reveal]); com prefers-reduced-motion o conteudo aparece direto, sem transicao.
+// Variantes: "fade" (sobe e aparece), "mask" (palavras de um <SplitWords> sobem de uma mascara)
+// e "clip" (imagem abre de baixo para cima com um zoom leve).
 let observer: IntersectionObserver | null = null;
 const getObserver = () => {
   if (!observer) {
@@ -20,15 +22,18 @@ const getObserver = () => {
   return observer;
 };
 
+export type RevealVariant = 'fade' | 'mask' | 'clip';
+
 type RevealProps = {
   as?: ElementType;
+  variant?: RevealVariant;
   delay?: number;
   className?: string;
   children: ReactNode;
   style?: CSSProperties;
 } & Record<string, unknown>;
 
-export function Reveal({ as: Tag = 'div', delay = 0, className, children, style, ...rest }: RevealProps) {
+export function Reveal({ as: Tag = 'div', variant = 'fade', delay = 0, className, children, style, ...rest }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -38,7 +43,7 @@ export function Reveal({ as: Tag = 'div', delay = 0, className, children, style,
     return () => io.unobserve(el);
   }, []);
   return (
-    <Tag ref={ref} data-reveal="" className={className} {...rest} style={{ ...style, '--d': `${delay}ms` } as CSSProperties}>
+    <Tag ref={ref} data-reveal={variant === 'fade' ? '' : variant} className={className} {...rest} style={{ ...style, '--d': `${delay}ms` } as CSSProperties}>
       {children}
     </Tag>
   );

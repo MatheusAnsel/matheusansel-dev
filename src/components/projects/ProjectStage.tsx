@@ -179,7 +179,7 @@ export function ProjectStage({ project: p, index, total, compact = false, featur
       >
         <div className={cn('grid', featured && first && 'lg:grid-cols-2 lg:items-stretch')}>
           {first && (
-            <figure className={cn('tile-media', featured && 'lg:order-2')}>
+            <Reveal as="figure" variant="clip" className={cn('tile-media', featured && 'lg:order-2')}>
               <img
                 src={first.src}
                 alt={first.alt}
@@ -190,15 +190,15 @@ export function ProjectStage({ project: p, index, total, compact = false, featur
                 className="block h-full w-full object-cover object-top"
               />
               {p.shotsCaption && <figcaption className="sr-only">{p.shotsCaption}</figcaption>}
-            </figure>
+            </Reveal>
           )}
-          <div className={cn('grid content-start gap-5 p-6 md:p-8', featured && 'lg:p-10')}>
+          <Reveal delay={150} className={cn('grid content-start gap-5 p-6 md:p-8', featured && 'lg:p-10')}>
             <Heading p={p} index={index} total={total} titleId={titleId} featured={featured} />
             <div className="flex flex-wrap gap-1.5">
               {p.stack.map((s) => <Chip key={s} label={s} />)}
             </div>
             <Links p={p} />
-          </div>
+          </Reveal>
         </div>
 
         <details open={openByDefault} className="group mt-auto border-t border-border">

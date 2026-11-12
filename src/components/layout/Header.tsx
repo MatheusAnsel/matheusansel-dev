@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
 import { useActiveSection } from '@/hooks/useActiveSection';
@@ -85,7 +85,8 @@ export function Header() {
             <a
               href="#contact"
               data-track="header_contato"
-              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-white/85 transition min-h-11"
+              data-magnetic=""
+              className="hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-white text-black text-sm font-semibold hover:bg-white/85 min-h-11"
             >
               {uiText.contactButton}
             </a>
@@ -110,13 +111,14 @@ export function Header() {
 
         {open && (
           <nav id="menu-mobile" aria-label="Mobile" className="md:hidden mt-2 surface rounded-lg p-3 flex flex-col">
-            {navLinks.map((l) => (
+            {navLinks.map((l, i) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 aria-current={activeHref === l.href ? 'location' : undefined}
-                className="px-4 py-3 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-secondary aria-[current=location]:text-signal"
+                style={{ '--i': i } as CSSProperties}
+                className="menu-item px-4 py-3 rounded-lg text-sm text-muted-foreground hover:text-foreground hover:bg-secondary aria-[current=location]:text-signal"
               >
                 {l.name}
               </a>
@@ -124,7 +126,8 @@ export function Header() {
             <a
               href={headerCv.href}
               data-track="header_cv_mobile"
-              className="mt-1 px-4 py-3 rounded-lg text-sm font-medium surface text-center"
+              style={{ '--i': navLinks.length } as CSSProperties}
+              className="menu-item mt-1 px-4 py-3 rounded-lg text-sm font-medium surface text-center"
             >
               {headerCv.label}
             </a>

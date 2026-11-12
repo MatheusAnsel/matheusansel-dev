@@ -12,7 +12,8 @@ import { initPerfTier } from "./lib/perf";
 import { applyDocumentLang } from "./lib/lang";
 
 // Antes do primeiro desenho: define o modo leve se o navegador nao tem GPU.
-initPerfTier();
+// No modo leve a cortina de abertura nem chega a aparecer.
+if (initPerfTier() === 'lite') document.documentElement.classList.remove('intro');
 // Quem ja escolheu ingles numa visita anterior abre o site direto em ingles (lang, titulo e descricao).
 applyDocumentLang();
 

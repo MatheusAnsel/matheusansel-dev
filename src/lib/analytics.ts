@@ -1,5 +1,5 @@
 // Camada de medicao SEM provedor: so emite eventos. Nenhum dado sai do navegador ate voce
-// conectar um provedor (veja "Métricas" no README). Pensada para comparar a V2 com a V3.
+// conectar um provedor (veja "Métricas" no README).
 //
 // Eventos emitidos:
 //   cta_click        { id }                 cliques em elementos com data-track="<id>"

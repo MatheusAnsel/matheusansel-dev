@@ -4,6 +4,7 @@ import { ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
 import { WhatsappBanner } from '@/components/common/WhatsappCta';
 import { Reveal } from '@/components/common/Reveal';
+import { SplitWords } from '@/components/common/SplitWords';
 
 
 const secondary =
@@ -32,26 +33,27 @@ export function Hero() {
               <p className="mb-6 max-w-xl text-base leading-snug text-muted-foreground">{heroContent.eyebrow}</p>
             </Reveal>
 
-            <Reveal delay={60}>
+            <Reveal variant="mask" delay={60}>
               <h1 id="hero-title" className="text-6xl sm:text-7xl md:text-8xl font-extrabold tracking-tighter leading-[0.95]">
-                {developerInfo.firstName} {developerInfo.lastName}
+                <SplitWords text={`${developerInfo.firstName} ${developerInfo.lastName}`} />
               </h1>
             </Reveal>
 
-            <Reveal delay={120}>
+            <Reveal delay={260}>
               <p className="mt-5 text-xl md:text-2xl text-foreground/90">{developerInfo.role}</p>
               <p className="mt-2 text-base text-muted-foreground">{developerInfo.stackLine.join(' · ')}</p>
             </Reveal>
 
-            <Reveal delay={180}>
+            <Reveal delay={340}>
               <p className="mt-6 text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">{developerInfo.heroIntro}</p>
             </Reveal>
 
-            <Reveal delay={240} className="mt-8 flex flex-wrap items-center gap-3">
+            <Reveal delay={420} className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={ctas.projects.href}
                 data-track="hero_explorar_projetos"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
+                data-magnetic=""
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 min-h-12"
               >
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -71,10 +73,10 @@ export function Hero() {
           </div>
 
           {leadShot && (
-            <Reveal delay={200} className="lg:col-span-5">
+            <div className="lg:col-span-5">
               <a href={`#project-${lead.id}`} data-track="hero_captura" className="group block">
                 <figure>
-                  <div className="overflow-hidden rounded-[1.75rem] bg-[var(--surface)] transition-opacity group-hover:opacity-90">
+                  <Reveal variant="clip" delay={180} className="overflow-hidden rounded-[1.75rem] bg-[var(--surface)] transition-opacity group-hover:opacity-90">
                     <img
                       src={leadShot.src}
                       alt={leadShot.alt}
@@ -84,20 +86,20 @@ export function Hero() {
                       decoding="async"
                       className="block h-auto w-full"
                     />
-                  </div>
-                  <figcaption className="mt-3 flex items-center justify-between gap-3 text-sm">
+                  </Reveal>
+                  <Reveal as="figcaption" delay={700} className="mt-3 flex items-center justify-between gap-3 text-sm">
                     <span><span className="text-foreground/90">{lead.title}</span><span className="text-muted-foreground"> · {lead.status}</span></span>
                     <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground group-hover:text-signal" />
-                  </figcaption>
+                  </Reveal>
                 </figure>
               </a>
-            </Reveal>
+            </div>
           )}
         </div>
 
         <Reveal
           as="ul"
-          delay={120}
+          delay={500}
           aria-label={uiText.heroProof}
           className="mt-12 md:mt-16 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"
         >

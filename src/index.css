@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Portfolio V3 — fundo preto puro, sem nada atras do conteudo, botoes brancos e uma cor de destaque
+/* Portfolio — fundo preto puro, sem nada atras do conteudo, botoes brancos e uma cor de destaque
  * (--signal) para detalhes. Somente tema escuro. Todo movimento respeita prefers-reduced-motion.
  */
 
@@ -40,6 +40,14 @@
   /* Visual em preto e branco: o "destaque" e o proprio branco (links, estados, foco, linhas). */
   --signal: #fff;
   --signal-foreground: #000;
+
+  /* Linguagem de movimento (cinematografica): 2 easings e 3 duracoes, usados no site todo. */
+  --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 220ms;
+  --dur-base: 700ms;
+  --dur-slow: 1100ms;
+  --stagger: 70ms;
 }
 
 .dark { color-scheme: dark; }
@@ -115,7 +123,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* V3: tipografia tecnica, reveals, camadas 3D e linhas de conexao     */
+/* Tipografia tecnica, reveals, camadas 3D e linhas de conexao         */
 /* ------------------------------------------------------------------ */
 
 @layer utilities {
@@ -154,17 +162,127 @@
   .text-balance { text-wrap: balance; }
 }
 
-/* Reveal: entrada unica, so opacity + translate (barato, sem layout shift). */
-[data-reveal] {
+/* Reveal: entrada unica, so opacity + transform/clip-path (sem layout shift). O estado escondido
+ * so vale com a classe .js no <html> (posta por um script inline no index.html): sem JavaScript o
+ * conteudo pre-renderizado aparece normalmente. --d e o atraso do elemento, --intro-delay espera a
+ * cortina de abertura e --i e a posicao da palavra dentro de um titulo. */
+.js [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 6px, 0);
-  transition: opacity 0.45s ease-out var(--d, 0ms),
-    transform 0.45s ease-out var(--d, 0ms);
+  transform: translate3d(0, 28px, 0);
+  transition: opacity var(--dur-base) var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms)),
+    transform var(--dur-slow) var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms));
 }
-[data-reveal][data-visible] {
+.js [data-reveal][data-visible] {
   opacity: 1;
   transform: none;
 }
+
+/* Titulos: cada palavra sobe de dentro de uma mascara. */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.word-inner { display: inline-block; }
+.js [data-reveal="mask"] { opacity: 1; transform: none; }
+.js [data-reveal="mask"] .word-inner {
+  transform: translate3d(0, 105%, 0);
+  transition: transform var(--dur-slow) var(--ease-cine)
+    calc(var(--intro-delay, 0ms) + var(--d, 0ms) + var(--i, 0) * var(--stagger));
+}
+.js [data-reveal="mask"][data-visible] .word-inner { transform: none; }
+
+/* Imagens: abrem de baixo para cima e a foto assenta de um zoom leve. O recorte fica na imagem, nao
+ * no elemento observado: o IntersectionObserver do Chrome conta o clip-path do proprio alvo, e um alvo
+ * 100% recortado nunca "entraria" na tela. */
+.js [data-reveal="clip"] { opacity: 1; transform: none; }
+.js [data-reveal="clip"] img {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.15);
+  transition: clip-path var(--dur-slow) var(--ease-cine) calc(var(--intro-delay, 0ms) + var(--d, 0ms)),
+    transform 1.6s var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms));
+}
+.js [data-reveal="clip"][data-visible] img { clip-path: inset(0 0 0 0); transform: none; }
+
+/* Cortina de abertura: so na primeira visita da sessao (script inline no index.html). E so CSS, entao
+ * sai sozinha mesmo se o JavaScript demorar, e nao bloqueia cliques. */
+.intro-curtain { display: none; }
+html.intro .intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: #000;
+  color: #fff;
+  pointer-events: none;
+  animation: curtain-up 900ms var(--ease-cine) 550ms forwards;
+}
+.intro-curtain-name {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  animation: curtain-name 500ms var(--ease-out) both;
+}
+.intro-curtain-line {
+  width: 8rem;
+  height: 1px;
+  background: #fff;
+  transform-origin: left;
+  animation: curtain-line 550ms var(--ease-cine) both;
+}
+html.intro #hero { --intro-delay: 900ms; }
+@keyframes curtain-up { to { transform: translate3d(0, -100%, 0); visibility: hidden; } }
+@keyframes curtain-name { from { opacity: 0; transform: translate3d(0, 8px, 0); } }
+@keyframes curtain-line { from { transform: scaleX(0); } }
+
+/* Faixa de tecnologias rolando sem parar (decorativa: a lista completa esta em "Como construo"). */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 3rem;
+  padding-right: 3rem;
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translate3d(-100%, 0, 0); } }
+
+/* Spotlight que segue o cursor nos cartoes (--mx/--my vem do PointerFx, so com mouse). */
+.tile { position: relative; }
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), hsl(0 0% 100% / 0.06), transparent 45%);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.tile[data-spot]::after { opacity: 1; }
+
+/* Botao magnetico: o PointerFx escreve --tx/--ty; a volta ao lugar e suave. */
+[data-magnetic] {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--dur-fast), var(--dur-fast), var(--dur-fast), var(--dur-fast), 450ms;
+  transition-timing-function: var(--ease-out);
+}
+
+/* Menu mobile: itens entram em sequencia. */
+.menu-item { animation: menu-in 450ms var(--ease-out) both calc(var(--i, 0) * 45ms); }
+@keyframes menu-in { from { opacity: 0; transform: translate3d(0, 10px, 0); } }
 
 /* Cena 3D: perspectiva no pai, inclinacao no filho (--rx/--ry vem do cursor). */
 .scene { perspective: 1400px; }
@@ -243,7 +361,11 @@
     transition-duration: 0.001ms !important;
     transition-delay: 0ms !important;
   }
-  [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal], .js [data-reveal] .word-inner, .js [data-reveal] img { opacity: 1; transform: none; }
+  .js [data-reveal="clip"] img { clip-path: none; }
+  .marquee-track { animation: none; }
+  .marquee-track + .marquee-track { display: none; }
+  [data-magnetic] { transform: none; }
   .tilt, .layer, .depth { transform: none !important; }
   .spine::after { animation: none; opacity: 0.8; }
   .rail::after { transform: none; }
@@ -264,7 +386,15 @@
   transition-delay: 0ms !important;
   scroll-behavior: auto !important;
 }
-:root[data-perf="lite"] [data-reveal] { opacity: 1; transform: none; }
+:root[data-perf="lite"] [data-reveal],
+:root[data-perf="lite"] [data-reveal] .word-inner,
+:root[data-perf="lite"] [data-reveal] img { opacity: 1; transform: none; }
+:root[data-perf="lite"] [data-reveal="clip"] img { clip-path: none; }
+:root[data-perf="lite"] .intro-curtain { display: none !important; }
+:root[data-perf="lite"] .marquee-track { animation: none; }
+:root[data-perf="lite"] .marquee-track + .marquee-track { display: none; }
+:root[data-perf="lite"] .tile::after { display: none; }
+:root[data-perf="lite"] [data-magnetic] { transform: none; }
 :root[data-perf="lite"] .tilt,
 :root[data-perf="lite"] .layer,
 :root[data-perf="lite"] .depth { transform: none !important; will-change: auto; }

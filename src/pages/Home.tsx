@@ -6,6 +6,7 @@ import { Quality } from '@/components/stack/Quality';
 import { Experience } from '@/components/sections/Experience';
 import { About } from '@/components/sections/About';
 import { Contact } from '@/components/sections/Contact';
+import { TechMarquee } from '@/components/common/TechMarquee';
 
 // Ordem = ordem do menu (src/content/navigation.ts). Seguranca e Testes ficam dentro de "Como
 // construo" (#stack), com ancoras proprias (#security e #quality). "Sobre" vem antes de
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <div className="relative">
       <Hero />
+      <TechMarquee />
       <Projects />
       <StackMap>
         <div className="mt-10 grid gap-6 lg:grid-cols-2 items-start">

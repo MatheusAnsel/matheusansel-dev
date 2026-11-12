@@ -2,13 +2,26 @@
 
 [![CI](https://github.com/MatheusAnsel/matheusansel-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/MatheusAnsel/matheusansel-dev/actions/workflows/ci.yml)
 
-Portfólio pessoal de Matheus Ansel (V3): projetos como experiências com a arquitetura à mostra, stack como mapa de conexões, camada de segurança, testes, trajetória e contato.
+Portfólio pessoal de Matheus Ansel: projetos como experiências com a arquitetura à mostra, stack como mapa de conexões, camada de segurança, testes, trajetória e contato.
 
 Site: https://matheusansel.pages.dev
 
 ## Stack
 
-React 18, TypeScript, Vite e Tailwind CSS 4. Testes com Vitest e Testing Library. Three.js só no fundo 3D; o restante do 3D usa CSS (`perspective` e `translate3d`) e os reveals usam `IntersectionObserver`, sem biblioteca de animação.
+React 18, TypeScript, Vite e Tailwind CSS 4. Testes com Vitest e Testing Library. O 3D usa CSS (`perspective` e `translate3d`) e as animações são CSS com `IntersectionObserver`, sem biblioteca de animação.
+
+## Movimento
+
+Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`, `--ease-out`, `--dur-fast`, `--dur-base`, `--dur-slow`, `--stagger`):
+
+- cortina de abertura na primeira visita da sessão (só CSS, não bloqueia cliques);
+- títulos revelados palavra por palavra (`SplitWords` + `Reveal variant="mask"`);
+- capturas que abrem de baixo para cima com zoom leve (`Reveal variant="clip"`);
+- faixa de tecnologias rolando (`TechMarquee`, decorativa);
+- botões magnéticos (`data-magnetic`) e spotlight nos cartões (`PointerFx`), só com mouse;
+- menu mobile com itens em sequência.
+
+Com "reduzir movimento" ou no modo leve (sem aceleração de hardware, `?perf=lite` para testar), tudo isso é desligado e o conteúdo aparece direto. Sem JavaScript, o HTML pré-renderizado aparece completo.
 
 ## Como rodar
 
@@ -31,16 +44,16 @@ npm run dev        # servidor local em http://localhost:8080
 
 ## Versões
 
-- `main`: a versão publicada no Cloudflare Pages.
-- Tag `v2-portfolio`: a V2, preservada. Outras branches geram preview no Cloudflare Pages; só viram produção com o merge em `main`.
+- `main`: a versão publicada no Cloudflare Pages. Outras branches geram preview; só viram produção com o merge em `main`.
+- A versão anterior do site fica preservada na tag `v2-portfolio`.
 
-## Métricas (V2 x V3)
+## Métricas
 
 `src/lib/analytics.ts` só emite eventos; nenhum dado sai do navegador até você conectar um provedor.
 Cada evento é um `CustomEvent` `portfolio:track` no `window` e também é repassado a `window.plausible`,
 `window.umami` e `window.dataLayer` se existirem. Eventos: `cta_click` (qualquer elemento com
 `data-track="<id>"`: hero, projetos, GitHub, LinkedIn, e-mail, CV), `project_view`, `scroll_depth`
-(25, 50, 75 e 100) e `engagement_time`. Para comparar com a V2, ligue o mesmo provedor nas duas.
+(25, 50, 75 e 100) e `engagement_time`.
 
 ## Sincronização com os READMEs do GitHub
 
