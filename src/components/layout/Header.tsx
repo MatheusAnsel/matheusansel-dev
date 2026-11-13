@@ -1,167 +1,152 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Download } from 'lucide-react';
+import { useScrollPosition } from '@/hooks/useScrollPosition';
+import { useActiveSection } from '@/hooks/useActiveSection';
+import { navSectionIds, navHrefFor } from '@/content';
 import { useContent } from '@/hooks/useContent';
-import { useLang } from '@/hooks/useLang';
-import { toggleLang } from '@/lib/lang';
+import { useMotionText } from '@/hooks/useMotionText';
+import { LanguageToggle } from '@/components/common/LanguageToggle';
+import { cn } from '@/lib/utils';
+
+// Some da barra quando a pessoa sai do topo; no lugar entra o botao redondo do menu.
+const fade = 'transition-[opacity,transform,visibility] duration-500';
+const gone = 'invisible -translate-y-3 opacity-0';
 
 /**
- * Header — Dennis Snellenberg style: minimal top bar with name on left,
- * nav links on right (hidden on mobile), round menu button that appears on scroll,
- * and a side panel with navigation.
+ * No topo da pagina: nome, links e botoes numa barra transparente. Depois de rolar, a barra some e
+ * fica so um botao redondo (e a chave de idioma), que abre o menu lateral: um painel branco que
+ * desliza da direita com a borda curva. No celular o botao redondo aparece desde o inicio.
  */
 export function Header() {
-  const c = useContent();
-  const lang = useLang();
+  const { developerInfo, navLinks, headerCv, uiText } = useContent();
+  const t = useMotionText();
+  const { isScrolled } = useScrollPosition();
+  const activeHref = navHrefFor(useActiveSection(navSectionIds));
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
 
-  // Track scroll
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 100);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Close on Escape
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        button.current?.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
+    panel.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  // Lock body scroll when panel is open
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [open]);
-
-  const close = useCallback(() => setOpen(false), []);
-
-  // Simplified nav: just Projects and Contact
-  const navItems = [
-    { name: lang === 'en' ? 'Projects' : 'Projetos', href: '#projects' },
-    { name: lang === 'en' ? 'Contact' : 'Contato', href: '#contact' },
+  const hide = isScrolled || open;
+  const socials = [
+    { label: 'GitHub', href: developerInfo.socials.github, track: 'menu_github' },
+    { label: 'LinkedIn', href: developerInfo.socials.linkedin, track: 'menu_linkedin' },
   ];
 
   return (
     <>
-      {/* Top bar */}
-      <header className="fixed top-0 inset-x-0 z-50 px-6 md:px-12 lg:px-20 py-6 flex items-center justify-between mix-blend-difference">
-        <a
-          href="#hero"
-          className="text-sm font-medium text-white uppercase tracking-wide"
-        >
-          {c.developerInfo.name}
-        </a>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-4 lg:px-8">
+          <a href="#hero" className={cn('text-sm font-bold tracking-tight sm:text-base', fade, hide && gone)}>
+            {developerInfo.name}
+          </a>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label={c.uiText.navMain}>
-          {navItems.map((item) => (
+          <nav aria-label={uiText.navMain} className={cn('hidden items-center gap-1 md:flex', fade, hide && gone)}>
+            {navLinks.filter((l) => l.href !== '#contact').map((l) => {
+              const current = activeHref === l.href;
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  aria-current={current ? 'location' : undefined}
+                  className={cn('nav-dot rounded-full px-3 py-1.5 text-sm transition-colors', current ? 'text-signal' : 'text-muted-foreground hover:text-foreground')}
+                >
+                  {l.name}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2">
             <a
-              key={item.href}
-              href={item.href}
-              className="nav-dot text-sm text-white/80 hover:text-white transition-colors"
+              href={headerCv.href}
+              data-track="header_cv"
+              className={cn('fill-hover hidden min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-sm lg:inline-flex', fade, hide && gone)}
             >
-              {item.name}
+              <Download aria-hidden className="size-4" />
+              {headerCv.label}
             </a>
-          ))}
-          <button
-            onClick={toggleLang}
-            className="text-sm text-white/60 hover:text-white transition-colors uppercase"
-            aria-label={c.uiText.language.switchTo}
-          >
-            {lang === 'pt' ? 'EN' : 'PT'}
-          </button>
-        </nav>
+            <a
+              href="#contact"
+              data-track="header_contato"
+              data-magnetic=""
+              className={cn('hidden min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/85 sm:inline-flex', fade, hide && gone)}
+            >
+              {uiText.contactButton}
+            </a>
+            <LanguageToggle />
+            <button
+              ref={button}
+              type="button"
+              onClick={() => setOpen(!open)}
+              data-magnetic=""
+              className={cn(
+                'menu-button relative z-[60] inline-flex size-12 items-center justify-center rounded-full',
+                open ? 'bg-black text-white' : 'bg-white text-black',
+                !isScrolled && !open && 'md:pointer-events-none md:invisible md:scale-0',
+              )}
+              aria-label={open ? t.closeMenu : t.openMenu}
+              aria-expanded={open}
+              aria-controls="menu-lateral"
+            >
+              <span aria-hidden className={cn('menu-lines', open && 'is-open')} />
+            </button>
+          </div>
+        </div>
       </header>
 
-      {/* Round menu button — appears on scroll or always on mobile */}
-      <button
-        onClick={() => setOpen(!open)}
-        className={`menu-button fixed top-6 right-6 md:right-12 lg:right-20 z-[60] flex h-12 w-12 items-center justify-center rounded-full ${
-          open ? 'bg-foreground text-background' : 'bg-foreground/90 text-background'
-        } ${scrolled || open ? 'scale-100 visible' : 'md:scale-0 md:invisible scale-100 visible'}`}
-        aria-label={open ? c.uiText.closeMenu : c.uiText.openMenu}
-        aria-expanded={open}
-      >
-        <span className={`menu-lines bg-current ${open ? 'is-open' : ''}`} />
-      </button>
-
-      {/* Overlay */}
-      {open && (
-        <div
-          className="fixed inset-0 z-[55] bg-black/50"
-          onClick={close}
-          aria-hidden
-        />
-      )}
-
-      {/* Side panel */}
       <div
-        ref={panelRef}
-        className={`side-panel fixed top-0 right-0 z-[58] h-full w-[min(90vw,480px)] bg-[#1C1D20] text-white flex flex-col justify-between p-12 ${
-          open ? 'is-open' : ''
-        }`}
-        role="dialog"
-        aria-modal={open}
-        aria-label={lang === 'en' ? 'Navigation' : 'Navegacao'}
+        aria-hidden
+        onClick={() => setOpen(false)}
+        className={cn('fixed inset-0 z-40 bg-black/50 transition-opacity duration-500', open ? 'opacity-100' : 'pointer-events-none opacity-0')}
+      />
+      <div
+        ref={panel}
+        id="menu-lateral"
+        aria-hidden={!open}
+        {...(open ? {} : { inert: '' })}
+        className={cn('side-panel fixed inset-y-0 right-0 z-[45] flex w-full flex-col bg-white px-8 pb-10 pt-28 text-black sm:w-[30rem] sm:px-14', open && 'is-open')}
       >
-        <div>
-          <p className="eyebrow uppercase tracking-widest mb-8">
-            {lang === 'en' ? 'Navigation' : 'Navegacao'}
-          </p>
-          <nav className="flex flex-col gap-2">
-            {[
-              { name: lang === 'en' ? 'Home' : 'Inicio', href: '#hero' },
-              ...navItems,
-            ].map((item, i) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="panel-link text-4xl md:text-5xl font-medium tracking-[-0.03em] text-white/80 hover:text-white"
-                style={{ '--i': i } as React.CSSProperties}
-                onClick={close}
-              >
-                {item.name}
+        <p className="border-b border-black/15 pb-4 text-xs font-medium uppercase tracking-widest text-black/50">{t.navigation}</p>
+        <nav aria-label={t.navigation} className="mt-8 flex flex-col gap-1">
+          {navLinks.map((l, i) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              aria-current={activeHref === l.href ? 'location' : undefined}
+              style={{ '--i': i } as CSSProperties}
+              className="panel-link text-4xl font-semibold tracking-tight sm:text-5xl"
+            >
+              {l.name}
+            </a>
+          ))}
+        </nav>
+        <div className="mt-auto">
+          <p className="text-xs font-medium uppercase tracking-widest text-black/50">{t.socials}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
+            {socials.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-track={s.track} className="link-underline">
+                {s.label}
+                <span className="sr-only">{uiText.newTab}</span>
               </a>
             ))}
-          </nav>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <div>
-            <p className="eyebrow uppercase tracking-widest mb-3">
-              {lang === 'en' ? 'Socials' : 'Redes'}
-            </p>
-            <div className="flex flex-wrap gap-4">
-              {[
-                { label: 'GitHub', href: c.developerInfo.socials.github },
-                { label: 'LinkedIn', href: c.developerInfo.socials.linkedin },
-              ].map((s, i) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="panel-link link-underline text-base text-white/60 hover:text-white"
-                  style={{ '--i': i + 3 } as React.CSSProperties}
-                >
-                  {s.label}
-                </a>
-              ))}
-            </div>
+            <a href={headerCv.href} onClick={() => setOpen(false)} data-track="header_cv_mobile" className="link-underline">
+              {headerCv.label}
+            </a>
           </div>
-
-          <button
-            onClick={() => { toggleLang(); close(); }}
-            className="panel-link text-sm text-white/50 hover:text-white uppercase tracking-wide self-start"
-            style={{ '--i': 6 } as React.CSSProperties}
-          >
-            {lang === 'pt' ? 'English' : 'Portugues'}
-          </button>
         </div>
       </div>
     </>

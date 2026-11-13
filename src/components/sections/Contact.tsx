@@ -1,117 +1,92 @@
+import { ArrowUpRight, Download, FileText, Linkedin, Mail } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useContent } from '@/hooks/useContent';
-import { useLang } from '@/hooks/useLang';
+import { useMotionText } from '@/hooks/useMotionText';
+import { Reveal } from '@/components/common/Reveal';
+import { SplitWords } from '@/components/common/SplitWords';
+
+const pill =
+  'fill-hover inline-flex max-w-full items-center gap-2 px-5 py-4 rounded-full border border-white/25 font-medium min-h-11 sm:px-6';
 
 /**
- * Contact section — Dennis Snellenberg style: large "Let's work together" heading,
- * simple contact info, WhatsApp CTA and CV download links.
+ * Fecho do site: uma "folha" mais clara com o topo arredondado que sobe por cima do conteudo, o
+ * convite em letras grandes com a foto, um botao redondo magnetico para o WhatsApp, e-mail, LinkedIn
+ * e os quatro curriculos por tipo de vaga (em ingles quando o site esta em EN).
  */
 export function Contact() {
-  const c = useContent();
-  const lang = useLang();
-
+  const { contactContent, cvOptions, developerInfo, whatsappContent, whatsappHref, uiText } = useContent();
+  const t = useMotionText();
+  const { buttons, cvs } = contactContent;
   return (
-    <section id="contact" className="contact-sheet px-6 md:px-12 lg:px-20 py-32">
-      <div className="max-w-[90rem] mx-auto">
-        {/* Big heading */}
-        <div data-reveal>
-          <h2 className="text-[clamp(3rem,8vw,8rem)] font-medium tracking-[-0.04em] leading-none mb-16">
-            {lang === 'en' ? (
-              <>Let's work<br />together</>
-            ) : (
-              <>Vamos trabalhar<br />juntos</>
-            )}
+    <section id="contact" aria-labelledby="contact-title" className="contact-sheet relative overflow-hidden pb-16 pt-20 md:pt-32">
+      <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
+        <p className="eyebrow mb-6">{contactContent.title}</p>
+        <Reveal variant="mask">
+          <h2 id="contact-title" className="text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+            <span className="flex items-center gap-4 md:gap-6">
+              <img src="/about/matheus-ansel-160.webp" alt="" width={160} height={160} loading="lazy" decoding="async" className="size-[0.85em] shrink-0 rounded-full object-cover" />
+              <SplitWords text={t.contactTitle[0]} />
+            </span>
+            <span className="block"><SplitWords text={t.contactTitle[1]} /></span>
           </h2>
+        </Reveal>
+
+        <div className="relative mt-20 border-t border-white/20 md:mt-28">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noreferrer"
+            data-track="contato_fale_comigo"
+            data-magnetic="strong"
+            className="absolute right-6 top-0 inline-flex size-32 -translate-y-1/2 items-center justify-center rounded-full bg-white text-center font-semibold text-black hover:bg-white/90 md:right-[12%] md:size-44 md:text-lg"
+          >
+            <span>{t.talk}</span>
+            <span className="sr-only">{uiText.newTab}</span>
+          </a>
         </div>
 
-        <div className="grid gap-16 lg:grid-cols-2">
-          {/* Left: description + CTA */}
-          <div data-reveal style={{ '--d': '200ms' } as React.CSSProperties}>
-            <p className="text-lg text-muted-foreground mb-8 max-w-lg leading-relaxed">
-              {c.contactContent.description}
-            </p>
-
-            {/* WhatsApp CTA */}
-            <a
-              href={c.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="fill-hover inline-flex items-center rounded-full border border-foreground/30 px-8 py-4 text-sm font-medium tracking-wide uppercase"
-              aria-label={c.whatsappContent.ariaLabel}
-            >
-              {c.whatsappContent.cta}
+        <Reveal className="pt-24 md:pt-28">
+          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{contactContent.description}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href={`mailto:${developerInfo.email}`} data-track="contato_email" className={pill}>
+              <Mail aria-hidden className="size-4 shrink-0" /> {developerInfo.email}
+            </a>
+            <a href={whatsappHref} target="_blank" rel="noreferrer" data-track="contato_whatsapp" className={pill}>
+              <FaWhatsapp aria-hidden className="size-4 text-[#25D366]" /> <span className="sr-only">WhatsApp: </span>{whatsappContent.contactLabel}
+              <span className="sr-only">{uiText.newTab}</span>
+            </a>
+            <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="contato_linkedin" className={pill}>
+              <Linkedin aria-hidden className="size-4" /> {buttons.linkedin.label} <ArrowUpRight aria-hidden className="size-4" />
+              <span className="sr-only">{uiText.newTab}</span>
             </a>
           </div>
+        </Reveal>
 
-          {/* Right: contact details + CVs */}
-          <div data-reveal style={{ '--d': '400ms' } as React.CSSProperties}>
-            <div className="space-y-6">
-              {/* Contact links */}
-              <div>
-                <p className="eyebrow uppercase tracking-widest mb-3">
-                  {lang === 'en' ? 'Contact details' : 'Contato'}
-                </p>
-                <div className="space-y-2">
+        <Reveal>
+          <div id="curriculos" className="mt-20 scroll-mt-28 border-t border-white/10 pt-12">
+            <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{cvs.title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{cvs.description}</p>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {cvOptions.map((cv) => (
+                <li key={cv.id}>
                   <a
-                    href={`mailto:${c.developerInfo.email}`}
-                    className="link-underline block text-lg"
+                    href={cv.href}
+                    download
+                    data-track={`contato_cv_${cv.id}`}
+                    className="group flex h-full min-h-11 flex-col gap-3 rounded-2xl border border-white/15 p-5 transition-colors hover:border-white"
                   >
-                    {c.developerInfo.email}
+                    <FileText aria-hidden className="size-5 shrink-0 text-muted-foreground group-hover:text-signal" />
+                    <span className="block font-semibold">{cv.label}</span>
+                    <span className="block text-sm leading-snug text-muted-foreground">{cv.description}</span>
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm text-foreground/90">
+                      <Download aria-hidden className="size-4" /> {cvs.download}
+                    </span>
                   </a>
-                  <a
-                    href={c.whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline block text-lg"
-                  >
-                    {c.whatsappContent.contactLabel}
-                  </a>
-                </div>
-              </div>
-
-              {/* Socials */}
-              <div>
-                <p className="eyebrow uppercase tracking-widest mb-3">
-                  {lang === 'en' ? 'Socials' : 'Redes'}
-                </p>
-                <div className="flex gap-6">
-                  {[
-                    { label: 'GitHub', href: c.developerInfo.socials.github },
-                    { label: 'LinkedIn', href: c.developerInfo.socials.linkedin },
-                  ].map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline text-lg"
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* CV grid */}
-              <div>
-                <p className="eyebrow uppercase tracking-widest mb-3">
-                  {c.contactContent.cvs.title}
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  {c.cvOptions.map((cv) => (
-                    <a
-                      key={cv.id}
-                      href={cv.href}
-                      download
-                      className="link-underline text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      {cv.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

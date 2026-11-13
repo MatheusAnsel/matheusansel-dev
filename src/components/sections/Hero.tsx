@@ -1,99 +1,120 @@
+import { ArrowDownRight, ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
-import { useLang } from '@/hooks/useLang';
+import { useMotionText } from '@/hooks/useMotionText';
+import { WhatsappBanner } from '@/components/common/WhatsappCta';
+import { Reveal } from '@/components/common/Reveal';
+import { CountUp } from '@/components/common/CountUp';
 
-const greetingsPt = ['Ola', 'Hello', 'Bonjour', 'Ciao', 'Hola'];
-const greetingsEn = ['Hello', 'Ola', 'Bonjour', 'Ciao', 'Hola'];
+const secondary =
+  'fill-hover inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium min-h-11';
+
+// GitHub e LinkedIn sao ligacoes secundarias: icones de 44 px, que tambem estao no menu e no rodape.
+const iconLink =
+  'inline-flex items-center justify-center size-11 rounded-full text-muted-foreground hover:text-signal hover:bg-secondary transition-colors';
 
 /**
- * Hero section inspired by Dennis Snellenberg: large rotating multilingual greetings,
- * a clean subtitle, profile photo bottom-right.
+ * Topo em tela cheia: o retrato ocupa o lado direito e se dissolve no preto, o texto fica a esquerda
+ * e o nome atravessa a base da tela numa faixa em movimento. O <h1> e a primeira passagem do nome;
+ * as repeticoes sao decorativas (aria-hidden).
  */
 export function Hero() {
-  const lang = useLang();
-  const c = useContent();
-  const greetings = lang === 'en' ? greetingsEn : greetingsPt;
-
+  const { developerInfo, heroContent, uiText } = useContent();
+  const t = useMotionText();
+  const { ctas, proof } = heroContent;
+  const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-svh flex-col justify-center px-6 md:px-12 lg:px-20 overflow-hidden"
-    >
-      <div className="max-w-[90rem] w-full mx-auto">
-        {/* Rotating greetings */}
-        <div
-          data-reveal
-          style={{ '--d': '0ms' } as React.CSSProperties}
-          className="mb-6"
-        >
-          <h1
-            className="greeting-slider text-[clamp(4rem,12vw,11rem)] font-medium leading-none tracking-[-0.04em]"
-            style={{ '--count': greetings.length } as React.CSSProperties}
-          >
-            <span className="greeting-track" aria-hidden="true">
-              {greetings.map((g, i) => (
-                <span key={i} className="greeting-item">{g}</span>
-              ))}
-            </span>
-            <span className="sr-only">{c.developerInfo.name}</span>
-          </h1>
+    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div className="relative flex flex-col lg:min-h-svh">
+        <Reveal className="hero-photo pointer-events-none relative aspect-square w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[min(100svh,60vw)]">
+          <img
+            src="/about/matheus-ansel-1254.webp"
+            srcSet="/about/matheus-ansel-640.webp 640w, /about/matheus-ansel-1254.webp 1254w"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            alt={t.portrait(developerInfo.name)}
+            width={1254}
+            height={1254}
+            {...{ fetchpriority: 'high' }}
+            decoding="async"
+            className="block h-full w-full object-cover"
+          />
+        </Reveal>
+
+        <div className="relative order-3 mx-auto w-full max-w-6xl flex-1 px-6 pb-6 pt-8 lg:order-2 lg:px-8 lg:pb-4 lg:pt-24">
+          <div className="max-w-xl">
+            <Reveal delay={100}>
+              <WhatsappBanner className="mb-6" />
+              <p className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
+                <span aria-hidden className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-white" />
+                </span>
+                {t.location}
+              </p>
+            </Reveal>
+
+            <Reveal delay={200}>
+              <ArrowDownRight aria-hidden className="mb-4 size-7" />
+              <p className="text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">{developerInfo.role}</p>
+              <p className="mt-3 text-base text-muted-foreground">{developerInfo.stackLine.join(' · ')}</p>
+            </Reveal>
+
+            <Reveal delay={300}>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">{developerInfo.heroIntro}</p>
+              <p className="mt-3 max-w-md text-sm leading-snug text-muted-foreground/80">{heroContent.eyebrow}</p>
+            </Reveal>
+
+            <Reveal delay={400} className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={ctas.projects.href}
+                data-track="hero_explorar_projetos"
+                data-magnetic=""
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-white/85"
+              >
+                {ctas.projects.label}
+                <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <a href={ctas.cv.href} data-track="hero_cv" className={secondary}>
+                <Download aria-hidden className="size-4" /> {ctas.cv.label}
+              </a>
+              <span className="flex items-center gap-1 sm:ml-1">
+                <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label}${uiText.newTab}`}>
+                  <Github aria-hidden className="size-5" />
+                </a>
+                <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={iconLink} aria-label={`${ctas.linkedin.label}${uiText.newTab}`}>
+                  <Linkedin aria-hidden className="size-5" />
+                </a>
+              </span>
+            </Reveal>
+          </div>
         </div>
 
-        {/* Subtitle */}
-        <div
-          data-reveal
-          style={{ '--d': '200ms' } as React.CSSProperties}
-          className="max-w-2xl"
-        >
-          <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-            {lang === 'en'
-              ? 'Backend and Full Stack Developer — building secure APIs, tested systems and complete web applications from Rio de Janeiro.'
-              : 'Desenvolvedor Backend e Full Stack — construindo APIs seguras, sistemas testados e aplicacoes web completas do Rio de Janeiro.'}
-          </p>
-        </div>
-
-        {/* CTA */}
-        <div
-          data-reveal
-          style={{ '--d': '400ms' } as React.CSSProperties}
-          className="mt-10"
-        >
-          <a
-            href="#contact"
-            className="fill-hover inline-flex items-center rounded-full border border-foreground/30 px-8 py-4 text-sm font-medium tracking-wide uppercase"
-          >
-            {lang === 'en' ? 'Get in touch' : 'Fale comigo'}
-          </a>
-        </div>
+        <Reveal delay={250} className="name-marquee relative order-2 -mt-20 lg:order-3 lg:mt-0 lg:pb-4">
+          <div className="name-track">
+            <h1 id="hero-title">{name}</h1>
+            <span aria-hidden>—</span>
+          </div>
+          <div aria-hidden className="name-track">
+            <span>{name}</span>
+            <span>—</span>
+          </div>
+          <div aria-hidden className="name-track">
+            <span>{name}</span>
+            <span>—</span>
+          </div>
+        </Reveal>
       </div>
 
-      {/* Profile photo — bottom right, Dennis Snellenberg style */}
-      <div
-        data-reveal="clip"
-        style={{ '--d': '300ms' } as React.CSSProperties}
-        className="hero-photo absolute bottom-12 right-6 md:right-12 lg:right-20"
-      >
-        <img
-          src="/about/matheus-ansel-640.webp"
-          srcSet="/about/matheus-ansel-160.webp 160w, /about/matheus-ansel-640.webp 640w, /about/matheus-ansel-1080.webp 1080w"
-          sizes="(max-width: 640px) 120px, (max-width: 1024px) 200px, 280px"
-          alt={c.developerInfo.name}
-          width={640}
-          height={640}
-          className="hero-photo-img rounded-2xl object-cover"
-          loading="eager"
-        />
-      </div>
-
-      {/* Scroll indicator */}
-      <div
-        data-reveal
-        style={{ '--d': '600ms' } as React.CSSProperties}
-        className="absolute bottom-10 left-6 md:left-12 lg:left-20"
-      >
-        <div className="flex items-center gap-3 text-xs text-muted-foreground uppercase tracking-widest">
-          <span className="block h-16 w-px bg-foreground/20 animate-pulse" />
-          <span>{lang === 'en' ? 'Scroll down' : 'Role para baixo'}</span>
-        </div>
+      <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-10 lg:px-8 md:pb-20">
+        <Reveal as="ul" delay={500} aria-label={uiText.heroProof} className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
+          {proof.map((item) => (
+            <li key={item.label}>
+              <a href={item.href} className="group block h-full border-t border-border pr-2 pt-4 transition-colors hover:border-signal/60">
+                <span className="eyebrow transition-colors group-hover:!text-signal">{item.label}</span>
+                <CountUp text={item.text} className="mt-2 block text-sm leading-snug text-foreground/90 sm:text-[0.9375rem]" />
+              </a>
+            </li>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

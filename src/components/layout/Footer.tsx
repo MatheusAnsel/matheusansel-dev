@@ -1,87 +1,51 @@
 import { useEffect, useState } from 'react';
 import { useContent } from '@/hooks/useContent';
-import { useLang } from '@/hooks/useLang';
+import { useMotionText } from '@/hooks/useMotionText';
 
-/**
- * Footer — Dennis Snellenberg style: local time on the left, "Located in Rio de Janeiro"
- * on the right, with social links.
- */
-export function Footer() {
-  const c = useContent();
-  const lang = useLang();
-  const [time, setTime] = useState(() => formatTime());
-
+/** Hora no Rio, atualizada a cada meio minuto. So no navegador (vazio no HTML pre-renderizado). */
+function useLocalTime() {
+  const [time, setTime] = useState('');
   useEffect(() => {
-    const id = setInterval(() => setTime(formatTime()), 30_000);
-    return () => clearInterval(id);
+    const fmt = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    const tick = () => setTime(`${fmt.format(new Date())} GMT-3`);
+    tick();
+    const id = window.setInterval(tick, 30_000);
+    return () => window.clearInterval(id);
   }, []);
-
-  return (
-    <footer className="contact-footer px-6 md:px-12 lg:px-20 py-8 text-foreground">
-      <div className="max-w-[90rem] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          {/* Left: local time */}
-          <div>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-              {lang === 'en' ? 'Local time' : 'Horario local'}
-            </p>
-            <p className="text-sm font-medium text-foreground tabular-nums">{time}</p>
-          </div>
-
-          {/* Center: socials */}
-          <div className="flex gap-6">
-            {[
-              { label: 'GitHub', href: c.developerInfo.socials.github },
-              { label: 'LinkedIn', href: c.developerInfo.socials.linkedin },
-            ].map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline text-sm text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {s.label}
-              </a>
-            ))}
-            <a
-              href={`mailto:${c.developerInfo.email}`}
-              className="link-underline text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Email
-            </a>
-          </div>
-
-          {/* Right: location */}
-          <div className="md:text-right">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
-              {lang === 'en' ? 'Located in' : 'Localizado em'}
-            </p>
-            <p className="text-sm font-medium text-foreground">
-              Rio de Janeiro, {lang === 'en' ? 'Brazil' : 'Brasil'}
-            </p>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-8 pt-6 border-t border-foreground/10">
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} {c.developerInfo.name}. {c.footerText.copyrightSuffix}
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
+  return time;
 }
 
-function formatTime(): string {
-  try {
-    return new Date().toLocaleTimeString('pt-BR', {
-      hour: '2-digit',
-      minute: '2-digit',
-      timeZone: 'America/Sao_Paulo',
-    }) + ' GMT-3';
-  } catch {
-    return '';
-  }
+export function Footer() {
+  const { developerInfo, footerText, uiText } = useContent();
+  const t = useMotionText();
+  const time = useLocalTime();
+  const year = new Date().getFullYear();
+  const label = 'text-xs font-medium uppercase tracking-widest text-muted-foreground';
+  return (
+    <footer className="contact-footer relative z-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-end md:justify-between lg:px-8">
+        <div className="flex gap-12">
+          <div>
+            <p className={label}>{t.version}</p>
+            <p className="mt-2 text-sm">{year} ©</p>
+          </div>
+          <div>
+            <p className={label}>{t.localTime}</p>
+            <p className="mt-2 min-h-5 text-sm tabular-nums">{time}</p>
+          </div>
+        </div>
+        <div>
+          <p className={label}>{t.socials}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" data-track="footer_github" className="link-underline inline-flex min-h-11 items-center">GitHub<span className="sr-only">{uiText.newTab}</span></a>
+            <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="footer_linkedin" className="link-underline inline-flex min-h-11 items-center">LinkedIn<span className="sr-only">{uiText.newTab}</span></a>
+            <a href={`mailto:${developerInfo.email}`} data-track="footer_email" className="link-underline inline-flex min-h-11 items-center">{uiText.email}</a>
+          </div>
+        </div>
+      </div>
+      <p className="mx-auto max-w-6xl px-6 pb-8 text-xs text-muted-foreground lg:px-8">
+        © {year} {developerInfo.fullName}. {footerText.copyrightSuffix}
+      </p>
+    </footer>
+  );
 }
