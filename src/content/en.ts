@@ -98,7 +98,7 @@ export const educationEn = {
 
 export const certificationsEn: Certification[] = [
   { title: 'Data Analytics Essentials', issuer: 'Cisco Networking Academy', year: '2026' },
-  { title: 'Data Science Essentials with Python (in progress)', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Networking Basics', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'AWS Cloud Practitioner Essentials (course)', issuer: 'Amazon Web Services', year: '2026' },
   { title: 'Google Analytics Certification', issuer: 'Google', year: '2026' },

@@ -137,7 +137,7 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   { title: 'Fundamentos da Análise de Dados', issuer: 'Cisco Networking Academy', year: '2026' },
-  { title: 'Data Science Essentials with Python (em andamento)', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Conceitos Básicos de Redes', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'AWS Cloud Practitioner Essentials (curso)', issuer: 'Amazon Web Services', year: '2026' },
   { title: 'Certificação do Google Analytics', issuer: 'Google', year: '2026' },
