@@ -475,6 +475,14 @@ html.intro #hero { --intro-delay: 1500ms; }
   .custom-cursor { display: none; }
 }
 
+/* Hero photo */
+.hero-photo-img {
+  width: 120px;
+  height: 150px;
+}
+@media (min-width: 640px) { .hero-photo-img { width: 200px; height: 250px; } }
+@media (min-width: 1024px) { .hero-photo-img { width: 280px; height: 350px; } }
+
 /* Contact sheet */
 .contact-sheet {
   margin-top: 5rem;

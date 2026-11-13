@@ -17,17 +17,15 @@ export function Footer() {
   }, []);
 
   return (
-    <footer className="contact-footer px-6 md:px-12 lg:px-20 py-8">
+    <footer className="contact-footer px-6 md:px-12 lg:px-20 py-8 text-foreground">
       <div className="max-w-[90rem] mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           {/* Left: local time */}
-          <div className="flex items-center gap-6">
-            <div>
-              <p className="eyebrow uppercase tracking-widest mb-1">
-                {lang === 'en' ? 'Local time' : 'Horario local'}
-              </p>
-              <p className="text-sm font-medium tabular-nums">{time}</p>
-            </div>
+          <div>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
+              {lang === 'en' ? 'Local time' : 'Horario local'}
+            </p>
+            <p className="text-sm font-medium text-foreground tabular-nums">{time}</p>
           </div>
 
           {/* Center: socials */}
@@ -55,18 +53,18 @@ export function Footer() {
           </div>
 
           {/* Right: location */}
-          <div className="text-right">
-            <p className="eyebrow uppercase tracking-widest mb-1">
+          <div className="md:text-right">
+            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">
               {lang === 'en' ? 'Located in' : 'Localizado em'}
             </p>
-            <p className="text-sm font-medium">
+            <p className="text-sm font-medium text-foreground">
               Rio de Janeiro, {lang === 'en' ? 'Brazil' : 'Brasil'}
             </p>
           </div>
         </div>
 
         {/* Copyright */}
-        <div className="mt-8 pt-6 border-t border-foreground/10 flex flex-col md:flex-row md:items-center justify-between gap-2">
+        <div className="mt-8 pt-6 border-t border-foreground/10">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} {c.developerInfo.name}. {c.footerText.copyrightSuffix}
           </p>

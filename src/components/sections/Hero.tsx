@@ -6,7 +6,7 @@ const greetingsEn = ['Hello', 'Ola', 'Bonjour', 'Ciao', 'Hola'];
 
 /**
  * Hero section inspired by Dennis Snellenberg: large rotating multilingual greetings,
- * a clean subtitle, and minimal content. No photo, no proof list, no marquee.
+ * a clean subtitle, profile photo bottom-right.
  */
 export function Hero() {
   const lang = useLang();
@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-svh flex-col justify-center px-6 md:px-12 lg:px-20"
+      className="relative flex min-h-svh flex-col justify-center px-6 md:px-12 lg:px-20 overflow-hidden"
     >
       <div className="max-w-[90rem] w-full mx-auto">
         {/* Rotating greetings */}
@@ -64,6 +64,24 @@ export function Hero() {
             {lang === 'en' ? 'Get in touch' : 'Fale comigo'}
           </a>
         </div>
+      </div>
+
+      {/* Profile photo — bottom right, Dennis Snellenberg style */}
+      <div
+        data-reveal="clip"
+        style={{ '--d': '300ms' } as React.CSSProperties}
+        className="hero-photo absolute bottom-12 right-6 md:right-12 lg:right-20"
+      >
+        <img
+          src="/about/matheus-ansel-640.webp"
+          srcSet="/about/matheus-ansel-160.webp 160w, /about/matheus-ansel-640.webp 640w, /about/matheus-ansel-1080.webp 1080w"
+          sizes="(max-width: 640px) 120px, (max-width: 1024px) 200px, 280px"
+          alt={c.developerInfo.name}
+          width={640}
+          height={640}
+          className="hero-photo-img rounded-2xl object-cover"
+          loading="eager"
+        />
       </div>
 
       {/* Scroll indicator */}
