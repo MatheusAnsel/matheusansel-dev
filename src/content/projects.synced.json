@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T20:01:32.923Z",
+  "generatedAt": "2026-11-13T06:53:57.427Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -17,7 +17,7 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "8c1dcb9",
+      "readme": "4463399",
       "shots": [
         {
           "src": "/synced/oficina-1-073c99e5.png",
@@ -55,7 +55,7 @@
         "backend": 255,
         "frontend": 25
       },
-      "readme": "c697ec0",
+      "readme": "d19ef54",
       "shots": [
         {
           "src": "/synced/syre-1-c1ecf714.png",
@@ -128,7 +128,7 @@
           "height": 900
         }
       ],
-      "readme": "6df0b79"
+      "readme": "72fed46"
     },
     "brasil-econ": {
       "pitch": "Dashboard de indicadores econômicos do Brasil. Um job de ETL coleta séries históricas do Banco Central, grava no PostgreSQL e uma API REST em Node/TypeScript as serve para um front em Next.js, que mostra a relação entre Selic, inflação, juro real e câmbio.",
@@ -155,34 +155,7 @@
           "height": 698
         }
       ],
-      "readme": "5eb4f5f"
-    },
-    "ecanbuy": {
-      "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Shopify Storefront API",
-        "GraphQL"
-      ],
-      "demo": "https://ecanbuy.vercel.app/",
-      "readme": "2bb7844",
-      "shots": [
-        {
-          "src": "/synced/ecanbuy-1-b6a48cab.png",
-          "alt": "Página inicial com banner e chamada para a coleção",
-          "width": 1440,
-          "height": 900
-        },
-        {
-          "src": "/synced/ecanbuy-2-6546ff79.png",
-          "alt": "Catálogo com filtros por categoria e ordenação",
-          "width": 1440,
-          "height": 900
-        }
-      ]
+      "readme": "0a3baad"
     },
     "silva-pneus": {
       "pitch": "Site do cliente Borracharia Silva Pneus, borracharia móvel do Rio de Janeiro com 3 bases (Parada de Lucas, Padre Miguel e Barra da Tijuca) que atende 60 bairros da Zona Norte, Zona Oeste, Barra e Jacarepaguá e da Baixada Fluminense (Duque de Caxias, São João de Meriti, Nilópolis e Mesquita).",
@@ -197,81 +170,49 @@
       "demo": "https://borrachariasilva.vercel.app/",
       "shots": [
         {
-          "src": "/synced/borrachariasilva-1-3a3a6c03.jpg",
+          "src": "/synced/silva-pneus-1-3a3a6c03.jpg",
           "alt": "Topo do site no desktop",
           "width": 1440,
           "height": 860
         },
         {
-          "src": "/synced/borrachariasilva-2-a01d5ded.jpg",
+          "src": "/synced/silva-pneus-2-a01d5ded.jpg",
           "alt": "Captura de tela de Silva Pneus - Site da borracharia móvel: Site no celular",
           "width": 390,
           "height": 844
         }
       ],
-      "readme": "4f9f942"
-    }
-  },
-  "discovered": [
-    {
-      "id": "dio-processo-seletivo-java",
-      "repo": "MatheusAnsel/dio-processo-seletivo-java",
-      "title": "Processo Seletivo e Contador em Java",
-      "pitch": "Desafio de projeto da DIO (trilha Santander 2024 - Backend com Java). Trabalhei com estruturas condicionais, laços de repetição e tratamento de exceções.",
-      "status": "Repositório público",
-      "stack": [
-        "Java"
-      ],
-      "language": "Java",
-      "createdAt": "2026-11-12T19:54:01Z",
-      "readme": "6110026"
+      "readme": "87f7013"
     },
-    {
-      "id": "borrachariasilva",
-      "repo": "MatheusAnsel/borrachariasilva",
-      "title": "Silva Pneus - Site da borracharia móvel",
-      "pitch": "Site do cliente Borracharia Silva Pneus, borracharia móvel do Rio de Janeiro com 3 bases (Parada de Lucas, Padre Miguel e Barra da Tijuca) que atende 60 bairros da Zona Norte, Zona Oeste, Barra e Jacarepaguá e da Baixada Fluminense (Duque de Caxias, São João de Meriti, Nilópolis e Mesquita).",
-      "status": "Repositório público",
+    "ecanbuy": {
+      "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
       "stack": [
         "Next.js",
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "GitHub Actions",
-        "Vercel"
+        "Shopify Storefront API",
+        "GraphQL"
       ],
-      "demo": "https://borrachariasilva.vercel.app/",
-      "language": "TypeScript",
-      "createdAt": "2026-11-09T17:30:00Z",
+      "demo": "https://ecanbuy.vercel.app/",
+      "readme": "14207a8",
       "shots": [
         {
-          "src": "/synced/borrachariasilva-1-3a3a6c03.jpg",
-          "alt": "Topo do site no desktop",
+          "src": "/synced/ecanbuy-1-b6a48cab.png",
+          "alt": "Página inicial com banner e chamada para a coleção",
           "width": 1440,
-          "height": 860
+          "height": 900
         },
         {
-          "src": "/synced/borrachariasilva-2-a01d5ded.jpg",
-          "alt": "Captura de tela de Silva Pneus - Site da borracharia móvel: Site no celular",
-          "width": 390,
-          "height": 844
+          "src": "/synced/ecanbuy-2-6546ff79.png",
+          "alt": "Catálogo com filtros por categoria e ordenação",
+          "width": 1440,
+          "height": 900
         }
-      ],
-      "readme": "4f9f942"
-    },
-    {
-      "id": "desafio-banco-terminal",
-      "repo": "MatheusAnsel/desafio-banco-terminal",
-      "title": "Simulando uma Conta Bancária pelo Terminal",
-      "pitch": "Desafio de projeto do Santander Bootcamp 2024 (Backend com Java) na DIO.",
-      "status": "Repositório público",
-      "stack": [
-        "Java"
-      ],
-      "language": "Java",
-      "createdAt": "2026-11-08T02:32:14Z",
-      "readme": "38f7b7c"
-    },
+      ]
+    }
+  },
+  "discovered": [
     {
       "id": "suporte-ti-lab",
       "repo": "MatheusAnsel/suporte-ti-lab",
@@ -284,7 +225,7 @@
       "demo": "https://matheusansel.pages.dev/",
       "language": "PowerShell",
       "createdAt": "2026-10-31T19:31:57Z",
-      "readme": "4020529"
+      "readme": "d3edd07"
     },
     {
       "id": "agendamento-api",
@@ -396,6 +337,6 @@
         }
       }
     ],
-    "readme": "d987362"
+    "readme": "c7f8f8d"
   }
 }
