@@ -366,7 +366,7 @@ export const projectsEn: Record<string, ProjectEn> = {
     points: [
       { tag: 'Dados', text: 'Real interest rate using the Fisher equation and Pearson correlation between Selic and IPCA with a 0 to 24 month lag.' },
       { tag: 'Dados', text: 'A series that fails does not stop the others, and the run is logged with an error status.' },
-      { tag: 'Testes', text: '87 Vitest tests against real PostgreSQL and Redis; CI fails if coverage drops below the required minimum.' },
+      { tag: 'Testes', text: '96 Vitest tests against real PostgreSQL and Redis; CI fails if coverage drops below the required minimum.' },
       { tag: 'Infra', text: 'CI brings up the whole stack in Docker and runs a smoke test, including a cache MISS followed by a HIT.' },
       { tag: 'Segurança', text: 'Public API without login, limited to 120 requests per minute per IP, with CORS locked down in production.' },
     ],

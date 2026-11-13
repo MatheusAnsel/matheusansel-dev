@@ -23,6 +23,11 @@ if (!existsSync(indexPath)) {
 // conhecer JSX nem o alias "@/", que so o Vite resolve.
 const { renderHome } = (await import(/* @vite-ignore */ entry)) as { renderHome: () => string };
 
+// /me.json: resumo do portfolio que o README do perfil no GitHub le todo dia.
+const meEntry = fileURLToPath(new URL('../src/content/me.ts', import.meta.url));
+const { buildMe } = (await import(/* @vite-ignore */ meEntry)) as { buildMe: () => unknown };
+writeFileSync(`${dist}me.json`, `${JSON.stringify({ ...(buildMe() as object), geradoEm: new Date().toISOString() }, null, 2)}\n`);
+
 let html = renderHome();
 
 // As imagens dos projetos chegam como "/src/assets/projects/nome.webp"; no build elas viram

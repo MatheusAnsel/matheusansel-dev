@@ -8,3 +8,9 @@
 # Arquivos do build com hash no nome: podem ficar em cache por 1 ano.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Resumo do portfolio lido pelo README do perfil no GitHub.
+/me.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

@@ -179,7 +179,7 @@ const baseProjects: Project[] = [
     points: [
       { tag: 'Dados', text: 'Juro real pela equação de Fisher e correlação de Pearson entre Selic e IPCA com defasagem de 0 a 24 meses.' },
       { tag: 'Dados', text: 'Uma série que falha não interrompe as outras, e a execução fica registrada com status de erro.' },
-      { tag: 'Testes', text: '87 testes com Vitest contra PostgreSQL e Redis reais; o CI falha se a cobertura cair abaixo do mínimo exigido.' },
+      { tag: 'Testes', text: '96 testes com Vitest contra PostgreSQL e Redis reais; o CI falha se a cobertura cair abaixo do mínimo exigido.' },
       { tag: 'Infra', text: 'O CI sobe a stack inteira em Docker e faz um teste de fumaça, incluindo uma resposta MISS e depois HIT no cache.' },
       { tag: 'Segurança', text: 'API pública sem login, com limite de 120 requisições por minuto por IP e CORS fechado em produção.' },
     ],
