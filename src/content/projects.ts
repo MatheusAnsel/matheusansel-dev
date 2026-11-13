@@ -235,7 +235,7 @@ const baseProjects: Project[] = [
       { label: 'Conteúdo', tech: ['lib/dados.ts'], note: 'Telefone, horário, serviços, bases, bairros, fotos e perguntas num único arquivo, separado do layout.' },
       { label: 'Site', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Exportação estática: só HTML, CSS e JS, sem servidor e sem banco.' },
       { label: 'Avaliações', tech: ['Google Places API'], note: 'Buscadas durante o build. A chave fica no servidor de build e não chega ao visitante; se o Google falhar, entram as avaliações salvas no código.' },
-      { label: 'Entrega', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: 'Um workflow diário dispara um novo build para atualizar as avaliações. Hospedagem final no nome do cliente.' },
+      { label: 'Entrega', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: 'Um workflow diário dispara um novo build para atualizar as avaliações. A demonstração fica na Vercel; a hospedagem final é no Cloudflare Pages, no nome do cliente.' },
     ],
     points: [
       { tag: 'Produto', text: 'Telefone grande com toque para ligar, botão de WhatsApp e barra fixa no rodapé do celular, porque quem procura borracharia está com o pneu furado.' },

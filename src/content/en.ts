@@ -402,7 +402,7 @@ export const projectsEn: Record<string, ProjectEn> = {
       { label: 'Content', tech: ['lib/dados.ts'], note: 'Phone, hours, services, bases, neighborhoods, photos and FAQ in a single file, separate from the layout.' },
       { label: 'Website', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Static export: only HTML, CSS and JS, no server and no database.' },
       { label: 'Reviews', tech: ['Google Places API'], note: 'Fetched at build time. The key stays on the build server and never reaches the visitor; if Google fails, the reviews saved in the code are used.' },
-      { label: 'Delivery', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: "A daily workflow triggers a new build to refresh the reviews. Final hosting in the client's name." },
+      { label: 'Delivery', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: "A daily workflow triggers a new build to refresh the reviews. The demo runs on Vercel; final hosting is on Cloudflare Pages, in the client's name." },
     ],
     points: [
       { tag: 'Produto', text: 'Large tap-to-call phone number, WhatsApp button and a fixed bar at the bottom on mobile, because whoever looks for a tire service has a flat tire.' },
