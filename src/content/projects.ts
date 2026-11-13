@@ -66,15 +66,15 @@ const baseProjects: Project[] = [
     kicker: 'Parada 799 · cliente real',
     status: 'Em produção',
     pitch:
-      'A oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele. Fiz sozinho, do levantamento de requisitos ao deploy: site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O orçamento automático pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.',
+      'A oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele. Fiz sozinho, do levantamento de requisitos ao deploy: site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O fluxo de orçamento automático pelo WhatsApp já está implementado, mas ainda não foi ativado com a Meta: por enquanto os botões abrem a conversa direto com a oficina.',
     layersLabel: 'Fluxo do sistema',
     layers: [
       { label: 'Entrada', tech: ['Google', 'Instagram', 'Site Next.js 15'], note: 'O cliente chega pelo Google ou Instagram e começa o pedido pelo site.' },
-      { label: 'WhatsApp', tech: ['WhatsApp Cloud API', 'Webhook'], note: 'Assinatura HMAC (X-Hub-Signature-256) com comparação timing-safe e deduplicação de mensagens reenviadas.' },
+      { label: 'WhatsApp', tech: ['WhatsApp Cloud API', 'Webhook'], note: 'Implementado e testado, ainda não ativado com a Meta. Assinatura HMAC (X-Hub-Signature-256) com comparação timing-safe e deduplicação de mensagens reenviadas.' },
       { label: 'Fluxo do bot', tech: ['Máquina de estados', 'Redis (Upstash)'], note: 'Perguntas objetivas sobre veículo, ano, serviço e foto. A regra é uma função pura, coberta por testes.' },
       { label: 'Gestão', tech: ['Route Handlers', 'bcrypt', 'JWT em cookie httpOnly'], note: 'Ordens de serviço, clientes, veículos e dashboard, com login próprio.' },
       { label: 'Dados', tech: ['PostgreSQL (Supabase)', 'RLS', 'Migrations'], note: 'RLS em todas as tabelas da gestão. Um teste falha se uma tabela nova for criada sem RLS.' },
-      { label: 'Entrega', tech: ['Vercel', 'GitHub Actions'], note: 'O CI roda checagem de tipos, lint, testes e build a cada push.' },
+      { label: 'Entrega', tech: ['Render', 'Docker', 'Cloudflare R2', 'GitHub Actions'], note: 'A versão do cliente roda no Render a partir de uma imagem Docker privada, com as fotos no Cloudflare R2. A demo pública fica na Vercel. O CI roda checagem de tipos, lint, testes e build a cada push.' },
     ],
     points: [
       { tag: 'Segurança', text: 'Webhook do WhatsApp validado por HMAC, com deduplicação, porque a Meta reenvia webhooks.' },
@@ -92,6 +92,7 @@ const baseProjects: Project[] = [
     shotsCaption: 'Capturas reais do site publicado.',
     repo: 'https://github.com/MatheusAnsel/Sistema-para-oficina',
     demo: 'https://parada799.vercel.app',
+    note: 'O site do cliente está no ar em oficinaparada799.com.br. O link "Ver publicado" abre a demonstração, com dados fictícios; o repositório público é uma cópia para avaliação, separada da versão entregue.',
   },
   {
     id: 'syre',
@@ -221,6 +222,33 @@ const baseProjects: Project[] = [
     shotsCaption: 'Capturas reais do site publicado.',
     repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
     demo: 'https://streamer-landing-page-sigma.vercel.app',
+  },
+  {
+    id: 'silva-pneus',
+    title: 'Silva Pneus',
+    kicker: 'Borracharia móvel · cliente real',
+    status: 'Publicado',
+    pitch:
+      'Site de uma borracharia móvel com três bases no Rio (Parada de Lucas, Padre Miguel e Barra da Tijuca). O dono dependia de anúncios pagos no Google para ser encontrado; o site atende as três fichas do Google Business, lista os bairros de cada base e mostra as avaliações reais, atualizadas todo dia.',
+    layersLabel: 'Arquitetura',
+    layers: [
+      { label: 'Conteúdo', tech: ['lib/dados.ts'], note: 'Telefone, horário, serviços, bases, bairros, fotos e perguntas num único arquivo, separado do layout.' },
+      { label: 'Site', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Exportação estática: só HTML, CSS e JS, sem servidor e sem banco.' },
+      { label: 'Avaliações', tech: ['Google Places API'], note: 'Buscadas durante o build. A chave fica no servidor de build e não chega ao visitante; se o Google falhar, entram as avaliações salvas no código.' },
+      { label: 'Entrega', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: 'Um workflow diário dispara um novo build para atualizar as avaliações. Hospedagem final no nome do cliente.' },
+    ],
+    points: [
+      { tag: 'Produto', text: 'Telefone grande com toque para ligar, botão de WhatsApp e barra fixa no rodapé do celular, porque quem procura borracharia está com o pneu furado.' },
+      { tag: 'Produto', text: 'Fotos reais de atendimentos, com rostos de terceiros e placas desfocados.' },
+      { tag: 'Dados', text: 'Dados estruturados do tipo AutoRepair, área atendida e os bairros de cada base para a busca local.' },
+      { tag: 'Infra', text: 'Site estático sem custo fixo de servidor, com fonte auto-hospedada e sem chamadas ao Google Fonts.' },
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Google Places API'],
+    shotKind: 'single',
+    shots: [{ src: '/synced/borrachariasilva-1-3a3a6c03.jpg', alt: 'Topo do site no desktop', width: 1440, height: 860 }],
+    shotsCaption: 'Captura real do site publicado.',
+    repo: 'https://github.com/MatheusAnsel/borrachariasilva',
+    demo: 'https://borrachariasilva.vercel.app',
   },
   {
     id: 'ecanbuy',

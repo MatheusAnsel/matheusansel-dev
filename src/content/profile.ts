@@ -9,12 +9,12 @@ export const developerInfo = {
   lastName: 'Ansel',
   role: 'Desenvolvedor Backend e Full Stack',
   stackLine: ['Node.js', 'TypeScript', 'React', 'PostgreSQL'],
-  heroIntro: 'Construo sistemas web completos, com APIs seguras, testes automatizados e código em camadas.',
+  heroIntro:
+    'Construo sistemas web do banco de dados à interface. Um deles está em produção numa oficina mecânica do Rio, e os projetos públicos têm testes, CI e deploy que você pode conferir no GitHub.',
   location: 'Rio de Janeiro, RJ, Brasil (aberto a remoto)',
   email: 'contato.matheusansel@gmail.com',
   phone: '+55 (21) 98691-9858',
-  availability:
-    'Disponível para vagas de Desenvolvedor Back-end ou Full Stack, e também de Analista de Sistemas, Analista de Dados ou Suporte de TI',
+  availability: 'Disponível para vagas de Back-end, Full Stack ou Analista de Sistemas, e para projetos de site e sistema.',
   /** CV padrao (desenvolvedor). Os quatro por tipo de vaga ficam em cvOptions; em ingles, cvOptionsEn. */
   cvUrl: '/cv-matheus-ansel-desenvolvedor.pdf',
   socials: {
@@ -61,8 +61,9 @@ export const experience: Experience[] = [
       'Sistema de uma oficina mecânica feito sozinho, do levantamento com o dono ao deploy: a oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele',
       'Gestão de clientes, veículos e ordens de serviço vendida por contrato e em uso, com mais de 20 veículos cadastrados',
       'Perfil da oficina no Google atualizado e ligado a um site com domínio próprio e SEO local',
-      'Infraestrutura no nome do cliente por cerca de US$ 14 por mês, contra US$ 45 da alternativa avaliada',
-      'CI no GitHub Actions (tipos, lint, testes e build) em 4 projetos',
+      'Infraestrutura escolhida pelo custo do cliente e registrada no nome dele',
+      'Site de uma borracharia móvel com três bases: um só site para as três fichas do Google, com as avaliações reais atualizadas todo dia',
+      'Site de um streamer, feito em dupla, com todo o conteúdo editável em arquivos de configuração',
     ],
   },
   {
@@ -136,7 +137,7 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   { title: 'Fundamentos da Análise de Dados', issuer: 'Cisco Networking Academy', year: '2026' },
-  { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Data Science Essentials with Python (em andamento)', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Conceitos Básicos de Redes', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'AWS Cloud Practitioner Essentials (curso)', issuer: 'Amazon Web Services', year: '2026' },
   { title: 'Certificação do Google Analytics', issuer: 'Google', year: '2026' },

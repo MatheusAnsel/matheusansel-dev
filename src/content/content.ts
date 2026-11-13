@@ -17,7 +17,7 @@ export const heroContent = {
     { label: 'Em produção', text: 'Sistema de gestão em uso numa oficina mecânica real, com mais de 20 veículos cadastrados', href: '#project-oficina' },
     { label: 'Testes', text: `${qualityStats.total} testes automatizados no Syre, com CI`, href: '#quality' },
     { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#security' },
-    { label: 'Back-end', text: 'APIs REST com JWT e rate limiting; PostgreSQL com migrations e RLS', href: '#stack' },
+    { label: 'Clientes', text: 'Sites e sistemas feitos para uma oficina, uma borracharia móvel e um criador de conteúdo', href: '#projects' },
   ],
 };
 

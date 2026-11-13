@@ -22,10 +22,10 @@ import type { NavLink } from './navigation';
 
 export const developerInfoEn = {
   role: 'Backend and Full Stack Developer',
-  heroIntro: 'I build complete web systems, with secure APIs, automated tests and layered code.',
+  heroIntro:
+    'I build web systems from the database to the interface. One of them is in production at an auto repair shop in Rio, and the public projects have tests, CI and deployment you can check on GitHub.',
   location: 'Rio de Janeiro, RJ, Brazil (open to remote)',
-  availability:
-    'Available for Back-end or Full Stack Developer roles, and also for Systems Analyst, Data Analyst or IT Support roles',
+  availability: 'Available for Back-end, Full Stack or Systems Analyst roles, and for website and system projects.',
 };
 
 export const aboutBulletsEn: string[] = [
@@ -55,8 +55,9 @@ export const experienceEn: Experience[] = [
       "An auto repair shop's system built on my own, from requirements with the owner to deployment: the shop did not show up in searches and did not know whose car was whose or what was wrong with it",
       'Customer, vehicle and work order management sold under contract and in use, with more than 20 vehicles',
       "The shop's Google profile updated and linked to a website on its own domain with local SEO",
-      "Infrastructure in the client's name for about US$ 14 a month, versus US$ 45 for the alternative evaluated",
-      'CI on GitHub Actions (types, lint, tests and build) in 4 projects',
+      "Infrastructure chosen for the client's cost and registered in the client's name",
+      "Website for a mobile tire service with three bases: one site for all three Google listings, with the real reviews refreshed every day",
+      "Website for a streamer, built as a pair, with all content editable in configuration files",
     ],
   },
   {
@@ -97,7 +98,7 @@ export const educationEn = {
 
 export const certificationsEn: Certification[] = [
   { title: 'Data Analytics Essentials', issuer: 'Cisco Networking Academy', year: '2026' },
-  { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
+  { title: 'Data Science Essentials with Python (in progress)', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Networking Basics', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'AWS Cloud Practitioner Essentials (course)', issuer: 'Amazon Web Services', year: '2026' },
   { title: 'Google Analytics Certification', issuer: 'Google', year: '2026' },
@@ -122,7 +123,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
     { label: 'Tests', text: `${tests} automated tests in Syre, with CI`, href: '#quality' },
     { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#security' },
-    { label: 'Back-end', text: 'REST APIs with JWT and rate limiting; PostgreSQL with migrations and RLS', href: '#stack' },
+    { label: 'Clients', text: 'Websites and systems built for an auto repair shop, a mobile tire service and a content creator', href: '#projects' },
   ],
 });
 
@@ -282,15 +283,15 @@ export const projectsEn: Record<string, ProjectEn> = {
     kicker: 'Parada 799 · real client',
     status: 'In production',
     pitch:
-      'The shop did not show up in searches and did not know whose car was whose or what was wrong with it. I built it on my own, from requirements gathering to deployment: a website on its own domain with local SEO and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. Automated WhatsApp quotes are built and go live once the shop activates its number.',
+      'The shop did not show up in searches and did not know whose car was whose or what was wrong with it. I built it on my own, from requirements gathering to deployment: a website on its own domain with local SEO and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. The automated WhatsApp quote flow is already built but not yet switched on with Meta: for now the buttons open a chat directly with the shop.',
     layersLabel: 'System flow',
     layers: [
       { label: 'Entry', tech: ['Google', 'Instagram', 'Next.js 15 site'], note: 'Customers arrive from Google or Instagram and start the request on the website.' },
-      { label: 'WhatsApp', tech: ['WhatsApp Cloud API', 'Webhook'], note: 'HMAC signature (X-Hub-Signature-256) with timing-safe comparison and deduplication of resent messages.' },
+      { label: 'WhatsApp', tech: ['WhatsApp Cloud API', 'Webhook'], note: 'Built and tested, not yet switched on with Meta. HMAC signature (X-Hub-Signature-256) with timing-safe comparison and deduplication of resent messages.' },
       { label: 'Bot flow', tech: ['State machine', 'Redis (Upstash)'], note: 'Short questions about the vehicle, year, service and a photo. The logic is a pure function covered by tests.' },
       { label: 'Management', tech: ['Route Handlers', 'bcrypt', 'JWT in httpOnly cookie'], note: 'Work orders, customers, vehicles and dashboard, with its own login.' },
       { label: 'Data', tech: ['PostgreSQL (Supabase)', 'RLS', 'Migrations'], note: 'RLS on every management table. A test fails if a new table is created without RLS.' },
-      { label: 'Delivery', tech: ['Vercel', 'GitHub Actions'], note: 'CI runs type checking, lint, tests and build on every push.' },
+      { label: 'Delivery', tech: ['Render', 'Docker', 'Cloudflare R2', 'GitHub Actions'], note: "The client's version runs on Render from a private Docker image, with photos on Cloudflare R2. The public demo runs on Vercel. CI runs type checking, lint, tests and build on every push." },
     ],
     points: [
       { tag: 'Segurança', text: 'WhatsApp webhook validated by HMAC, with deduplication, because Meta resends webhooks.' },
@@ -300,6 +301,7 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Produto', text: 'CSV export designed for Excel in Portuguese, with protection against CSV injection.' },
     ],
     shotsCaption: 'Real screenshots of the live website.',
+    note: 'The client\'s website is live at oficinaparada799.com.br. "View live" opens the demo, with fictional data; the public repository is a copy for review, separate from the delivered version.',
   },
   syre: {
     kicker: 'Financial management system',
@@ -390,6 +392,26 @@ export const projectsEn: Record<string, ProjectEn> = {
     ],
     shotsCaption: 'Real screenshots of the live website.',
   },
+  'silva-pneus': {
+    kicker: 'Mobile tire service · real client',
+    status: 'Live',
+    pitch:
+      'Website for a mobile tire service with three bases in Rio (Parada de Lucas, Padre Miguel and Barra da Tijuca). The owner depended on paid Google ads to be found; the site serves all three Google Business listings, lists the neighborhoods each base covers and shows the real reviews, refreshed every day.',
+    layersLabel: 'Architecture',
+    layers: [
+      { label: 'Content', tech: ['lib/dados.ts'], note: 'Phone, hours, services, bases, neighborhoods, photos and FAQ in a single file, separate from the layout.' },
+      { label: 'Website', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Static export: only HTML, CSS and JS, no server and no database.' },
+      { label: 'Reviews', tech: ['Google Places API'], note: 'Fetched at build time. The key stays on the build server and never reaches the visitor; if Google fails, the reviews saved in the code are used.' },
+      { label: 'Delivery', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: "A daily workflow triggers a new build to refresh the reviews. Final hosting in the client's name." },
+    ],
+    points: [
+      { tag: 'Produto', text: 'Large tap-to-call phone number, WhatsApp button and a fixed bar at the bottom on mobile, because whoever looks for a tire service has a flat tire.' },
+      { tag: 'Produto', text: 'Real photos of jobs, with third-party faces and license plates blurred.' },
+      { tag: 'Dados', text: 'AutoRepair structured data, service area and the neighborhoods of each base for local search.' },
+      { tag: 'Infra', text: 'Static site with no fixed server cost, self-hosted font and no calls to Google Fonts.' },
+    ],
+    shotsCaption: 'Real screenshot of the live website.',
+  },
   ecanbuy: {
     kicker: 'Headless dropshipping store · in development',
     status: 'In development · private code',
@@ -455,6 +477,7 @@ export const discoveredStatusEn: Record<string, string> = {
  */
 export const altEn: Record<string, string> = {
   // src/assets
+  'Topo do site no desktop': 'Top of the website on desktop',
   'Site da oficina com o botão de orçamento pelo WhatsApp': 'Auto repair shop website with the WhatsApp quote button',
   'Seção do site em que o cliente escolhe o que está acontecendo com o carro': 'Website section where the customer chooses what is happening with the car',
   'Dashboard do Syre com indicadores e gráfico de vendas': 'Syre dashboard with indicators and a sales chart',

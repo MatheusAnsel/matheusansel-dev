@@ -183,6 +183,33 @@
           "height": 900
         }
       ]
+    },
+    "silva-pneus": {
+      "pitch": "Site do cliente Borracharia Silva Pneus, borracharia móvel do Rio de Janeiro com 3 bases (Parada de Lucas, Padre Miguel e Barra da Tijuca) que atende 60 bairros da Zona Norte, Zona Oeste, Barra e Jacarepaguá e da Baixada Fluminense (Duque de Caxias, São João de Meriti, Nilópolis e Mesquita).",
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "GitHub Actions",
+        "Vercel"
+      ],
+      "demo": "https://borrachariasilva.vercel.app/",
+      "shots": [
+        {
+          "src": "/synced/borrachariasilva-1-3a3a6c03.jpg",
+          "alt": "Topo do site no desktop",
+          "width": 1440,
+          "height": 860
+        },
+        {
+          "src": "/synced/borrachariasilva-2-a01d5ded.jpg",
+          "alt": "Captura de tela de Silva Pneus - Site da borracharia móvel: Site no celular",
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "readme": "4f9f942"
     }
   },
   "discovered": [
