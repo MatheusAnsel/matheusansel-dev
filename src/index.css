@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 
 /* Portfolio — fundo preto puro, sem nada atras do conteudo, botoes brancos e uma cor de destaque
- * (--signal) para detalhes. Somente tema escuro. Todo movimento respeita prefers-reduced-motion.
+ * (--signal) para detalhes. Somente tema escuro. As animacoes rodam sempre; so o modo leve (sem GPU) as desliga.
  */
 
 :root {
@@ -88,7 +88,7 @@
 @layer base {
   * { @apply border-border; }
   html { scroll-padding-top: 5.5rem; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
@@ -602,28 +602,8 @@ html.intro #hero { --intro-delay: 1500ms; }
   .scene { perspective: none; }
 }
 
-/* Reduzir movimento: tudo aparece direto e nada se move. */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    transition-delay: 0ms !important;
-  }
-  .js [data-reveal], .js [data-reveal] .word-inner, .js [data-reveal] img { opacity: 1; transform: none; }
-  .js [data-reveal="clip"] img { clip-path: none; }
-  .js #hero [data-reveal], .js #hero [data-reveal] .word-inner, .js #hero [data-reveal] img { animation: none; }
-  .name-track { animation: none; }
-  .name-track + .name-track { display: none; }
-  .scroll-gallery-row { transform: translate3d(-14vw, 0, 0) !important; }
-  [data-magnetic] { transform: none; }
-  .tilt, .layer, .depth { transform: none !important; }
-  .spine::after { animation: none; opacity: 0.8; }
-  .rail::after { transform: none; }
-}
-
-/* Modo leve (sem aceleracao de hardware, definido em src/lib/perf.ts): mesmas regras de reduzir
- * movimento, mais o fim das sombras e dos desfoques, que sao caros quando a CPU desenha tudo. */
+/* Modo leve (sem aceleracao de hardware, definido em src/lib/perf.ts): animacoes desligadas,
+ * mais o fim das sombras e dos desfoques, que sao caros quando a CPU desenha tudo. */
 :root[data-perf="lite"] {
   --shadow-card: none;
   --shadow-elevated: none;

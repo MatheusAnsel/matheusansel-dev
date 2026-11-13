@@ -11,15 +11,14 @@
     <link rel="canonical" href="https://matheusansel.pages.dev/" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <!-- O HTML pre-renderizado (npm run build) ja traz o conteudo. Os reveals so escondem o conteudo com a
-         classe .js; a cortina de abertura roda uma vez por sessao e nunca com "reduzir movimento" ou ?perf=lite. -->
+         classe .js; a cortina de abertura roda uma vez por sessao e nunca com ?perf=lite. -->
     <script>
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
         try {
-          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           var lite = /[?&]perf=lite/.test(location.search);
-          if (!reduced && !lite && !sessionStorage.getItem('intro-seen')) {
+          if (!lite && !sessionStorage.getItem('intro-seen')) {
             root.classList.add('intro');
             sessionStorage.setItem('intro-seen', '1');
           }

@@ -24,7 +24,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       <span
         aria-hidden
         className={cn(
-          'absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white transition-transform duration-300 ease-out motion-reduce:transition-none',
+          'absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white transition-transform duration-300 ease-out',
           isEn && 'translate-x-full',
         )}
       />

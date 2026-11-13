@@ -17,7 +17,7 @@ interface LayerStackProps {
 /**
  * Camadas de um sistema (frontend, API, dados...) flutuando em profundidade e ligadas por uma
  * linha com um pulso descendo. O 3D e CSS puro (perspective + translateZ) e some no mobile e com
- * prefers-reduced-motion; a informacao continua toda no HTML como uma lista ordenada.
+ * no modo leve; a informacao continua toda no HTML como uma lista ordenada.
  */
 export function LayerStack({ layers, label, variant = 'project', scope, className }: LayerStackProps) {
   const ref = usePointerTilt<HTMLDivElement>(variant === 'hero' ? 3 : 2, scope);

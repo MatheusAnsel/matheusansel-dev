@@ -61,7 +61,7 @@ export function WhatsappFloat() {
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
       className={cn(
-        'fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 font-semibold text-black shadow-lg shadow-black/40 transition-all duration-300 hover:bg-[#3ee07a] sm:bottom-6 sm:right-6 sm:px-5 motion-reduce:transition-none',
+        'fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 font-semibold text-black shadow-lg shadow-black/40 transition-all duration-300 hover:bg-[#3ee07a] sm:bottom-6 sm:right-6 sm:px-5',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
       )}
     >

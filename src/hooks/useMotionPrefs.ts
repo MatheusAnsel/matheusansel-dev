@@ -14,17 +14,10 @@ function useMedia(query: string): boolean {
 }
 
 /**
- * Visitante pediu menos movimento ou esta sem aceleracao de hardware (modo leve): desligamos
- * tudo que nao seja essencial.
+ * Desliga os efeitos so no modo leve (sem aceleracao de hardware). A opcao do sistema
+ * "reduzir movimento" e ignorada de proposito: as animacoes rodam sempre.
  */
-export const useReducedMotion = () => {
-  const media = useMedia('(prefers-reduced-motion: reduce)');
-  const lite = useLiteMode();
-  return media || lite;
-};
-
-/** So a preferencia do sistema "reduzir movimento", sem contar o modo leve. */
-export const usePrefersReducedMotion = () => useMedia('(prefers-reduced-motion: reduce)');
+export const useReducedMotion = () => useLiteMode();
 
 /** Mouse de verdade (hover + ponteiro preciso). Em toque nao ha efeito de cursor. */
 export const useFinePointer = () => useMedia('(hover: hover) and (pointer: fine)');

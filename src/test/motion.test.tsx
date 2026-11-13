@@ -29,9 +29,10 @@ describe('movimento', () => {
     expect(screen.getByTestId('clip').getAttribute('data-reveal')).toBe('clip');
   });
 
-  it('conteudo so fica escondido com JavaScript (.js) e a cortina respeita reduzir movimento e modo leve', () => {
+  it('conteudo so fica escondido com JavaScript (.js) e a cortina so some no modo leve', () => {
     expect(html).toContain("root.classList.add('js')");
-    expect(html).toMatch(/prefers-reduced-motion: reduce/);
+    expect(html).not.toMatch(/prefers-reduced-motion/);
+    expect(css).not.toMatch(/prefers-reduced-motion/);
     expect(html).toMatch(/perf=lite/);
     expect(css).not.toMatch(/^\[data-reveal\]\s*\{/m);
     expect(css).toContain('.js [data-reveal] {');

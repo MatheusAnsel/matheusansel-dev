@@ -5,7 +5,7 @@ import { useReducedMotion } from './useMotionPrefs';
  * Escreve em `--p` (0 a 1) o quanto do elemento ja atravessou a viewport:
  * 0 quando ele comeca a entrar por baixo, 1 quando termina de sair por cima.
  * O CSS usa essa variavel (parallax, linha que se preenche). So escuta o scroll enquanto
- * o elemento esta perto da tela, e nada acontece com prefers-reduced-motion (--p fica em .5).
+ * o elemento esta perto da tela, e nada acontece no modo leve (--p fica em .5).
  */
 export function useScrollProgress<T extends HTMLElement>() {
   const ref = useRef<T>(null);

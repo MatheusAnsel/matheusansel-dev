@@ -4,7 +4,7 @@ import { useFinePointer, useReducedMotion } from './useMotionPrefs';
 /**
  * Inclina um elemento (via variaveis CSS --rx/--ry) conforme o cursor, sem re-render do React.
  * `scope` e um seletor de ancestral que define a area de escuta (ex.: a secao inteira).
- * Nao faz nada em telas de toque nem com prefers-reduced-motion.
+ * Nao faz nada em telas de toque nem no modo leve.
  */
 export function usePointerTilt<T extends HTMLElement>(max = 6, scope?: string) {
   const ref = useRef<T>(null);

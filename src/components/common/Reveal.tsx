@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
 
 // Um unico IntersectionObserver para todos os reveals. A animacao e so CSS (index.css,
-// [data-reveal]); com prefers-reduced-motion o conteudo aparece direto, sem transicao.
+// [data-reveal]); no modo leve o conteudo aparece direto, sem transicao.
 // Variantes: "fade" (sobe e aparece), "mask" (palavras de um <SplitWords> sobem de uma mascara)
 // e "clip" (imagem abre de baixo para cima com um zoom leve).
 let observer: IntersectionObserver | null = null;
