@@ -1,47 +1,45 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Portfolio — fundo preto puro, sem nada atras do conteudo, botoes brancos e uma cor de destaque
- * (--signal) para detalhes. Somente tema escuro. Todo movimento respeita prefers-reduced-motion.
- */
+/* Dennis Snellenberg-inspired design — dark #1C1D20 background, clean typography,
+ * smooth scroll (Lenis), custom cursor on pointer:fine. Only dark theme.
+ * All motion respects prefers-reduced-motion and lite mode. */
 
 :root {
-  --background: #000;
+  --background: #1C1D20;
   --foreground: #fff;
-  --card: hsl(0 0% 5%);
+  --card: hsl(0 0% 10%);
   --card-foreground: hsl(0 0% 98%);
-  --popover: hsl(0 0% 6%);
+  --popover: hsl(0 0% 11%);
   --popover-foreground: hsl(0 0% 98%);
   --primary: hsl(0 0% 98%);
-  --primary-foreground: hsl(0 0% 4%);
+  --primary-foreground: hsl(0 0% 9%);
   --primary-glow: hsl(0 0% 100%);
-  --secondary: hsl(0 0% 12%);
+  --secondary: hsl(0 0% 16%);
   --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(0 0% 12%);
-  --muted-foreground: hsl(0 0% 64%);
+  --muted: hsl(0 0% 16%);
+  --muted-foreground: hsl(0 0% 55%);
   --accent: hsl(0 0% 98%);
-  --accent-foreground: hsl(0 0% 4%);
+  --accent-foreground: hsl(0 0% 9%);
   --destructive: hsl(0 84% 60%);
   --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(0 0% 15%);
-  --input: hsl(0 0% 12%);
+  --border: hsl(0 0% 20%);
+  --input: hsl(0 0% 16%);
   --ring: hsl(0 0% 98%);
   --radius: 1rem;
 
-  /* Effects — restrained, no color */
-  --gradient-subtle: linear-gradient(180deg, hsl(0 0% 4%), hsl(0 0% 6%));
+  --gradient-subtle: linear-gradient(180deg, hsl(0 0% 9%), hsl(0 0% 11%));
   --gradient-fade: radial-gradient(circle at 50% 0%, hsl(0 0% 100% / 0.04), transparent 60%);
   --shadow-card: none;
   --shadow-elevated: 0 1px 3px hsl(0 0% 0% / 0.4);
-  --surface: hsl(0 0% 7%);
+  --surface: hsl(0 0% 12%);
   --surface-border: transparent;
-  --hairline: hsl(0 0% 100% / 0.08);
+  --hairline: hsl(0 0% 100% / 0.1);
 
-  /* Visual em preto e branco: o "destaque" e o proprio branco (links, estados, foco, linhas). */
   --signal: #fff;
-  --signal-foreground: #000;
+  --signal-foreground: #1C1D20;
 
-  /* Linguagem de movimento (cinematografica): 2 easings e 3 duracoes, usados no site todo. */
+  /* Motion tokens — cinematic personality */
   --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 220ms;
@@ -88,15 +86,18 @@
 @layer base {
   * { @apply border-border; }
   html { scroll-padding-top: 5.5rem; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    cursor: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    body { cursor: auto; }
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: -0.035em;
     line-height: 1.05;
   }
@@ -106,7 +107,11 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-  ::selection { background: #fff; color: #000; }
+  ::selection { background: #fff; color: #1C1D20; }
+  a, button, [role="button"] { cursor: none; }
+  @media (hover: none), (pointer: coarse) {
+    a, button, [role="button"] { cursor: auto; }
+  }
 }
 
 @layer utilities {
@@ -122,10 +127,6 @@
   .hide-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-/* ------------------------------------------------------------------ */
-/* Tipografia tecnica, reveals, camadas 3D e linhas de conexao         */
-/* ------------------------------------------------------------------ */
-
 @layer utilities {
   .eyebrow {
     font-size: 0.8125rem;
@@ -133,26 +134,14 @@
     font-weight: 500;
     font-family: var(--font-sans);
     letter-spacing: 0;
-    color: hsl(0 0% 64%);
+    color: hsl(0 0% 55%);
   }
-  /* Cartao: superficie um tom acima do preto, cantos bem arredondados, sem borda. */
-  .tile {
-    background: var(--surface);
-    border-radius: 1.75rem;
-  }
-  /* Midia no topo do cartao: ocupa a largura toda, com fundo claro para telas escuras nao sumirem. */
-  .tile-media {
-    background: hsl(0 0% 12%);
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-  }
-  /* Etiqueta em pilula (status). */
   .pill {
     display: inline-flex;
     align-items: center;
     border-radius: 9999px;
     background: #fff;
-    color: #000;
+    color: #1C1D20;
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1;
@@ -162,13 +151,10 @@
   .text-balance { text-wrap: balance; }
 }
 
-/* Reveal: entrada unica, so opacity + transform/clip-path (sem layout shift). O estado escondido
- * so vale com a classe .js no <html> (posta por um script inline no index.html): sem JavaScript o
- * conteudo pre-renderizado aparece normalmente. --d e o atraso do elemento, --intro-delay espera a
- * cortina de abertura e --i e a posicao da palavra dentro de um titulo. */
+/* Reveal: entry animations, JS-gated */
 .js [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  transform: translate3d(0, 60px, 0);
   transition: opacity var(--dur-base) var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms)),
     transform var(--dur-slow) var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms));
 }
@@ -177,7 +163,7 @@
   transform: none;
 }
 
-/* Titulos: cada palavra sobe de dentro de uma mascara. */
+/* Mask reveals for titles */
 .word {
   display: inline-block;
   overflow: hidden;
@@ -194,9 +180,7 @@
 }
 .js [data-reveal="mask"][data-visible] .word-inner { transform: none; }
 
-/* Imagens: abrem de baixo para cima e a foto assenta de um zoom leve. O recorte fica na imagem, nao
- * no elemento observado: o IntersectionObserver do Chrome conta o clip-path do proprio alvo, e um alvo
- * 100% recortado nunca "entraria" na tela. */
+/* Image clip reveal */
 .js [data-reveal="clip"] { opacity: 1; transform: none; }
 .js [data-reveal="clip"] img {
   clip-path: inset(100% 0 0 0);
@@ -206,9 +190,7 @@
 }
 .js [data-reveal="clip"][data-visible] img { clip-path: inset(0 0 0 0); transform: none; }
 
-/* Topo da pagina: a entrada e uma animacao CSS que comeca no primeiro desenho, sem esperar o
- * JavaScript carregar (no celular lento, esperar o React atrasava o LCP). Comeca em opacidade 0.01,
- * nao 0, para o navegador contar o texto como desenhado desde o inicio. */
+/* Hero CSS animations (start without JS) */
 .js #hero [data-reveal] {
   opacity: 1;
   transform: none;
@@ -229,13 +211,37 @@
   transition: none;
   animation: clip-in 1.4s var(--ease-cine) both calc(var(--intro-delay, 0ms) + var(--d, 0ms));
 }
-@keyframes hero-in { from { opacity: 0.01; transform: translate3d(0, 28px, 0); } }
+@keyframes hero-in { from { opacity: 0.01; transform: translate3d(0, 60px, 0); } }
 @keyframes word-in { from { transform: translate3d(0, 105%, 0); } }
 @keyframes clip-in { from { clip-path: inset(100% 0 0 0); transform: scale(1.15); } }
 
-/* Cortina de abertura: so na primeira visita da sessao (script inline no index.html). Uma folha branca
- * com as tecnologias passando uma a uma e, por fim, o nome; depois sobe com a base curva e revela o
- * site. E so CSS, entao sai sozinha mesmo se o JavaScript demorar, e nao bloqueia cliques. */
+/* Rotating greetings in the hero */
+.greeting-slider {
+  position: relative;
+  overflow: hidden;
+  height: 1.05em;
+}
+.greeting-track {
+  display: flex;
+  flex-direction: column;
+  animation: greeting-rotate calc(var(--count, 5) * 1.8s) var(--ease-cine) infinite;
+}
+.greeting-item {
+  flex-shrink: 0;
+  height: 1.05em;
+  display: flex;
+  align-items: center;
+}
+@keyframes greeting-rotate {
+  0%, 12% { transform: translate3d(0, 0, 0); }
+  16%, 28% { transform: translate3d(0, calc(-1 * 1.05em), 0); }
+  32%, 44% { transform: translate3d(0, calc(-2 * 1.05em), 0); }
+  48%, 60% { transform: translate3d(0, calc(-3 * 1.05em), 0); }
+  64%, 76% { transform: translate3d(0, calc(-4 * 1.05em), 0); }
+  80%, 100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Curtain intro */
 .intro-curtain { display: none; }
 html.intro .intro-curtain {
   position: fixed;
@@ -243,8 +249,8 @@ html.intro .intro-curtain {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #fff;
-  color: #000;
+  background: #1C1D20;
+  color: #fff;
   pointer-events: none;
   animation: curtain-up 1000ms var(--ease-cine) 1150ms forwards;
 }
@@ -255,7 +261,7 @@ html.intro .intro-curtain::after {
   left: -15%;
   width: 130%;
   height: 16vh;
-  background: #fff;
+  background: #1C1D20;
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
 }
 .intro-curtain-word {
@@ -264,7 +270,7 @@ html.intro .intro-curtain::after {
   align-items: center;
   gap: 0.6rem;
   font-size: clamp(1.75rem, 4vw, 3rem);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.03em;
   opacity: 0;
   animation: curtain-word 190ms linear calc(var(--w) * 190ms + 80ms) both;
@@ -282,40 +288,7 @@ html.intro #hero { --intro-delay: 1500ms; }
 @keyframes curtain-word { 0% { opacity: 0; } 1%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes curtain-last { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; } }
 
-/* Topo: retrato que se dissolve no preto e o nome numa faixa em movimento na base da tela. */
-.hero-photo {
-  -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 45%);
-  mask-image: linear-gradient(to top, transparent 2%, #000 45%);
-}
-@media (min-width: 1024px) {
-  .hero-photo {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%);
-    mask-composite: intersect;
-  }
-}
-.name-marquee {
-  display: flex;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: clamp(4.5rem, min(12vw, 21svh), 13rem);
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  user-select: none;
-}
-.name-track {
-  display: flex;
-  flex-shrink: 0;
-  gap: 0.22em;
-  padding-right: 0.22em;
-  animation: marquee 26s linear infinite;
-}
-.name-track h1 { font: inherit; letter-spacing: inherit; line-height: inherit; }
-@keyframes marquee { to { transform: translate3d(-100%, 0, 0); } }
-
-/* Botao de contorno: no hover, um preenchimento branco sobe de baixo e o texto fica preto. */
+/* Fill button hover effect */
 .fill-hover {
   position: relative;
   isolation: isolate;
@@ -336,11 +309,11 @@ html.intro #hero { --intro-delay: 1500ms; }
   transition: transform 500ms var(--ease-out);
 }
 @media (hover: hover) {
-  .fill-hover:hover { color: #000; border-color: #fff; }
+  .fill-hover:hover { color: #1C1D20; border-color: #fff; }
   .fill-hover:hover::before { transform: none; }
 }
 
-/* Link do menu: um ponto aparece embaixo no hover e fica no item ativo. */
+/* Nav dot */
 .nav-dot { position: relative; }
 .nav-dot::after {
   content: '';
@@ -357,14 +330,14 @@ html.intro #hero { --intro-delay: 1500ms; }
 }
 .nav-dot:hover::after, .nav-dot[aria-current]::after { scale: 1; }
 
-/* Sublinhado que cresce da esquerda. */
+/* Link underline */
 .link-underline { position: relative; }
 .link-underline::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.55em;
+  bottom: -0.15em;
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
@@ -374,7 +347,7 @@ html.intro #hero { --intro-delay: 1500ms; }
 .side-panel .link-underline::after { bottom: -0.2em; }
 .link-underline:hover::after { transform: scaleX(1); }
 
-/* Menu lateral: painel branco que desliza da direita; a borda esquerda chega curva e se endireita. */
+/* Side panel */
 .side-panel {
   transform: translate3d(calc(100% + 90px), 0, 0);
   visibility: hidden;
@@ -390,7 +363,7 @@ html.intro #hero { --intro-delay: 1500ms; }
   width: 170px;
   height: 120%;
   border-radius: 50%;
-  background: #fff;
+  background: #1C1D20;
   transform: translateX(-50%) scaleX(1);
   transition: transform 800ms var(--ease-cine);
 }
@@ -424,7 +397,7 @@ html.intro #hero { --intro-delay: 1500ms; }
 }
 .panel-link:hover::before, .panel-link[aria-current]::before { scale: 1; }
 
-/* Icone do botao do menu: duas linhas que viram um X. */
+/* Menu icon */
 .menu-lines, .menu-lines::before, .menu-lines::after { display: block; width: 18px; height: 1.5px; }
 .menu-lines { position: relative; }
 .menu-lines::before, .menu-lines::after {
@@ -439,11 +412,17 @@ html.intro #hero { --intro-delay: 1500ms; }
 .menu-lines.is-open::before { transform: rotate(45deg); }
 .menu-lines.is-open::after { transform: rotate(-45deg); }
 
-/* Lista de projetos: no hover a linha avanca e as outras recuam; a previa segue o cursor. */
+/* Project list — Dennis Snellenberg style: text list with hover preview */
 .project-title { transition: transform 500ms var(--ease-out); }
-.project-row { transition: opacity 400ms var(--ease-out); }
+.project-row {
+  transition: opacity 400ms var(--ease-out);
+  border-top: 1px solid var(--hairline);
+}
+.project-row:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  [data-preview] { cursor: pointer; }
+  [data-preview] { cursor: none; }
   [data-preview]:hover .project-title { transform: translate3d(1.25rem, 0, 0); }
   .project-list:has([data-preview]:hover) .project-row:not(:has([data-preview]:hover)) { opacity: 0.4; }
 }
@@ -452,10 +431,10 @@ html.intro #hero { --intro-delay: 1500ms; }
   top: 0;
   left: 0;
   z-index: 30;
-  width: min(30vw, 440px);
+  width: min(28vw, 420px);
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 0.75rem;
   background: hsl(0 0% 12%);
   pointer-events: none;
   transform: scale(0);
@@ -468,34 +447,35 @@ html.intro #hero { --intro-delay: 1500ms; }
   transition: transform 600ms var(--ease-cine);
 }
 .project-preview-item { height: 100%; }
-.project-preview-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.75rem;
-  height: 4.75rem;
-  margin: -2.375rem 0 0 -2.375rem;
-  border-radius: 9999px;
+
+/* Custom cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
   background: #fff;
-  color: #000;
-  font-size: 0.875rem;
-  font-weight: 600;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: width 350ms var(--ease-out), height 350ms var(--ease-out),
+    margin-left 350ms var(--ease-out), margin-top 350ms var(--ease-out);
+  margin-left: -8px;
+  margin-top: -8px;
+}
+.custom-cursor.is-link {
+  width: 80px;
+  height: 80px;
+  margin-left: -40px;
+  margin-top: -40px;
+}
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor { display: none; }
 }
 
-/* Faixas de telas que deslizam em sentidos opostos com a rolagem (--p do useScrollProgress). */
-.scroll-gallery-row {
-  display: flex;
-  gap: 1rem;
-  width: max-content;
-  transform: translate3d(calc((var(--p, 0.5) - 0.5) * -24vw - 14vw), 0, 0);
-  will-change: transform;
-}
-.scroll-gallery-row.is-reverse { transform: translate3d(calc((var(--p, 0.5) - 0.5) * 24vw - 14vw), 0, 0); }
-
-/* Fecho: folha um tom acima do preto, com o topo arredondado, que continua no rodape. */
+/* Contact sheet */
 .contact-sheet {
   margin-top: 5rem;
   background: var(--surface);
@@ -504,21 +484,7 @@ html.intro #hero { --intro-delay: 1500ms; }
 @media (min-width: 768px) { .contact-sheet { border-radius: 4.5rem 4.5rem 0 0; } }
 .contact-footer { background: var(--surface); border-top: 1px solid var(--hairline); }
 
-/* Spotlight que segue o cursor nos cartoes (--mx/--my vem do PointerFx, so com mouse). */
-.tile { position: relative; }
-.tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), hsl(0 0% 100% / 0.06), transparent 45%);
-  opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
-}
-.tile[data-spot]::after { opacity: 1; }
-
-/* Botao magnetico: o PointerFx escreve --tx/--ty; a volta ao lugar e suave. */
+/* Magnetic button */
 [data-magnetic] {
   transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
   transition-property: color, background-color, border-color, opacity, transform;
@@ -526,83 +492,14 @@ html.intro #hero { --intro-delay: 1500ms; }
   transition-timing-function: var(--ease-out);
 }
 
-/* Botao redondo do menu: cresce quando a pessoa sai do topo. */
+/* Menu button */
 .menu-button {
   transition-property: scale, visibility, background-color, color, transform;
   transition-duration: 450ms, 450ms, 250ms, 250ms, 450ms;
   transition-timing-function: var(--ease-out);
 }
 
-/* Cena 3D: perspectiva no pai, inclinacao no filho (--rx/--ry vem do cursor). */
-.scene { perspective: 1400px; }
-.tilt {
-  transform-style: preserve-3d;
-  transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* Camada em profundidade (--z em px). */
-.layer { transform: translateZ(calc(var(--z, 0) * 1px)); }
-
-/* Linha de conexao entre camadas, com um pulso descendo (a "requisicao"). */
-.spine {
-  position: relative;
-  display: block;
-  width: 1px;
-  height: 1.25rem;
-  margin: 0 auto;
-  background: linear-gradient(to bottom, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.14));
-}
-.spine::after {
-  content: '';
-  position: absolute;
-  left: -2px;
-  top: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 9999px;
-  background: var(--signal);
-  opacity: 0;
-  animation: spine-pulse 2.6s ease-in-out infinite var(--sd, 0s);
-}
-@keyframes spine-pulse {
-  0% { transform: translateY(-2px); opacity: 0; }
-  20% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translateY(1.25rem); opacity: 0; }
-}
-
-/* Trilho vertical que se preenche com o scroll (--p do useScrollProgress). */
-.rail { position: relative; }
-.rail::before,
-.rail::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-}
-.rail::before { background: hsl(0 0% 100% / 0.1); }
-.rail::after {
-  background: var(--signal);
-  transform-origin: top;
-  transform: scaleY(clamp(0, calc((var(--p, 0.5) - 0.15) * 1.6), 1));
-}
-
-/* Profundidade dos screenshots (parallax por scroll, --p). */
-.depth {
-  transform: translate3d(calc((0.5 - var(--p, 0.5)) * var(--dx, 0) * 1px), calc((0.5 - var(--p, 0.5)) * var(--dy, 0) * 1px), 0)
-    rotateY(calc((0.5 - var(--p, 0.5)) * var(--ry, 0) * 1deg));
-  will-change: transform;
-}
-
-/* Mobile e toque: sem inclinacao nem profundidade; a hierarquia continua pela ordem e pelas linhas. */
-@media (max-width: 1023px), (hover: none) {
-  .tilt, .layer, .depth { transform: none !important; }
-  .scene { perspective: none; }
-}
-
-/* Reduzir movimento: tudo aparece direto e nada se move. */
+/* prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
@@ -613,17 +510,13 @@ html.intro #hero { --intro-delay: 1500ms; }
   .js [data-reveal], .js [data-reveal] .word-inner, .js [data-reveal] img { opacity: 1; transform: none; }
   .js [data-reveal="clip"] img { clip-path: none; }
   .js #hero [data-reveal], .js #hero [data-reveal] .word-inner, .js #hero [data-reveal] img { animation: none; }
-  .name-track { animation: none; }
-  .name-track + .name-track { display: none; }
-  .scroll-gallery-row { transform: translate3d(-14vw, 0, 0) !important; }
+  .greeting-track { animation: none; }
   [data-magnetic] { transform: none; }
-  .tilt, .layer, .depth { transform: none !important; }
-  .spine::after { animation: none; opacity: 0.8; }
-  .rail::after { transform: none; }
+  body, a, button, [role="button"] { cursor: auto !important; }
+  .custom-cursor { display: none !important; }
 }
 
-/* Modo leve (sem aceleracao de hardware, definido em src/lib/perf.ts): mesmas regras de reduzir
- * movimento, mais o fim das sombras e dos desfoques, que sao caros quando a CPU desenha tudo. */
+/* Lite mode */
 :root[data-perf="lite"] {
   --shadow-card: none;
   --shadow-elevated: none;
@@ -645,16 +538,11 @@ html.intro #hero { --intro-delay: 1500ms; }
 :root[data-perf="lite"] #hero [data-reveal] .word-inner,
 :root[data-perf="lite"] #hero [data-reveal] img { animation: none; }
 :root[data-perf="lite"] .intro-curtain { display: none !important; }
-:root[data-perf="lite"] .name-track { animation: none; }
-:root[data-perf="lite"] .name-track + .name-track { display: none; }
-:root[data-perf="lite"] .scroll-gallery-row { transform: translate3d(-14vw, 0, 0) !important; will-change: auto; }
+:root[data-perf="lite"] .greeting-track { animation: none; }
 :root[data-perf="lite"] .side-panel, :root[data-perf="lite"] .panel-link { opacity: 1; }
-:root[data-perf="lite"] .tile::after { display: none; }
 :root[data-perf="lite"] [data-magnetic] { transform: none; }
-:root[data-perf="lite"] .tilt,
-:root[data-perf="lite"] .layer,
-:root[data-perf="lite"] .depth { transform: none !important; will-change: auto; }
-:root[data-perf="lite"] .scene { perspective: none; }
-:root[data-perf="lite"] .spine::after { animation: none; opacity: 0.8; }
-:root[data-perf="lite"] .rail::after { transform: none; }
 :root[data-perf="lite"] .animate-pulse { animation: none; }
+:root[data-perf="lite"] body,
+:root[data-perf="lite"] a,
+:root[data-perf="lite"] button { cursor: auto !important; }
+:root[data-perf="lite"] .custom-cursor { display: none !important; }

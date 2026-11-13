@@ -42,20 +42,8 @@ if (/\/src\//.test(html)) {
 const required = [
   '<h1',
   'Matheus',
-  'id="curriculos"',
-  'href="/cv-matheus-ansel-desenvolvedor.pdf"',
-  'href="/cv-matheus-ansel-analista-sistemas.pdf"',
-  'href="/cv-matheus-ansel-analista-dados.pdf"',
-  'href="/cv-matheus-ansel-suporte-ti.pdf"',
   'id="projects"',
-  'id="project-oficina"',
-  'id="project-itsm"',
-  'id="security"',
-  'id="quality"',
-  'id="about"',
-  'id="experience"',
   'id="contact"',
-  'Sessão e acesso no ITSM',
 ];
 const missing = required.filter((s) => !html.includes(s));
 if (missing.length) {
