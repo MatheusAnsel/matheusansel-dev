@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-13T06:53:57.427Z",
+  "generatedAt": "2026-11-13T19:49:01.481Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -320,7 +320,7 @@
       {
         "repo": "MatheusAnsel/brasil-econ-dashboard",
         "title": "brasil-econ-dashboard",
-        "pitch": "Dados reais do Banco Central: ETL agendado e idempotente, API com cache em Redis e OpenAPI, análise de Selic, inflação e juro real. 87 testes contra PostgreSQL e Redis reais.",
+        "pitch": "Dados reais do Banco Central: ETL agendado e idempotente, API com cache em Redis e OpenAPI, análise de Selic, inflação e juro real. 96 testes contra PostgreSQL e Redis reais.",
         "stack": [
           "Node.js",
           "TypeScript",
@@ -337,6 +337,6 @@
         }
       }
     ],
-    "readme": "c7f8f8d"
+    "readme": "4fa788c"
   }
 }
