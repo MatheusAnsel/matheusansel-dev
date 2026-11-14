@@ -20,7 +20,7 @@ export interface MeProject {
 
 /** Numero de testes que o ponto "Testes" do projeto declara. Sem numero no texto, nada. */
 export function testsOf(p: Project): MeProject['testes'] {
-  if (p.id === 'syre') return { total: qualityStats.total, aproximado: false };
+  if (p.id === 'syre') return { total: qualityStats.syreTotal, aproximado: false };
   const text = p.points.find((pt) => pt.tag === 'Testes')?.text;
   if (!text) return undefined;
   // "280 testes: 255 ... e 25 ..." -> o total vem antes dos dois-pontos.

@@ -108,7 +108,7 @@ export const certificationsEn: Certification[] = [
   { title: 'Programming Fundamentals with C# and .NET', issuer: 'Udemy', year: '2026' },
 ];
 
-/** Prova do topo em ingles. `{tests}` e trocado pelo numero sincronizado do Syre. */
+/** Prova do topo em ingles. `{tests}` e trocado pelo total somado dos projetos. */
 export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> & {
   ctaLabels: Record<keyof typeof heroContent.ctas, string>;
 } => ({
@@ -121,7 +121,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
   },
   proof: [
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
-    { label: 'Tests', text: `${tests} automated tests in Syre, with CI`, href: '#quality' },
+    { label: 'Tests', text: `~${tests} automated tests across projects, with CI`, href: '#quality' },
     { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#security' },
     { label: 'Clients', text: 'Websites and systems built for an auto repair shop, a mobile tire service and a content creator', href: '#projects' },
   ],
@@ -226,7 +226,7 @@ export const uiTextEn: typeof uiText = {
   projectOf: (n, total) => `Project ${n} of ${total}`,
   usedIn: 'Used in',
   heroProof: 'Summary of what I deliver',
-  qualityHeadline: 'automated tests in Syre',
+  qualityHeadline: 'automated tests across projects',
   navMain: 'Main',
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
@@ -578,7 +578,7 @@ export const securityStagesEn: SecurityStage[] = [
   },
 ];
 
-export const qualityPartsEn = ['back-end tests, against a real PostgreSQL', 'front-end tests, with Testing Library'];
+export const qualityPartsEn = ['in Syre (Vitest + Supertest + RTL)', 'in ITSM (Jest, Supertest, RTL & Playwright)', 'in brasil-econ-dashboard (Vitest against real PostgreSQL & Redis)'];
 export const qualitySourceEn = "Syre, according to the repository's README";
 
 export const qualityToolsEn: QualityTool[] = [

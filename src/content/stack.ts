@@ -144,13 +144,25 @@ export const securityStages: SecurityStage[] = [
 
 // Numeros do README do Syre (sincronizados); se faltarem, valem os ultimos conferidos a mao.
 const t = syncedTests ?? { total: 280, backend: 255, frontend: 25 };
+
+// Total somado de todos os projetos (mesmo calculo do SVG do GitHub README).
+// Syre: sincronizado; ITSM: ~306 (190+ unit + ~80 front + 27 integracao + 9 e2e);
+// brasil-econ-dashboard: 96. Arredondado (~) porque ITSM e aproximado.
+const itsmApprox = 306;
+const brasilEcon = 96;
+const allProjectsTotal = t.total + itsmApprox + brasilEcon;
+
 export const qualityStats = {
-  total: t.total,
+  /** Total somado nos projetos (Syre + ITSM + brasil-econ-dashboard). */
+  total: allProjectsTotal,
+  /** Numero do Syre isolado, usado nos pontos do projeto. */
+  syreTotal: t.total,
   parts: [
-    { value: t.backend, label: 'testes de back-end, contra PostgreSQL real' },
-    { value: t.frontend, label: 'testes de front-end, com Testing Library' },
+    { value: t.total, label: 'no Syre (Vitest + Supertest + RTL)' },
+    { value: itsmApprox, label: 'no ITSM (Jest, Supertest, RTL e Playwright)' },
+    { value: brasilEcon, label: 'no brasil-econ-dashboard (Vitest contra PostgreSQL e Redis reais)' },
   ],
-  source: 'Syre, conforme o README do repositório',
+  source: 'somados nos projetos, conforme o README de cada repositório',
 };
 
 export interface QualityTool {

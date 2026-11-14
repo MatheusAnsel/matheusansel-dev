@@ -15,7 +15,7 @@ export const heroContent = {
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [
     { label: 'Em produção', text: 'Sistema de gestão em uso numa oficina mecânica real, com mais de 20 veículos cadastrados', href: '#project-oficina' },
-    { label: 'Testes', text: `${qualityStats.total} testes automatizados no Syre, com CI`, href: '#quality' },
+    { label: 'Testes', text: `~${qualityStats.total} testes automatizados nos projetos, com CI`, href: '#quality' },
     { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#security' },
     { label: 'Clientes', text: 'Sites e sistemas feitos para uma oficina, uma borracharia móvel e um criador de conteúdo', href: '#projects' },
   ],
@@ -78,7 +78,7 @@ export const securityContent = {
 
 export const qualityContent = {
   title: 'Testes',
-  description: 'Os números abaixo vêm dos READMEs dos repositórios.',
+  description: 'Número total somado nos projetos, conforme o README de cada repositório.',
   ciLabel: 'Pipeline de CI',
 };
 
@@ -133,7 +133,7 @@ export const uiText = {
   projectOf: (n: number, total: number) => `Projeto ${n} de ${total}`,
   usedIn: 'Usado em',
   heroProof: 'Resumo do que entrego',
-  qualityHeadline: 'testes automatizados no Syre',
+  qualityHeadline: 'testes automatizados nos projetos',
   navMain: 'Principal',
   openMenu: 'Abrir menu',
   closeMenu: 'Fechar menu',
