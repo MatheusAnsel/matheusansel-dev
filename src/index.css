@@ -216,7 +216,8 @@
   animation: hero-in var(--dur-slow) var(--ease-out) both calc(var(--intro-delay, 0ms) + var(--d, 0ms));
 }
 .js #hero [data-reveal="mask"],
-.js #hero [data-reveal="clip"] { animation: none; }
+.js #hero [data-reveal="clip"],
+.js #hero .hero-photo[data-reveal] { animation: none; }
 .js #hero [data-reveal="mask"] .word-inner {
   transform: none;
   transition: none;
@@ -278,6 +279,8 @@ html.intro .intro-curtain::after {
 }
 .intro-curtain-word:last-child { animation: curtain-last 300ms var(--ease-out) calc(var(--w) * 190ms + 80ms) both; }
 html.intro #hero { --intro-delay: 1500ms; }
+/* A foto do hero renderiza sob a cortina (z-index 100) para nao atrasar o LCP. */
+html.intro #hero .hero-photo { --intro-delay: 0ms; }
 @keyframes curtain-up { to { transform: translate3d(0, calc(-100% - 17vh), 0); visibility: hidden; } }
 @keyframes curtain-word { 0% { opacity: 0; } 1%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes curtain-last { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; } }
