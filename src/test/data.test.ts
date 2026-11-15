@@ -169,9 +169,10 @@ describe('coerencia com LinkedIn e GitHub', () => {
 
   it('o numero de testes do Syre e coerente (back-end + front-end = total) em todo o site', () => {
     expect(qualityStats.parts.reduce((s, p) => s + p.value, 0)).toBe(qualityStats.total);
-    const t = String(qualityStats.total);
-    expect(projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(t))).toBe(true);
-    expect(heroContent.proof.some((x) => x.text.includes(t))).toBe(true);
+    const syre = String(qualityStats.syreTotal);
+    expect(projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(syre))).toBe(true);
+    const global = String(qualityStats.total);
+    expect(heroContent.proof.some((x) => x.text.includes(global))).toBe(true);
   });
 
   it('o cargo do hero e o mesmo do perfil do GitHub', () => {

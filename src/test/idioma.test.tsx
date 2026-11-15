@@ -69,10 +69,12 @@ describe('conteudo em ingles', () => {
   });
 
   it('o numero de testes do Syre e o mesmo nos dois idiomas', () => {
-    const t = String(en.qualityStats.total);
     expect(en.qualityStats.total).toBe(pt.qualityStats.total);
-    expect(en.projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(t))).toBe(true);
-    expect(en.heroContent.proof.some((x) => x.text.includes(t))).toBe(true);
+    expect(en.qualityStats.syreTotal).toBe(pt.qualityStats.syreTotal);
+    const syre = String(en.qualityStats.syreTotal);
+    expect(en.projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(syre))).toBe(true);
+    const global = String(en.qualityStats.total);
+    expect(en.heroContent.proof.some((x) => x.text.includes(global))).toBe(true);
   });
 });
 
