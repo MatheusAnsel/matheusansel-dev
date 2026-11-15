@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/.well-known/*",
+    "/assets/*",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/me.json",
+    "/favicon.ico"
+  ]
+}
