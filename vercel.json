@@ -3,7 +3,7 @@
     {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "matheusansel-dev.vercel.app" }],
-      "destination": "https://matheusansel.pages.dev/:path*",
+      "destination": "https://matheusansel.com/:path*",
       "permanent": true
     }
   ]

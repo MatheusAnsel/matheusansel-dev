@@ -5,7 +5,7 @@ describe('me.json', () => {
   const me = buildMe();
   it('traz identidade e links do site', () => {
     expect(me.cargo).toBe('Desenvolvedor Backend e Full Stack');
-    expect(me.links.portfolio).toBe('https://matheusansel.pages.dev');
+    expect(me.links.portfolio).toBe('https://matheusansel.com');
     expect(me.emProducao).toMatch(/oficina/);
   });
   it('conta os testes que o site declara', () => {
