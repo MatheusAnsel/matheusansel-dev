@@ -1,0 +1,23 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Matheus Ansel — Portfólio",
+    "identifier": "matheusansel.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:ai:matheusansel.com:knowledge:llms-txt",
+      "displayName": "llms.txt",
+      "description": "Resumo do portfólio para modelos de linguagem: projetos, links, currículos e seções do site.",
+      "type": "application/llms+txt",
+      "url": "https://matheusansel.com/llms.txt"
+    },
+    {
+      "identifier": "urn:ai:matheusansel.com:knowledge:me-json",
+      "displayName": "me.json",
+      "description": "Dados estruturados do portfólio em JSON: projetos com stack, testes, repositórios e demos.",
+      "type": "application/json",
+      "url": "https://matheusansel.com/me.json"
+    }
+  ]
+}

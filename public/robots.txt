@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://matheusansel.com/sitemap.xml
+AI-Catalog: https://matheusansel.com/.well-known/ai-catalog.json
