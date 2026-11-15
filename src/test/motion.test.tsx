@@ -71,7 +71,7 @@ describe('foto, contadores e vitrine', () => {
     const html = renderHome();
     expect((html.match(/data-preview="/g) ?? []).length).toBeGreaterThanOrEqual(5);
     const oficina = html.slice(html.indexOf('id="project-oficina"'));
-    expect(oficina.slice(0, oficina.indexOf('</article>'))).toContain('/hero/oficina-gestao.png');
+    expect(oficina.slice(0, oficina.indexOf('</article>'))).toContain('/hero/oficina-gestao.webp');
   });
 
   it('menu lateral fica fora da leitura enquanto fechado', async () => {

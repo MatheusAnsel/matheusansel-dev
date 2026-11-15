@@ -20,13 +20,13 @@
       "readme": "4463399",
       "shots": [
         {
-          "src": "/synced/oficina-1-073c99e5.png",
+          "src": "/synced/oficina-1-073c99e5.webp",
           "alt": "Página inicial do site da oficina com o botão de orçamento pelo WhatsApp",
           "width": 1440,
           "height": 900
         },
         {
-          "src": "/synced/oficina-2-0e7109b6.png",
+          "src": "/synced/oficina-2-0e7109b6.webp",
           "alt": "Seção de serviços: o cliente escolhe o problema e o WhatsApp abre com o serviço indicado",
           "width": 1152,
           "height": 876
@@ -58,13 +58,13 @@
       "readme": "d19ef54",
       "shots": [
         {
-          "src": "/synced/syre-1-c1ecf714.png",
+          "src": "/synced/syre-1-c1ecf714.webp",
           "alt": "Dashboard com KPIs, vendas dos últimos 6 meses e produtos mais vendidos",
           "width": 1440,
           "height": 900
         },
         {
-          "src": "/synced/syre-2-45a86ac0.png",
+          "src": "/synced/syre-2-45a86ac0.webp",
           "alt": "Contas a receber com filtros por status e recebimento parcial",
           "width": 1440,
           "height": 900
@@ -84,13 +84,13 @@
       "readme": "719951f",
       "shots": [
         {
-          "src": "/synced/jotajogadbd-1-cff40f00.png",
+          "src": "/synced/jotajogadbd-1-cff40f00.webp",
           "alt": "Seção inicial com título, chamadas para a live e para o Discord",
           "width": 1440,
           "height": 900
         },
         {
-          "src": "/synced/jotajogadbd-2-49243220.png",
+          "src": "/synced/jotajogadbd-2-49243220.webp",
           "alt": "Seção de reações do streamer",
           "width": 1440,
           "height": 900
@@ -116,13 +116,13 @@
       "demo": "https://itsm-demo-six.vercel.app/",
       "shots": [
         {
-          "src": "/synced/itsm-1-4d1ba15f.png",
+          "src": "/synced/itsm-1-4d1ba15f.webp",
           "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel",
           "width": 1440,
           "height": 900
         },
         {
-          "src": "/synced/itsm-2-57cbd28b.png",
+          "src": "/synced/itsm-2-57cbd28b.webp",
           "alt": "Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados",
           "width": 1440,
           "height": 900
@@ -143,13 +143,13 @@
       "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
       "shots": [
         {
-          "src": "/synced/brasil-econ-1-3ec5f06e.jpg",
+          "src": "/synced/brasil-econ-1-3ec5f06e.webp",
           "alt": "Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses",
           "width": 1568,
           "height": 698
         },
         {
-          "src": "/synced/brasil-econ-2-cceeac63.jpg",
+          "src": "/synced/brasil-econ-2-cceeac63.webp",
           "alt": "Juro real e o início do gráfico de dólar e Selic",
           "width": 1568,
           "height": 698
@@ -170,13 +170,13 @@
       "demo": "https://borrachariasilva.vercel.app/",
       "shots": [
         {
-          "src": "/synced/silva-pneus-1-3a3a6c03.jpg",
+          "src": "/synced/silva-pneus-1-3a3a6c03.webp",
           "alt": "Topo do site no desktop",
           "width": 1440,
           "height": 860
         },
         {
-          "src": "/synced/silva-pneus-2-a01d5ded.jpg",
+          "src": "/synced/silva-pneus-2-a01d5ded.webp",
           "alt": "Captura de tela de Silva Pneus - Site da borracharia móvel: Site no celular",
           "width": 390,
           "height": 844
@@ -198,13 +198,13 @@
       "readme": "14207a8",
       "shots": [
         {
-          "src": "/synced/ecanbuy-1-b6a48cab.png",
+          "src": "/synced/ecanbuy-1-b6a48cab.webp",
           "alt": "Página inicial com banner e chamada para a coleção",
           "width": 1440,
           "height": 900
         },
         {
-          "src": "/synced/ecanbuy-2-6546ff79.png",
+          "src": "/synced/ecanbuy-2-6546ff79.webp",
           "alt": "Catálogo com filtros por categoria e ordenação",
           "width": 1440,
           "height": 900
@@ -244,13 +244,13 @@
       "createdAt": "2026-10-21T23:30:00Z",
       "shots": [
         {
-          "src": "/synced/agendamento-api-1-e559cd21.png",
+          "src": "/synced/agendamento-api-1-e559cd21.webp",
           "alt": "Captura de tela de Agendamento API: Escolha do serviço",
           "width": 720,
           "height": 900
         },
         {
-          "src": "/synced/agendamento-api-2-a5f851ab.png",
+          "src": "/synced/agendamento-api-2-a5f851ab.webp",
           "alt": "Profissional, dia, horário e dados",
           "width": 720,
           "height": 1871
@@ -274,7 +274,7 @@
         ],
         "demo": "https://parada799.vercel.app/",
         "cover": {
-          "src": "/synced/perfil-oficina-1-16df6c5f.jpg",
+          "src": "/synced/perfil-oficina-1-16df6c5f.webp",
           "alt": "Site da oficina com o botão de orçamento pelo WhatsApp",
           "width": 800,
           "height": 500
@@ -292,7 +292,7 @@
         ],
         "demo": "https://syre-six.vercel.app/",
         "cover": {
-          "src": "/synced/perfil-syre-1-e36531da.jpg",
+          "src": "/synced/perfil-syre-1-e36531da.webp",
           "alt": "Dashboard do Syre com vendas dos últimos 6 meses",
           "width": 800,
           "height": 500
@@ -311,7 +311,7 @@
         ],
         "demo": "https://itsm-demo-six.vercel.app/",
         "cover": {
-          "src": "/synced/perfil-itsm-1-580d9b36.jpg",
+          "src": "/synced/perfil-itsm-1-580d9b36.webp",
           "alt": "Painel gerencial do ITSM com SLA e volume de chamados",
           "width": 800,
           "height": 500
@@ -330,7 +330,7 @@
         ],
         "demo": "https://brasil-econ-dashboard-apps.vercel.app/",
         "cover": {
-          "src": "/synced/perfil-brasil-econ-1-af733a4a.jpg",
+          "src": "/synced/perfil-brasil-econ-1-af733a4a.webp",
           "alt": "Dashboard com Selic, IPCA e juro real",
           "width": 800,
           "height": 500
