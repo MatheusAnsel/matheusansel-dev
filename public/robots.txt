@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /about/
 
 Sitemap: https://matheusansel.com/sitemap.xml

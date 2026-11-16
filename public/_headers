@@ -17,6 +17,7 @@
   Cache-Control: public, max-age=31536000, immutable
 /about/*
   Cache-Control: public, max-age=31536000, immutable
+  X-Robots-Tag: noindex, noimageindex
 
 # Resumo do portfolio lido pelo README do perfil no GitHub.
 /me.json
