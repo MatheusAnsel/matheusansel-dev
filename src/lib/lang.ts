@@ -19,13 +19,13 @@ let current: Lang = readStored();
 const meta = {
   pt: {
     htmlLang: 'pt-BR',
-    title: 'Matheus Ansel | Desenvolvedor Backend e Full Stack',
+    title: 'Matheus Ansel',
     description:
       'Portfólio de Matheus Ansel, desenvolvedor backend e full stack com Node.js, React, Next.js, TypeScript e PostgreSQL. Projetos, trajetória e contato.',
   },
   en: {
     htmlLang: 'en',
-    title: 'Matheus Ansel | Backend and Full Stack Developer',
+    title: 'Matheus Ansel',
     description:
       'Portfolio of Matheus Ansel, backend and full stack developer working with Node.js, React, Next.js, TypeScript and PostgreSQL. Projects, background and contact.',
   },
