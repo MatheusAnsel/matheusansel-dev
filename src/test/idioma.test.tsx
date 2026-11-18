@@ -20,7 +20,7 @@ describe('botao de idioma (PT/EN)', () => {
     expect(currentLang()).toBe('en');
     expect(localStorage.getItem('lang')).toBe('en');
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toMatch(/Backend and Full Stack Developer/);
+    expect(document.title).toBe('Matheus Ansel');
     expect(screen.getByRole('link', { name: /Explore projects/ })).toHaveAttribute('href', '#projects');
     expect(screen.getByText('Backend and Full Stack Developer')).toBeInTheDocument();
     expect(toggle()).toHaveAccessibleName('Switch the site to Portuguese');
