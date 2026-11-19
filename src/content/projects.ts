@@ -16,7 +16,7 @@ import { syncSources } from './sync';
 import type { DiscoveredProject, SyncedShot } from '@/lib/readmeSync';
 import { discovered } from './synced';
 
-// Fonte: README de cada repositorio (e, para a Barbearia, que e privada, o LinkedIn).
+// Fonte: README de cada repositorio (a Barbearia e privada: README do repo barbearia-entrega).
 // A ORDEM, o titulo, a descricao e as tecnologias seguem a tabela "Projetos em destaque" do README
 // do perfil do GitHub (sincronizada); os projetos fora dela vem depois, na ordem desta lista.
 
@@ -283,27 +283,29 @@ const baseProjects: Project[] = [
   },
   {
     id: 'barbearia',
-    title: 'Plataforma de agendamento para barbearias',
-    kicker: 'Barbearia do Barbio · em desenvolvimento',
+    title: 'Barbearia do Barbio',
+    kicker: 'Site com SEO local · em desenvolvimento',
     status: 'Em desenvolvimento · código não público',
     pitch:
-      'Monorepo com front-end Next.js e API REST em camadas, em desenvolvimento para uma barbearia, ainda sem contrato fechado. O repositório é privado, então aqui está a arquitetura e uma prévia do site.',
+      'Site institucional para uma barbearia em Brás de Pina, na Zona Norte do Rio, feito para ser encontrado no Google por quem está na Penha e na Vila da Penha. Uma página por serviço, com preço e duração, e cada botão "Agendar" abre o Trinks, a agenda que a barbearia já usa, direto no serviço escolhido. Ainda não está no ar: falta fechar domínio, horário e fotos com o dono.',
     layersLabel: 'Arquitetura',
     layers: [
-      { label: 'Frontend', tech: ['Next.js 14', 'App Router', 'TypeScript', 'Tailwind CSS'], note: 'Identidade visual própria e SEO técnico com JSON-LD.' },
-      { label: 'API REST', tech: ['Node.js', 'Express', 'JWT', 'Zod'], note: 'Autenticação JWT, validação de entrada e área /minha-conta.' },
-      { label: 'Camadas', tech: ['Clean Architecture', 'Repository Pattern'], note: 'Regras de negócio separadas da infraestrutura.' },
-      { label: 'Dados', tech: ['Prisma', 'PostgreSQL'] },
-      { label: 'Entrega', tech: ['Docker Compose'], note: 'Ambiente orquestrado com Docker Compose.' },
+      { label: 'Conteúdo', tech: ['src/data/site.ts'], note: 'Endereço, horário, serviços, preços e perguntas frequentes num único arquivo, separado do layout.' },
+      { label: 'Site', tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS'], note: 'Exportação estática: só HTML, CSS e JS, sem servidor e sem banco.' },
+      { label: 'SEO local', tech: ['JSON-LD', 'sitemap.xml'], note: 'BarberShop, Service, FAQPage e BreadcrumbList; título e descrição com o bairro em cada página.' },
+      { label: 'Agendamento', tech: ['Trinks'], note: 'Cada serviço guarda o código do Trinks; o botão abre a agenda já no serviço.' },
+      { label: 'Entrega', tech: ['Cloudflare Pages'], note: 'Preparado para hospedagem gratuita, com o domínio no nome do cliente.' },
     ],
     points: [
-      { tag: 'Produto', text: 'Agendamento encaminhado ao Trinks, que segue como fonte oficial da agenda.' },
-      { tag: 'Infra', text: 'Bug de alias de path do TypeScript que só aparecia no build Docker de produção, diagnosticado e corrigido.' },
+      { tag: 'Produto', text: 'O agendamento continua no Trinks, que a barbearia já usa: o site leva o cliente ao serviço certo sem criar uma segunda agenda.' },
+      { tag: 'Produto', text: 'Uma página por serviço, com preço, duração e link direto para agendar.' },
+      { tag: 'Dados', text: 'O horário só entra nos dados estruturados depois de confirmado com o dono, para o Google não mostrar informação errada.' },
+      { tag: 'Infra', text: 'Site estático sem custo fixo de servidor, com fontes auto-hospedadas.' },
     ],
-    stack: ['Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Docker'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Trinks'],
     shotKind: 'single',
-    shots: [{ src: barbioPreview, alt: 'Prévia do site da Barbearia do Barbio, com tema preto e dourado', width: 1200, height: 585 }],
-    shotsCaption: 'Prévia do site em desenvolvimento. O código não é público.',
+    shots: [{ src: barbioPreview, alt: 'Topo do site da Barbearia do Barbio, com os serviços mais pedidos e os preços', width: 1200, height: 585 }],
+    shotsCaption: 'Captura da versão atual do site, ainda não publicada. O código não é público.',
   },
 ];
 
