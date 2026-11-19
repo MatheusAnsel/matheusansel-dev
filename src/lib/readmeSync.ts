@@ -181,8 +181,9 @@ function tableFindings(md: string): SyncedFinding[] {
 
 export function parseTests(md: string): SyncedTests | undefined {
   const total = md.match(/(\d+)\s+testes\s+no\s+total/i);
-  const be = md.match(/Os\s+(\d+)\s+do\s+(?:backend|back-end)/i);
-  const fe = md.match(/Os\s+(\d+)\s+do\s+(?:frontend|front-end)/i);
+  // "Os 259 do backend" ou "Os 259 testes do backend".
+  const be = md.match(/Os\s+(\d+)\s+(?:testes\s+)?do\s+(?:backend|back-end)/i);
+  const fe = md.match(/Os\s+(\d+)\s+(?:testes\s+)?do\s+(?:frontend|front-end)/i);
   if (!total || !be || !fe) return undefined;
   const t = { total: +total[1], backend: +be[1], frontend: +fe[1] };
   // Coerencia: se a soma nao bate, o README esta ambiguo e nao publicamos o numero.

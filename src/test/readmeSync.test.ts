@@ -77,6 +77,10 @@ describe('contagem de testes', () => {
   it('descarta se a soma nao bate (README ambiguo)', () => {
     expect(parseTests('260 testes no total. Os 231 do backend. Os 17 do frontend.')).toBeUndefined();
   });
+  it('aceita "Os N testes do backend", como esta no README do Syre', () => {
+    const md = '290 testes no total. Os 259 testes do backend (Vitest + Supertest) rodam contra um PostgreSQL real. Os 31 do frontend (Vitest + React Testing Library).';
+    expect(parseTests(md)).toEqual({ total: 290, backend: 259, frontend: 31 });
+  });
   it('sem os tres numeros, nao publica', () => {
     expect(parseTests('248 testes no total.')).toBeUndefined();
   });
