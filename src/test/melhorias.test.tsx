@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
 import { navHrefFor, navLinks, navSectionIds } from '@/content';
-import { Footer } from '@/components/layout/Footer';
 import { Hero } from '@/components/sections/Hero';
 
 afterEach(() => {

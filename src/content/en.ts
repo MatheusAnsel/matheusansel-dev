@@ -21,11 +21,11 @@ import type { QualityTool, SecurityStage } from './stack';
 import type { NavLink } from './navigation';
 
 export const developerInfoEn = {
-  role: 'Backend and Full Stack Developer',
+  role: 'Systems Analyst and Full Stack Developer',
   heroIntro:
     'I build web systems from the database to the interface. One of them is in production at an auto repair shop in Rio, and the public projects have tests, CI and deployment you can check on GitHub.',
   location: 'Rio de Janeiro, RJ, Brazil (open to remote)',
-  availability: 'Available for Back-end, Full Stack or Systems Analyst roles, and for website and system projects.',
+  availability: 'Available for Systems Analyst, Full Stack or Back-end roles, and for website and system projects.',
 };
 
 export const aboutBulletsEn: string[] = [
@@ -236,6 +236,11 @@ export const uiTextEn: typeof uiText = {
   notFound: {
     title: 'Page not found',
     text: 'This address does not exist or has moved. Go back to the portfolio to see the projects.',
+    back: 'Back to home',
+  },
+  error: {
+    title: 'Something went wrong',
+    text: 'An unexpected error stopped the page from loading. Reload to try again.',
     back: 'Back to home',
   },
   language: {

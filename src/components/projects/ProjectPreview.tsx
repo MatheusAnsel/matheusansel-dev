@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { useFinePointer, useReducedMotion } from '@/hooks/useMotionPrefs';
+import { useFinePointer } from '@/hooks/useMotionPrefs';
+import { useLiteMode } from '@/hooks/useLiteMode';
 import type { Shot } from '@/content';
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -13,7 +14,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  */
 export function ProjectPreview({ scope, shots, label }: { scope: RefObject<HTMLElement>; shots: (Shot | undefined)[]; label: string }) {
   const fine = useFinePointer();
-  const reduced = useReducedMotion();
+  const reduced = useLiteMode(); // modo leve: sem aceleracao de hardware
   const box = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);

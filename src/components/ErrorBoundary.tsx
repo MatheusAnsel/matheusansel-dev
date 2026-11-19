@@ -1,6 +1,7 @@
 import { Component, ErrorInfo, ReactNode } from 'react';
-import { Button } from '@/components/ui/button';
 import { AlertCircle } from 'lucide-react';
+import { contentFor } from '@/content/localized';
+import { currentLang } from '@/lib/lang';
 
 interface Props {
   children: ReactNode;
@@ -8,20 +9,17 @@ interface Props {
 
 interface State {
   hasError: boolean;
-  error?: Error;
 }
 
 /**
- * Error Boundary component to catch and handle React errors gracefully
- * Provides a user-friendly error message and recovery option
+ * Se algum componente quebrar, mostra uma mensagem no idioma do site e um link para a Home
+ * (em vez de uma tela em branco).
  */
 export class ErrorBoundary extends Component<Props, State> {
-  public state: State = {
-    hasError: false,
-  };
+  public state: State = { hasError: false };
 
-  public static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+  public static getDerivedStateFromError(): State {
+    return { hasError: true };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -30,42 +28,30 @@ export class ErrorBoundary extends Component<Props, State> {
     }
   }
 
-  private handleReset = () => {
-    this.setState({ hasError: false, error: undefined });
-    window.location.href = '/';
-  };
-
   public render() {
-    if (this.state.hasError) {
-      return (
-        <div className="min-h-screen flex items-center justify-center px-6">
-          <div className="max-w-md text-center space-y-6">
-            <div className="flex justify-center">
-              <div className="p-4 rounded-full bg-destructive/10">
-                <AlertCircle className="size-12 text-destructive" />
-              </div>
-            </div>
-            
-            <div className="space-y-3">
-              <h1 className="text-3xl md:text-4xl font-light tracking-wide">
-                Something went wrong
-              </h1>
-              <p className="text-base text-muted-foreground font-light leading-relaxed">
-                We encountered an unexpected error. Don't worry, your data is safe.
-              </p>
-            </div>
+    if (!this.state.hasError) return this.props.children;
 
-            <Button
-              onClick={this.handleReset}
-              className="w-full md:w-auto px-8 py-6 text-base font-light tracking-wide"
-            >
-              Return to Home
-            </Button>
+    const { error } = contentFor(currentLang()).uiText;
+    return (
+      <div role="alert" className="min-h-screen flex items-center justify-center px-6">
+        <div className="max-w-md text-center space-y-6">
+          <div className="flex justify-center">
+            <div className="p-4 rounded-full bg-destructive/10">
+              <AlertCircle aria-hidden className="size-12 text-destructive" />
+            </div>
           </div>
+          <div className="space-y-3">
+            <h1 className="text-3xl md:text-4xl font-light tracking-wide">{error.title}</h1>
+            <p className="text-base text-muted-foreground leading-relaxed">{error.text}</p>
+          </div>
+          <a
+            href="/"
+            className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
+          >
+            {error.back}
+          </a>
         </div>
-      );
-    }
-
-    return this.props.children;
+      </div>
+    );
   }
 }

@@ -29,14 +29,19 @@ export function Analytics() {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    let visibleMs = 0;
+    // Cada envio leva so o tempo novo desde o anterior: somando os eventos da visita sai o total,
+    // sem contar duas vezes quem sai e volta para a aba.
+    let pendingMs = 0;
     let since = document.visibilityState === 'visible' ? performance.now() : 0;
     const flush = () => {
       if (since) {
-        visibleMs += performance.now() - since;
+        pendingMs += performance.now() - since;
         since = 0;
       }
-      if (visibleMs > 1000) trackOnce(`engagement:${Math.round(visibleMs / 1000)}`, 'engagement_time', { seconds: Math.round(visibleMs / 1000) });
+      if (pendingMs > 1000) {
+        track('engagement_time', { seconds: Math.round(pendingMs / 1000) });
+        pendingMs = 0;
+      }
     };
     const onVisibility = () => {
       if (document.visibilityState === 'hidden') flush();

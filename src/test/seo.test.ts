@@ -57,3 +57,31 @@ describe('higiene do repositorio', () => {
     }
   });
 });
+
+describe('uma fonte so para descricao e cargo', () => {
+  it('a meta description em portugues do lang.ts e a mesma do index.html', async () => {
+    const { applyDocumentLang } = await import('@/lib/lang');
+    const meta = document.createElement('meta');
+    meta.name = 'description';
+    document.head.appendChild(meta);
+    applyDocumentLang('pt');
+    expect(meta.content).toBe(attr(/<meta name="description" content="([^"]*)"/));
+    meta.remove();
+  });
+
+  it('o cargo do JSON-LD e o mesmo do site', async () => {
+    const { developerInfo } = await import('@/content');
+    const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    expect(JSON.parse(raw!).jobTitle).toBe(developerInfo.role);
+  });
+});
+
+describe('cabecalhos de seguranca (public/_headers)', () => {
+  const headers = read('public/_headers');
+  it('tem HSTS, COOP e CSP sem iframe nem object', () => {
+    expect(headers).toMatch(/Strict-Transport-Security: max-age=\d+/);
+    expect(headers).toContain('Cross-Origin-Opener-Policy: same-origin');
+    expect(headers).toContain("frame-ancestors 'none'");
+    expect(headers).toContain("object-src 'none'");
+  });
+});

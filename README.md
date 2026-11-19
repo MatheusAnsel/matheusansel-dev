@@ -8,7 +8,7 @@ Site: https://matheusansel.com
 
 ## Stack
 
-React 18, TypeScript, Vite e Tailwind CSS 4. Testes com Vitest e Testing Library. O 3D usa CSS (`perspective` e `translate3d`) e as animações são CSS com `IntersectionObserver`, sem biblioteca de animação.
+React 18, TypeScript (strict), Vite 8 e Tailwind CSS 4. Testes com Vitest e Testing Library. Sem roteador: o site tem uma página só, e qualquer outro caminho é a página 404 (`src/lib/route.ts`). O 3D usa CSS (`perspective` e `translate3d`) e as animações são CSS com `IntersectionObserver`, sem biblioteca de animação.
 
 ## Movimento
 
@@ -23,9 +23,9 @@ Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`,
 - botões magnéticos (`data-magnetic`, `PointerFx`), preenchimento que sobe no hover (`.fill-hover`) e números que contam até o valor (`CountUp`);
 - fecho em uma folha com o topo arredondado, convite em letras grandes e botão redondo para o WhatsApp.
 
-Com "reduzir movimento" ou no modo leve (sem aceleração de hardware, `?perf=lite` para testar), tudo isso é desligado e o conteúdo aparece direto. Sem JavaScript, o HTML pré-renderizado aparece completo.
+No modo leve (sem aceleração de hardware, `?perf=lite` para testar), tudo isso é desligado (a opção do sistema "reduzir movimento" é ignorada de propósito) e o conteúdo aparece direto. Sem JavaScript, o HTML pré-renderizado aparece completo.
 
-A entrada do topo é só CSS e começa no primeiro desenho da página. O HTML pré-renderizado é hidratado pelo React (`hydrateRoot` em `src/main.tsx`), então o texto aparece sem esperar o JavaScript. Por isso `src/prerender.tsx` precisa manter a mesma estrutura do `App.tsx` (ErrorBoundary, roteador e Suspense).
+A entrada do topo é só CSS e começa no primeiro desenho da página. O HTML pré-renderizado é hidratado pelo React (`hydrateRoot` em `src/main.tsx`), então o texto aparece sem esperar o JavaScript. Por isso `src/prerender.tsx` precisa manter a mesma estrutura do `App.tsx` (ErrorBoundary, Layout e Suspense).
 
 ## Como rodar
 
@@ -44,7 +44,7 @@ npm run dev        # servidor local em http://localhost:8080
 | `npm run preview` | Serve o build localmente |
 | `npm run typecheck` | Verificação de tipos |
 | `npm run lint` | ESLint |
-| `npm test` | Testes (mailto, metadados SEO, integridade dos dados, renderização da Home) |
+| `npm test` | Testes (metadados SEO, cabeçalhos de segurança, página 404, integridade dos dados, renderização da Home) |
 
 ## Versões
 
@@ -57,7 +57,7 @@ npm run dev        # servidor local em http://localhost:8080
 Cada evento é um `CustomEvent` `portfolio:track` no `window` e também é repassado a `window.plausible`,
 `window.umami` e `window.dataLayer` se existirem. Eventos: `cta_click` (qualquer elemento com
 `data-track="<id>"`: hero, projetos, GitHub, LinkedIn, e-mail, CV), `project_view`, `scroll_depth`
-(25, 50, 75 e 100) e `engagement_time`.
+(25, 50, 75 e 100) e `engagement_time` (cada envio leva só os segundos novos desde o anterior; a soma da visita é o tempo total).
 
 ## Sincronização com os READMEs do GitHub
 
@@ -125,7 +125,7 @@ src/
     common/         LayerStack (camadas em 3D), Reveal, Chip, SectionHeading, Analytics
     layout/         Header, Footer, Layout
   hooks/           useGithub (cache de sessão), useScrollProgress, usePointerTilt, useActiveSection
-  lib/              mailto e ícones de tecnologia
+  lib/              medição, idioma, rota (Home ou 404) e ícones de tecnologia
   pages/            Home e NotFound
   test/             testes
 ```
@@ -152,7 +152,9 @@ Configuração do projeto no Cloudflare Pages:
 | Build output directory | `dist` |
 | Node | 22 (lido de `.node-version`) |
 
-`public/_headers` define os cabeçalhos de segurança e o cache dos arquivos de `assets/`. Não há `404.html`, então o Pages entrega o `index.html` em qualquer rota e o React Router mostra a página de "não encontrado".
+`public/_headers` define os cabeçalhos de segurança (CSP, HSTS, COOP) e o cache dos arquivos de `assets/`. No build, `scripts/prerender.ts` troca o `'unsafe-inline'` do `script-src` pelo hash do script inline do `index.html` (e falha se não conseguir) e gera `dist/404.html`, que o Pages entrega com status 404 em qualquer caminho que não existe.
+
+`vercel.json` só redireciona o endereço antigo `matheusansel-dev.vercel.app` para o domínio atual; mantenha enquanto houver links antigos circulando.
 
 Para trocar o endereço oficial (por exemplo, para um domínio próprio), atualize `canonical`, `og:url`, `og:image` e o JSON-LD em `index.html`, `public/sitemap.xml`, `public/robots.txt`, `socials.portfolio` em `src/content/profile.ts` e `LINKS['portfolio']` em `scripts/cv/build_cvs.py` (depois rode o script para regerar os currículos).
 

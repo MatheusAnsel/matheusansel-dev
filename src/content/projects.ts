@@ -330,6 +330,7 @@ export function shotsFor(p: Project, synced: SyncedShot[] = [], cover?: SyncedSh
 }
 
 function applySynced(p: Project): Project {
+  const tests = syncedTests; // copia local: o TypeScript estreita o tipo dentro do map
   const s = synced.projects[p.id] ?? {};
   const source = syncSources.find((x) => x.id === p.id);
   const featured = profileFeatured.find((f) => source && f.repo.toLowerCase() === source.repo.toLowerCase());
@@ -342,8 +343,8 @@ function applySynced(p: Project): Project {
     findings: s.findings?.length ? s.findings : p.findings,
     shots: shotsFor(p, s.shots, featured?.cover),
     points:
-      p.id === 'syre' && syncedTests
-        ? p.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: testsPoint(syncedTests) } : pt))
+      p.id === 'syre' && tests
+        ? p.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: testsPoint(tests) } : pt))
         : p.points,
   };
 }

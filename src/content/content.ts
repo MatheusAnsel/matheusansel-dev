@@ -145,6 +145,11 @@ export const uiText = {
     text: 'O endereço não existe ou foi movido. Volte ao portfólio para ver os projetos.',
     back: 'Voltar ao início',
   },
+  error: {
+    title: 'Algo deu errado',
+    text: 'Um erro inesperado impediu a página de carregar. Recarregue para tentar de novo.',
+    back: 'Voltar ao início',
+  },
   language: {
     /** Rotulo acessivel do botao: diz para onde ele leva. */
     switchTo: 'Mudar o site para inglês',

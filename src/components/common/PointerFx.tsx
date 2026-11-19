@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { useFinePointer, useReducedMotion } from '@/hooks/useMotionPrefs';
+import { useFinePointer } from '@/hooks/useMotionPrefs';
+import { useLiteMode } from '@/hooks/useLiteMode';
 
 // px que o botao magnetico pode andar na direcao do cursor (data-magnetic="strong" anda mais)
 const PULL = 10;
@@ -13,7 +14,7 @@ const PULL_STRONG = 26;
  */
 export function PointerFx() {
   const fine = useFinePointer();
-  const reduced = useReducedMotion();
+  const reduced = useLiteMode(); // modo leve: sem aceleracao de hardware
 
   useEffect(() => {
     if (!fine || reduced) return;

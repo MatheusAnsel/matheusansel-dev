@@ -1,10 +1,10 @@
 # Matheus Ansel
 
-> Desenvolvedor Backend e Full Stack — Node.js, TypeScript, React, PostgreSQL. Portfólio pessoal com projetos de sistemas web, APIs REST e sites para clientes reais. Rio de Janeiro.
+> Analista de Sistemas e Desenvolvedor Full Stack, com especialidade em Back-end — Node.js, TypeScript, React, PostgreSQL. Portfólio pessoal com projetos de sistemas web, APIs REST e sites para clientes reais. Rio de Janeiro.
 
 ## Sobre
 
-Matheus Ansel é desenvolvedor backend e full stack, formado em Análise e Desenvolvimento de Sistemas. Trabalha com Node.js, TypeScript, React e PostgreSQL.
+Matheus Ansel é analista de sistemas e desenvolvedor full stack, com especialidade em back-end, formado em Análise e Desenvolvimento de Sistemas. Trabalha com Node.js, TypeScript, React e PostgreSQL.
 
 - Site: [matheusansel.com](https://matheusansel.com)
 - GitHub: [github.com/MatheusAnsel](https://github.com/MatheusAnsel)

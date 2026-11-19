@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useReducedMotion } from '@/hooks/useMotionPrefs';
+import { useLiteMode } from '@/hooks/useLiteMode';
 
 const DURATION = 1400;
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -12,7 +12,7 @@ const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 export function CountUp({ text, className }: { text: string; className?: string }) {
   const match = /\d{2,}/.exec(text);
   const ref = useRef<HTMLSpanElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useLiteMode(); // modo leve: sem aceleracao de hardware
   const target = match ? Number(match[0]) : 0;
 
   useEffect(() => {
