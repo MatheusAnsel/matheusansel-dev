@@ -11,7 +11,9 @@ const root = resolve(__dirname, '../..');
 
 // Repositorios publicos da conta no GitHub. Se um projeto apontar para outro nome,
 // o link publicado no portfolio quebra (404) para quem visita.
-const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'ITSM', 'brasil-econ-dashboard', 'streamer-landing-page', 'borrachariasilva', 'Ecanbuy', 'ConnectCall'];
+const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'ITSM', 'brasil-econ-dashboard', 'streamer-landing-page', 'Ecanbuy'];
+// Ficaram privados em 18/11/2026: nenhum link do site pode apontar para eles.
+const PRIVATE_REPOS = ['borrachariasilva', 'ConnectCall'];
 
 describe('dados do portfolio', () => {
   it('e-mail e links sociais sao validos', () => {
@@ -80,11 +82,19 @@ describe('dados do portfolio', () => {
     expect(b.status.toLowerCase()).toContain('não público');
   });
 
-  it('o Telecall fica so como cartao discreto, sem demo e sem falar em falhas corrigidas', () => {
+  it('nenhum projeto ou cartao linka repositorio privado (o visitante veria 404)', () => {
+    const links = [...projects.map((p) => p.repo ?? ''), ...moreProjects.map((p) => p.repo)].join(' ').toLowerCase();
+    PRIVATE_REPOS.forEach((r) => expect(links, r).not.toContain(r.toLowerCase()));
+    const silva = projects.find((p) => p.id === 'silva-pneus')!;
+    expect(silva.repo).toBeUndefined();
+    expect(silva.status.toLowerCase()).toContain('não público');
+    expect(silva.shots?.[0].src).toMatch(/^\/shots\//);
+    expect(existsSync(resolve(root, 'public', silva.shots![0].src.replace(/^\//, '')))).toBe(true);
+  });
+
+  it('o Telecall nao aparece no site (repositorio privado) nem em destaque', () => {
     expect(projects.some((p) => p.id === 'telecall')).toBe(false);
-    const t = moreProjects.find((p) => p.id === 'telecall')!;
-    expect(t.demo).toBeUndefined();
-    expect(t.pitch).not.toMatch(/vulnerab|auditoria|falha|injection|idor|corrig/i);
+    expect(moreProjects.some((p) => p.id === 'telecall')).toBe(false);
     const corpus = JSON.stringify({ heroContent, securityStages, securityContent }).toLowerCase();
     expect(corpus).not.toContain('telecall');
   });

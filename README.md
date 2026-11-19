@@ -4,7 +4,7 @@
 
 Portfólio pessoal de Matheus Ansel: projetos como experiências com a arquitetura à mostra, stack como mapa de conexões, camada de segurança, testes, trajetória e contato.
 
-Site: https://matheusansel.pages.dev
+Site: https://matheusansel.com
 
 ## Stack
 
@@ -79,8 +79,10 @@ nada é publicado e o GitHub avisa por e-mail.
 - **Não sincronizado (editorial, em `src/content/projects.ts`):** arquitetura em camadas, pontos de engenharia e
   status. Se o README mudar muito, revise esses textos.
 - **Proteções:** emojis são removidos, HTML não passa, campo inválido ou vazio é descartado e o site usa o valor
-  anterior, e o Telecall nunca recebe demo (a demonstração na AWS saiu do ar). A Barbearia não é sincronizada
-  porque o repositório não é público.
+  anterior. Barbearia e Silva Pneus não são sincronizadas porque os repositórios não são públicos (a captura
+  da Silva Pneus fica em `public/shots/`, que a sincronização não apaga). O Telecall saiu do site quando o
+  repositório ficou privado. Nenhum link do site pode apontar para repositório privado: o teste
+  `nenhum projeto ou cartao linka repositorio privado` falha se isso acontecer.
 - **Rodar na hora:** `npm run sync:projects` (com `GITHUB_TOKEN` para evitar o limite de requisições).
 - **Atualização instantânea (opcional):** para atualizar assim que o README for editado, em cada repositório de
   projeto crie um workflow que envie `repository_dispatch` com `event_type: readme-updated` a este repositório,
@@ -139,7 +141,7 @@ Ao adicionar um projeto com link de repositório, inclua o nome dele em `PUBLIC_
 
 ## Deploy
 
-O site é hospedado no Cloudflare Pages (https://matheusansel.pages.dev), conectado a este repositório pelo GitHub. Cada push na `main` publica em produção e as demais branches geram preview.
+O site é hospedado no Cloudflare Pages, no domínio https://matheusansel.com (antes, matheusansel.pages.dev), conectado a este repositório pelo GitHub. Cada push na `main` publica em produção e as demais branches geram preview.
 
 Configuração do projeto no Cloudflare Pages:
 

@@ -155,8 +155,9 @@ describe('arquivo sincronizado publicado (src/content/projects.synced.json)', ()
     });
   });
 
-  it('o Telecall nao e sincronizado nem descoberto: tem cartao proprio com texto neutro', () => {
+  it('repositorios privados (Telecall, Silva Pneus) nao sao sincronizados nem descobertos', () => {
     expect(syncSources.some((s) => s.repo === 'MatheusAnsel/ConnectCall')).toBe(false);
+    expect(syncSources.some((s) => s.repo === 'MatheusAnsel/borrachariasilva')).toBe(false);
     expect(discovery.ignore).toContain('ConnectCall');
   });
 

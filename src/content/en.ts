@@ -394,7 +394,7 @@ export const projectsEn: Record<string, ProjectEn> = {
   },
   'silva-pneus': {
     kicker: 'Mobile tire service · real client',
-    status: 'Live',
+    status: 'Live · private code',
     pitch:
       'Website for a mobile tire service with three bases in Rio (Parada de Lucas, Padre Miguel and Barra da Tijuca). The owner depended on paid Google ads to be found; the site serves all three Google Business listings, lists the neighborhoods each base covers and shows the real reviews, refreshed every day.',
     layersLabel: 'Architecture',
@@ -455,10 +455,6 @@ export const projectsEn: Record<string, ProjectEn> = {
 
 /** Cartoes de "Outros repositorios" em ingles, pelo id (os descobertos sem traducao ficam em pt). */
 export const moreProjectsEn: Record<string, { pitch: string; status?: string }> = {
-  telecall: {
-    pitch: 'Academic group project in PHP and MySQL: website for a telecom company with user sign-up and login, PDF generation and SMS sending.',
-    status: 'Academic project',
-  },
   'agendamento-api': {
     pitch:
       "Multi-tenant scheduling backend, built to be consumed by several front-end sites (landing pages, company websites, stores) through an HTTP API. Each business owner sets the available dates and times, and the front-end only queries the API to show and create bookings.",

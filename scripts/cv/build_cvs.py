@@ -37,7 +37,7 @@ LINKS = {
     "whatsapp": "https://wa.me/5521986919858",
     "linkedin": "https://www.linkedin.com/in/matheusansel",
     "github": "https://github.com/MatheusAnsel",
-    "portfolio": "https://matheusansel.pages.dev",
+    "portfolio": "https://matheusansel.com",
 }
 
 
@@ -118,7 +118,7 @@ CONTACT_PT = [
     f"WhatsApp: {link(LINKS['whatsapp'], '(21) 98691-9858')} · {link(LINKS['email'], 'contato.matheusansel@gmail.com')}"
     " · Rio de Janeiro, RJ (aberto a remoto e híbrido)",
     f"{link(LINKS['linkedin'], 'linkedin.com/in/matheusansel')} · {link(LINKS['github'], 'github.com/MatheusAnsel')}"
-    f" · Portfólio: {link(LINKS['portfolio'], 'matheusansel.pages.dev')}",
+    f" · Portfólio: {link(LINKS['portfolio'], 'matheusansel.com')}",
 ]
 
 OFICINA_DEMO = demo_code("https://parada799.vercel.app", "Sistema-para-oficina")
@@ -213,8 +213,9 @@ DEV = {
                 ECON_DEMO,
             ]},
             {"head": "Outro projeto", "items": [
-                f"Ecanbuy: loja de dropshipping headless integrada à Shopify Storefront API (Next.js, TypeScript, GraphQL). "
-                f"{site('https://ecanbuy.vercel.app')}",
+                # Sem link de demo: igual ao portfolio, a demo so entra quando a loja ficar pronta.
+                "Ecanbuy (em desenvolvimento): loja de dropshipping headless integrada à Shopify Storefront API "
+                "(Next.js, TypeScript, GraphQL).",
             ]},
         ]),
         ("Formação e idiomas", formacao_e_idiomas()),
@@ -397,7 +398,7 @@ CONTACT_EN = [
     f"{link(LINKS['email'], 'contato.matheusansel@gmail.com')} · WhatsApp: {link(LINKS['whatsapp'], '+55 21 98691-9858')}"
     " · Rio de Janeiro, Brazil (open to remote and hybrid work)",
     f"{link(LINKS['linkedin'], 'linkedin.com/in/matheusansel')} · {link(LINKS['github'], 'github.com/MatheusAnsel')}"
-    f" · Portfolio: {link(LINKS['portfolio'], 'matheusansel.pages.dev')}",
+    f" · Portfolio: {link(LINKS['portfolio'], 'matheusansel.com')}",
 ]
 
 

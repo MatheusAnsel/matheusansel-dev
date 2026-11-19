@@ -10,8 +10,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Imagens com hash no nome (synced, hero, about): cache longo.
+# Imagens com hash no nome (synced, shots, hero, about): cache longo.
 /synced/*
+  Cache-Control: public, max-age=31536000, immutable
+/shots/*
   Cache-Control: public, max-age=31536000, immutable
 /hero/*
   Cache-Control: public, max-age=31536000, immutable
