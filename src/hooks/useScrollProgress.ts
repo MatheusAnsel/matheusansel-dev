@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useReducedMotion } from './useMotionPrefs';
+import { useLiteMode } from './useLiteMode';
 
 /**
  * Escreve em `--p` (0 a 1) o quanto do elemento ja atravessou a viewport:
@@ -9,7 +9,7 @@ import { useReducedMotion } from './useMotionPrefs';
  */
 export function useScrollProgress<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const reduced = useReducedMotion();
+  const reduced = useLiteMode(); // modo leve: sem aceleracao de hardware
 
   useEffect(() => {
     const el = ref.current;

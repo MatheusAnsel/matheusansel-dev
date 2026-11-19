@@ -21,13 +21,13 @@ const meta = {
     htmlLang: 'pt-BR',
     title: 'Matheus Ansel',
     description:
-      'Portfólio de Matheus Ansel, desenvolvedor backend e full stack com Node.js, React, Next.js, TypeScript e PostgreSQL. Projetos, trajetória e contato.',
+      'Matheus Ansel, analista de sistemas e desenvolvedor full stack com especialidade em back-end, no Rio de Janeiro. Node.js, TypeScript, React e PostgreSQL, com sistema em produção para cliente real, testes e CI. Projetos, currículos e contato.',
   },
   en: {
     htmlLang: 'en',
     title: 'Matheus Ansel',
     description:
-      'Portfolio of Matheus Ansel, backend and full stack developer working with Node.js, React, Next.js, TypeScript and PostgreSQL. Projects, background and contact.',
+      'Matheus Ansel, systems analyst and full stack developer specialized in back-end, based in Rio de Janeiro. Node.js, TypeScript, React and PostgreSQL, with a system in production for a real client, tests and CI. Projects, résumés and contact.',
   },
 } as const;
 

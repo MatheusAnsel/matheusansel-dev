@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Reveal } from '@/components/common/Reveal';
 import { useContent } from '@/hooks/useContent';
@@ -15,13 +14,13 @@ const NotFound = () => {
           {notFound.text}
         </p>
       </div>
-      <Link
-        to="/"
+      <a
+        href="/"
         className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
       >
         <ArrowLeft aria-hidden className="size-5 transition-transform group-hover:-translate-x-1" />
         {notFound.back}
-      </Link>
+      </a>
     </Reveal>
   </div>
   );

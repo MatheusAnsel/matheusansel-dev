@@ -1,17 +1,26 @@
 # Cabecalhos do Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/)
+#
+# CSP: o 'unsafe-inline' do script-src abaixo NAO vai para o ar. O `npm run build` (scripts/prerender.ts)
+# troca por 'sha256-...' do script inline do index.html e falha se nao conseguir. O style-src continua com
+# 'unsafe-inline' porque o React usa atributos style (risco baixo: CSS nao executa codigo).
+# HSTS sem includeSubDomains/preload de proposito: nao afeta outros subdominios do dominio.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'self'
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 
 # Arquivos do build com hash no nome: podem ficar em cache por 1 ano.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Imagens com hash no nome (synced, hero, about): cache longo.
+# Imagens com hash no nome (synced, shots, hero, about): cache longo.
 /synced/*
+  Cache-Control: public, max-age=31536000, immutable
+/shots/*
   Cache-Control: public, max-age=31536000, immutable
 /hero/*
   Cache-Control: public, max-age=31536000, immutable

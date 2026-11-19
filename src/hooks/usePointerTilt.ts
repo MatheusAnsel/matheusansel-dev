@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useFinePointer, useReducedMotion } from './useMotionPrefs';
+import { useFinePointer } from './useMotionPrefs';
+import { useLiteMode } from './useLiteMode';
 
 /**
  * Inclina um elemento (via variaveis CSS --rx/--ry) conforme o cursor, sem re-render do React.
@@ -8,7 +9,7 @@ import { useFinePointer, useReducedMotion } from './useMotionPrefs';
  */
 export function usePointerTilt<T extends HTMLElement>(max = 6, scope?: string) {
   const ref = useRef<T>(null);
-  const reduced = useReducedMotion();
+  const reduced = useLiteMode(); // modo leve: sem aceleracao de hardware
   const fine = useFinePointer();
 
   useEffect(() => {

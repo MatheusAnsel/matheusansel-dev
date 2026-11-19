@@ -3,15 +3,13 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
   server: {
-    host: "::",
+    // Sem `host`: o servidor de dev escuta so em localhost e nao fica exposto na rede (Wi-Fi publico).
+    // Para testar no celular na mesma rede, rode `npm run dev -- --host` quando precisar.
     port: 8080,
   },
-  // O chunk do Three.js (fundo 3D) passa de 500 kB sem compressao, mas so e baixado sob demanda
-  // (import dinamico em TechBackdrop), entao o aviso de tamanho nao se aplica a ele.
-  build: { chunkSizeWarningLimit: 600 },
   plugins: [tailwindcss(), react()],
   resolve: {
     alias: {

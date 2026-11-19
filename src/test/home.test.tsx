@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
 import { cvOptions, developerInfo, discovered, navLinks, projects, stackLayers } from '@/content';
@@ -23,7 +22,7 @@ function mockGithub(ok: boolean) {
 
 beforeEach(() => sessionStorage.clear());
 
-const renderHome = () => render(<MemoryRouter><Home /></MemoryRouter>);
+const renderHome = () => render(<Home />);
 
 describe('Home', () => {
   it('renderiza o nome, o cargo, a stack e os CTAs principais', () => {
@@ -127,8 +126,34 @@ describe('Home', () => {
 
 describe('NotFound', () => {
   it('renderiza a pagina 404 com link de volta', () => {
-    render(<MemoryRouter><NotFound /></MemoryRouter>);
+    render(<NotFound />);
     expect(screen.getByText('404')).toBeInTheDocument();
     expect(screen.getAllByRole('link').length).toBeGreaterThan(0);
+  });
+});
+
+describe('pagina 404 e tela de erro', () => {
+  it('so a raiz e a Home; o resto e 404', async () => {
+    const { isHomePath } = await import('@/lib/route');
+    expect(isHomePath('/')).toBe(true);
+    expect(isHomePath('/index.html')).toBe(true);
+    expect(isHomePath('/projetos')).toBe(false);
+    expect(isHomePath('/cv.pdf')).toBe(false);
+  });
+
+  it('a tela de erro fala o idioma do site e leva para a Home', async () => {
+    const { ErrorBoundary } = await import('@/components/ErrorBoundary');
+    const Boom = () => {
+      throw new Error('boom');
+    };
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <ErrorBoundary>
+        <Boom />
+      </ErrorBoundary>,
+    );
+    spy.mockRestore();
+    expect(screen.getByRole('alert')).toHaveTextContent('Algo deu errado');
+    expect(screen.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/');
   });
 });

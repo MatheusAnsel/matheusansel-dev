@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';
 import { Contact } from '@/components/sections/Contact';
@@ -13,7 +12,7 @@ const toggle = () => screen.getByRole('button', { name: /Mudar o site para inglÃ
 
 describe('botao de idioma (PT/EN)', () => {
   it('troca o site para ingles, guarda a escolha e volta para portugues', () => {
-    render(<MemoryRouter><Header /><Hero /></MemoryRouter>);
+    render(<><Header /><Hero /></>);
     expect(screen.getByRole('link', { name: /Explorar projetos/ })).toBeInTheDocument();
 
     fireEvent.click(toggle());
@@ -22,7 +21,7 @@ describe('botao de idioma (PT/EN)', () => {
     expect(document.documentElement.lang).toBe('en');
     expect(document.title).toBe('Matheus Ansel');
     expect(screen.getByRole('link', { name: /Explore projects/ })).toHaveAttribute('href', '#projects');
-    expect(screen.getByText('Backend and Full Stack Developer')).toBeInTheDocument();
+    expect(screen.getByText('Systems Analyst and Full Stack Developer')).toBeInTheDocument();
     expect(toggle()).toHaveAccessibleName('Switch the site to Portuguese');
 
     fireEvent.click(toggle());
@@ -33,7 +32,7 @@ describe('botao de idioma (PT/EN)', () => {
 
   it('a pagina inteira renderiza em ingles com todos os projetos e secoes', () => {
     act(() => setLang('en'));
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
+    const { container } = render(<Home />);
     const en = contentFor('en');
     en.projects.forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument());
     expect(screen.getByRole('heading', { level: 2, name: 'How I build' })).toBeInTheDocument();
@@ -64,7 +63,7 @@ describe('conteudo em ingles', () => {
     ['freelancer', 'senior', 'specialist', 'software architect', 'expert', '99%', '10x', 'enterprise'].forEach((w) =>
       expect(lower, w).not.toContain(w),
     );
-    expect(en.developerInfo.role).toBe('Backend and Full Stack Developer');
+    expect(en.developerInfo.role).toBe('Systems Analyst and Full Stack Developer');
     expect(en.developerInfo.stackLine).toEqual(developerInfo.stackLine);
   });
 

@@ -7,14 +7,14 @@ export const developerInfo = {
   fullName: 'Matheus de Almeida Ansel',
   firstName: 'Matheus',
   lastName: 'Ansel',
-  role: 'Desenvolvedor Backend e Full Stack',
+  role: 'Analista de Sistemas e Desenvolvedor Full Stack',
   stackLine: ['Node.js', 'TypeScript', 'React', 'PostgreSQL'],
   heroIntro:
     'Construo sistemas web do banco de dados à interface. Um deles está em produção numa oficina mecânica do Rio, e os projetos públicos têm testes, CI e deploy que você pode conferir no GitHub.',
   location: 'Rio de Janeiro, RJ, Brasil (aberto a remoto)',
   email: 'contato.matheusansel@gmail.com',
   phone: '+55 (21) 98691-9858',
-  availability: 'Disponível para vagas de Back-end, Full Stack ou Analista de Sistemas, e para projetos de site e sistema.',
+  availability: 'Disponível para vagas de Analista de Sistemas, Full Stack ou Back-end, e para projetos de site e sistema.',
   /** CV padrao (desenvolvedor). Os quatro por tipo de vaga ficam em cvOptions; em ingles, cvOptionsEn. */
   cvUrl: '/cv-matheus-ansel-desenvolvedor.pdf',
   socials: {

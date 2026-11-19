@@ -227,7 +227,7 @@ const baseProjects: Project[] = [
     id: 'silva-pneus',
     title: 'Silva Pneus',
     kicker: 'Borracharia móvel · cliente real',
-    status: 'Publicado',
+    status: 'Publicado · código não público',
     pitch:
       'Site de uma borracharia móvel com três bases no Rio (Parada de Lucas, Padre Miguel e Barra da Tijuca). O dono dependia de anúncios pagos no Google para ser encontrado; o site atende as três fichas do Google Business, lista os bairros de cada base e mostra as avaliações reais, atualizadas todo dia.',
     layersLabel: 'Arquitetura',
@@ -245,9 +245,10 @@ const baseProjects: Project[] = [
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Google Places API'],
     shotKind: 'single',
-    shots: [{ src: '/synced/borrachariasilva-1-3a3a6c03.jpg', alt: 'Topo do site no desktop', width: 1440, height: 860 }],
+    // Repositorio do cliente e privado: sem link de codigo e fora da sincronizacao (sync.ts).
+    // A captura fica em public/shots, que a sincronizacao nao apaga.
+    shots: [{ src: '/shots/silva-pneus-1-3a3a6c03.jpg', alt: 'Topo do site no desktop', width: 1440, height: 860 }],
     shotsCaption: 'Captura real do site publicado.',
-    repo: 'https://github.com/MatheusAnsel/borrachariasilva',
     demo: 'https://borrachariasilva.vercel.app',
   },
   {
@@ -329,6 +330,7 @@ export function shotsFor(p: Project, synced: SyncedShot[] = [], cover?: SyncedSh
 }
 
 function applySynced(p: Project): Project {
+  const tests = syncedTests; // copia local: o TypeScript estreita o tipo dentro do map
   const s = synced.projects[p.id] ?? {};
   const source = syncSources.find((x) => x.id === p.id);
   const featured = profileFeatured.find((f) => source && f.repo.toLowerCase() === source.repo.toLowerCase());
@@ -341,8 +343,8 @@ function applySynced(p: Project): Project {
     findings: s.findings?.length ? s.findings : p.findings,
     shots: shotsFor(p, s.shots, featured?.cover),
     points:
-      p.id === 'syre' && syncedTests
-        ? p.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: testsPoint(syncedTests) } : pt))
+      p.id === 'syre' && tests
+        ? p.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: testsPoint(tests) } : pt))
         : p.points,
   };
 }
@@ -364,19 +366,10 @@ export const syncedAt = synced.generatedAt;
 
 /**
  * Repositorios com cartao simples em "Outros repositorios", com texto escrito aqui em vez do README.
- * Telecall: projeto academico em grupo, apresentado de forma neutra e sem destaque.
+ * Todo cartao daqui linka o repositorio no GitHub, entao so entra repositorio PUBLICO.
+ * (O Telecall/ConnectCall saiu em 19/11/2026: o repositorio ficou privado e o link dava 404.)
  */
-export const staticRepos: DiscoveredProject[] = [
-  {
-    id: 'telecall',
-    repo: 'MatheusAnsel/ConnectCall',
-    title: 'Telecall / ConnectCall',
-    pitch: 'Projeto acadêmico em grupo, em PHP e MySQL: site de uma empresa de telecomunicações com cadastro e login de usuários, geração de PDF e envio de SMS.',
-    status: 'Projeto acadêmico',
-    stack: ['PHP', 'MySQL'],
-    createdAt: '',
-  },
-];
+export const staticRepos: DiscoveredProject[] = [];
 
 /** Cartoes de "Outros repositorios": os descobertos no GitHub e, depois, os de `staticRepos`. */
 export const moreProjects: DiscoveredProject[] = [...discovered, ...staticRepos];

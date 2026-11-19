@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { act, render, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
 import Home from '@/pages/Home';
 import { Contact } from '@/components/sections/Contact';
 import { Hero } from '@/components/sections/Hero';
@@ -59,7 +58,7 @@ describe('topo com a prova na frente', () => {
   it('abre com o projeto em producao e os testes, e os links apontam para secoes que existem', () => {
     expect(heroContent.proof[0].label).toBe('Em produção');
     expect(heroContent.proof.map((x) => x.href)).toContain('#project-oficina');
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
+    const { container } = render(<Home />);
     heroContent.proof.forEach((x) => expect(container.querySelector(x.href), x.href).not.toBeNull());
   });
 });
@@ -68,14 +67,14 @@ describe('projetos em cartoes compactos', () => {
   const compact = projects;
 
   it('todos os projetos trazem a arquitetura recolhida, para a pagina ser lida rapido', () => {
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
+    const { container } = render(<Home />);
     compact.forEach((p) => {
       expect(container.querySelector(`#project-${p.id} details`), p.id).not.toBeNull();
     });
   });
 
   it('o conteudo recolhido continua no HTML (pontos, arquitetura e achados)', () => {
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
+    const { container } = render(<Home />);
     compact.forEach((p) => {
       const art = container.querySelector<HTMLElement>(`#project-${p.id}`)!;
       expect(art.textContent, p.id).toContain(p.points[0].text);
@@ -85,13 +84,13 @@ describe('projetos em cartoes compactos', () => {
   });
 
   it('o detalhe dos cartoes compactos comeca recolhido', () => {
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
+    const { container } = render(<Home />);
     const barbio = container.querySelector<HTMLDetailsElement>('#project-barbearia details')!;
     expect(barbio.open).toBe(false);
   });
 
   it('cada cartao compacto tem as acoes principais a vista, fora do bloco recolhido', () => {
-    const { container } = render(<MemoryRouter><Home /></MemoryRouter>);
+    const { container } = render(<Home />);
     compact.forEach((p) => {
       const art = container.querySelector<HTMLElement>(`#project-${p.id}`)!;
       const outside = [...art.querySelectorAll('a[href]')].filter((a) => !a.closest('details'));

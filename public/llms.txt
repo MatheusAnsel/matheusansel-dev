@@ -1,10 +1,10 @@
 # Matheus Ansel
 
-> Desenvolvedor Backend e Full Stack — Node.js, TypeScript, React, PostgreSQL. Portfólio pessoal com projetos de sistemas web, APIs REST e sites para clientes reais. Rio de Janeiro.
+> Analista de Sistemas e Desenvolvedor Full Stack, com especialidade em Back-end — Node.js, TypeScript, React, PostgreSQL. Portfólio pessoal com projetos de sistemas web, APIs REST e sites para clientes reais. Rio de Janeiro.
 
 ## Sobre
 
-Matheus Ansel é desenvolvedor backend e full stack, formado em Análise e Desenvolvimento de Sistemas. Trabalha com Node.js, TypeScript, React e PostgreSQL.
+Matheus Ansel é analista de sistemas e desenvolvedor full stack, com especialidade em back-end, formado em Análise e Desenvolvimento de Sistemas. Trabalha com Node.js, TypeScript, React e PostgreSQL.
 
 - Site: [matheusansel.com](https://matheusansel.com)
 - GitHub: [github.com/MatheusAnsel](https://github.com/MatheusAnsel)
@@ -21,7 +21,7 @@ Matheus Ansel é desenvolvedor backend e full stack, formado em Análise e Desen
 - [ITSM](https://github.com/MatheusAnsel/ITSM): Service desk e gestão de ativos de TI com SLA, painel gerencial e trilha de auditoria. Next.js, NestJS, Prisma, PostgreSQL, Docker. [Demo](https://itsm-demo-six.vercel.app)
 - [brasil-econ-dashboard](https://github.com/MatheusAnsel/brasil-econ-dashboard): Dashboard de indicadores econômicos do Brasil com ETL do Banco Central. Node.js, PostgreSQL, Redis, Next.js. [Demo](https://brasil-econ-dashboard-apps.vercel.app)
 - [JotaJogaDBD](https://github.com/MatheusAnsel/streamer-landing-page): Site de criador de conteúdo entregue a um streamer de Dead by Daylight. Next.js, TypeScript, Tailwind CSS. [Demo](https://streamer-landing-page-sigma.vercel.app)
-- [Silva Pneus](https://github.com/MatheusAnsel/borrachariasilva): Site de borracharia móvel com avaliações do Google atualizadas diariamente. Next.js, Google Places API, Cloudflare Pages. [Demo](https://borrachariasilva.vercel.app)
+- [Silva Pneus](https://borrachariasilva.vercel.app): Site de borracharia móvel com avaliações do Google atualizadas diariamente. Next.js, Google Places API, Cloudflare Pages. Código do cliente, não público.
 - [EcanBuy](https://matheusansel.com/#projects): Loja de dropshipping headless integrada à Shopify Storefront API. Next.js, React, TypeScript. Em desenvolvimento.
 
 ## Currículos

@@ -27,7 +27,7 @@ export const syncSources: SyncSource[] = [
   { id: 'jotajogadbd', repo: 'MatheusAnsel/streamer-landing-page', demo: 'homepage' },
   { id: 'itsm', repo: 'MatheusAnsel/ITSM', demo: 'homepage' },
   { id: 'brasil-econ', repo: 'MatheusAnsel/brasil-econ-dashboard', demo: 'homepage' },
-  { id: 'silva-pneus', repo: 'MatheusAnsel/borrachariasilva', demo: 'homepage' },
+  // Silva Pneus nao esta aqui: o repositorio (borrachariasilva) e do cliente e ficou privado.
   // Em desenvolvimento: sem demo no portfólio até a loja ficar pronta.
   { id: 'ecanbuy', repo: 'MatheusAnsel/Ecanbuy', demo: 'none' },
 ];
@@ -50,7 +50,7 @@ export const profileSource = { repo: 'MatheusAnsel/MatheusAnsel' };
 export const discovery = {
   owner: 'MatheusAnsel',
   profileRepo: 'MatheusAnsel',
-  // ConnectCall (Telecall) tem cartao proprio em `staticRepos`, com texto neutro, em vez do README.
+  // ConnectCall (Telecall) e privado; fica no ignore para nao voltar sozinho se for reaberto.
   // Exercícios de bootcamp (DIO) ficam fora: ao lado dos sistemas completos, puxam o nível para baixo.
   ignore: ['ConnectCall', 'dio-processo-seletivo-java', 'desafio-banco-terminal'] as string[],
   optOutTopic: 'portfolio-ignore',

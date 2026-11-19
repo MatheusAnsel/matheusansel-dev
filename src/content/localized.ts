@@ -63,6 +63,7 @@ const altFor = <T extends { alt: string }>(s: T): T => ({ ...s, alt: en.altEn[s.
 
 function projectEn(p: Project): Project {
   const t = en.projectsEn[p.id];
+  const tests = syncedTests; // copia local: o TypeScript estreita o tipo dentro do map
   if (!t) return { ...p, shots: p.shots?.map(altFor) };
   return {
     ...p,
@@ -74,8 +75,8 @@ function projectEn(p: Project): Project {
     layers: t.layers ?? p.layers,
     findings: t.findings ?? p.findings,
     points:
-      p.id === 'syre' && syncedTests
-        ? t.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: en.testsPointEn(syncedTests) } : pt))
+      p.id === 'syre' && tests
+        ? t.points.map((pt) => (pt.tag === 'Testes' ? { ...pt, text: en.testsPointEn(tests) } : pt))
         : t.points,
     shots: p.shots?.map((s: Shot) => altFor(s)),
     shotsCaption: t.shotsCaption ?? p.shotsCaption,

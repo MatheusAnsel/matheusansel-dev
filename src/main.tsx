@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
+import { isHomePath } from "./lib/route";
 // Fontes hospedadas no proprio site (so o subconjunto latino, que cobre o portugues): sem
 // requisicao ao Google Fonts, e o texto aparece com a fonte certa mais cedo.
 import "@fontsource/inter/latin-400.css";
@@ -18,10 +19,10 @@ if (initPerfTier() === 'lite') document.documentElement.classList.remove('intro'
 applyDocumentLang();
 
 // No build, o #root ja vem com a Home pre-renderizada: o React hidrata em vez de apagar e redesenhar,
-// e o texto do topo aparece sem esperar o JavaScript (melhor LCP no celular). Em dev ou em outra rota,
-// desenha do zero.
+// e o texto do topo aparece sem esperar o JavaScript (melhor LCP no celular). Em dev ou na pagina 404
+// (dist/404.html, servida com status 404 pelo Cloudflare Pages), desenha do zero.
 const container = document.getElementById("root")!;
-if (container.firstElementChild && window.location.pathname === "/") {
+if (container.firstElementChild && isHomePath(window.location.pathname)) {
   hydrateRoot(container, <App />);
 } else {
   createRoot(container).render(<App />);

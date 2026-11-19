@@ -21,11 +21,11 @@ import type { QualityTool, SecurityStage } from './stack';
 import type { NavLink } from './navigation';
 
 export const developerInfoEn = {
-  role: 'Backend and Full Stack Developer',
+  role: 'Systems Analyst and Full Stack Developer',
   heroIntro:
     'I build web systems from the database to the interface. One of them is in production at an auto repair shop in Rio, and the public projects have tests, CI and deployment you can check on GitHub.',
   location: 'Rio de Janeiro, RJ, Brazil (open to remote)',
-  availability: 'Available for Back-end, Full Stack or Systems Analyst roles, and for website and system projects.',
+  availability: 'Available for Systems Analyst, Full Stack or Back-end roles, and for website and system projects.',
 };
 
 export const aboutBulletsEn: string[] = [
@@ -238,6 +238,11 @@ export const uiTextEn: typeof uiText = {
     text: 'This address does not exist or has moved. Go back to the portfolio to see the projects.',
     back: 'Back to home',
   },
+  error: {
+    title: 'Something went wrong',
+    text: 'An unexpected error stopped the page from loading. Reload to try again.',
+    back: 'Back to home',
+  },
   language: {
     switchTo: 'Switch the site to Portuguese',
     group: 'Site language',
@@ -394,7 +399,7 @@ export const projectsEn: Record<string, ProjectEn> = {
   },
   'silva-pneus': {
     kicker: 'Mobile tire service · real client',
-    status: 'Live',
+    status: 'Live · private code',
     pitch:
       'Website for a mobile tire service with three bases in Rio (Parada de Lucas, Padre Miguel and Barra da Tijuca). The owner depended on paid Google ads to be found; the site serves all three Google Business listings, lists the neighborhoods each base covers and shows the real reviews, refreshed every day.',
     layersLabel: 'Architecture',
@@ -455,10 +460,6 @@ export const projectsEn: Record<string, ProjectEn> = {
 
 /** Cartoes de "Outros repositorios" em ingles, pelo id (os descobertos sem traducao ficam em pt). */
 export const moreProjectsEn: Record<string, { pitch: string; status?: string }> = {
-  telecall: {
-    pitch: 'Academic group project in PHP and MySQL: website for a telecom company with user sign-up and login, PDF generation and SMS sending.',
-    status: 'Academic project',
-  },
   'agendamento-api': {
     pitch:
       "Multi-tenant scheduling backend, built to be consumed by several front-end sites (landing pages, company websites, stores) through an HTTP API. Each business owner sets the available dates and times, and the front-end only queries the API to show and create bookings.",
