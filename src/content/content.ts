@@ -15,7 +15,7 @@ export const heroContent = {
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [
     { label: 'Em produção', text: 'Sistema de gestão em uso numa oficina mecânica real, com mais de 20 veículos cadastrados', href: '#project-oficina' },
-    { label: 'Testes', text: `~${qualityStats.total} testes automatizados nos projetos, com CI`, href: '#quality' },
+    { label: 'Testes', text: `Cerca de ${qualityStats.total} testes automatizados nos projetos, rodando no CI a cada push`, href: '#quality' },
     { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#security' },
     { label: 'Clientes', text: 'Sites e sistemas feitos para uma oficina, uma borracharia móvel e um criador de conteúdo', href: '#projects' },
   ],
@@ -24,7 +24,7 @@ export const heroContent = {
 export const projectsContent = {
   title: 'Projetos',
   description:
-    'Cada projeto traz a arquitetura, a forma como é protegido e como é testado. O código fica no GitHub quando é público.',
+    'Três deles atendem clientes de verdade: uma oficina em Irajá, uma borracharia móvel e um criador de conteúdo. Em cada projeto mostro a arquitetura, como protegi e como testei.',
   indexLabel: 'Ir para o projeto',
   labels: {
     architecture: 'Arquitetura',
@@ -43,23 +43,23 @@ export const projectsContent = {
 export const moreProjectsContent = {
   title: 'Outros repositórios públicos',
   description:
-    'Repositórios novos entram aqui sozinhos, com descrição e links tirados do README.',
+    'Laboratórios e projetos menores, com o código aberto para conferir.',
   demo: 'Ver publicado',
   repo: 'Ver código',
 };
 
 export const stackContent = {
-  title: 'Como construo',
+  title: 'Do banco de dados à tela',
   description:
-    'As tecnologias que uso por camada, a segurança e os testes. Selecione uma tecnologia para ver em quais projetos foi usada.',
+    'O que uso em cada camada, e em qual projeto cada tecnologia foi usada de verdade. Selecione uma para ver.',
   hint: 'Selecione uma tecnologia para ver onde foi usada.',
   usedIn: 'Usado em',
   connectsWith: 'Conecta com',
 };
 
 export const securityContent = {
-  title: 'Segurança na prática',
-  description: 'Onde apliquei cada proteção nos meus projetos.',
+  title: 'Segurança que dá para conferir',
+  description: 'Cada proteção abaixo está no código de um projeto, não só no currículo.',
   othersLabel: 'Nos outros projetos',
   caseStudy: {
     eyebrow: 'Caso real',
@@ -77,14 +77,14 @@ export const securityContent = {
 };
 
 export const qualityContent = {
-  title: 'Testes',
+  title: 'Testes, porque bug em produção custa caro para o cliente',
   description: 'Número total somado nos projetos, conforme o README de cada repositório.',
   ciLabel: 'Pipeline de CI',
 };
 
 export const experienceContent = {
   title: 'Experiência',
-  description: 'Do suporte técnico ao desenvolvimento de sistemas completos.',
+  description: 'Comecei consertando computadores em 2019. Hoje construo os sistemas.',
   detailsTitle: 'Atuação e formação',
   certificationsTitle: 'Certificações e cursos',
 };
@@ -96,7 +96,7 @@ export const aboutContent = {
 export const contactContent = {
   title: 'Contato',
   description:
-    'Aberto a oportunidades como Desenvolvedor Back-end ou Full Stack, Analista de Sistemas, Analista de Dados ou Suporte de TI.',
+    'Procuro vaga de Analista de Sistemas, Desenvolvedor Full Stack ou Back-end, e tenho currículo também para Dados e Suporte de TI. Tem um site ou sistema para fazer? Também atendo.',
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Baixar CV' },

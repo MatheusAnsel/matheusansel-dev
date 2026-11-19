@@ -113,7 +113,7 @@ const baseProjects: Project[] = [
       { tag: 'Segurança', text: 'JWT obrigatório; resposta idêntica para usuário inexistente e senha errada, o que evita enumeração de e-mails.' },
       { tag: 'Segurança', text: 'Refresh token rotativo e perfis de acesso, com limite de tentativas mais restrito no login.' },
       { tag: 'Dados', text: 'Total da venda calculado no servidor, recebimento nunca acima do saldo e CPF/CNPJ validados por dígito verificador.' },
-      { tag: 'Testes', text: '280 testes: 255 no back-end contra PostgreSQL real e 25 no front-end com Testing Library.' },
+      { tag: 'Testes', text: '290 testes: 259 no back-end contra PostgreSQL real e 31 no front-end com Testing Library.' },
       { tag: 'Infra', text: 'Problemas reais de deploy e de testes documentados no README, cada um com a correção aplicada.' },
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'GitHub Actions'],
