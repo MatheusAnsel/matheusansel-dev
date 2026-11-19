@@ -236,7 +236,7 @@
 @keyframes clip-in { from { clip-path: inset(100% 0 0 0); transform: scale(1.15); } }
 
 /* Cortina de abertura: so na primeira visita da sessao (script inline no index.html). Uma folha branca
- * com as tecnologias passando uma a uma e, por fim, o nome; depois sobe com a base curva e revela o
+ * com "Olá" em seis idiomas, um de cada vez, e por fim o nome; depois sobe com a base curva e revela o
  * site. E so CSS, entao sai sozinha mesmo se o JavaScript demorar, e nao bloqueia cliques. */
 .intro-curtain { display: none; }
 html.intro .intro-curtain {
@@ -248,7 +248,7 @@ html.intro .intro-curtain {
   background: #fff;
   color: #000;
   pointer-events: none;
-  animation: curtain-up 1000ms var(--ease-cine) 1150ms forwards;
+  animation: curtain-up 1000ms var(--ease-cine) 1530ms forwards;
 }
 html.intro .intro-curtain::after {
   content: '';
@@ -279,7 +279,7 @@ html.intro .intro-curtain::after {
   background: currentColor;
 }
 .intro-curtain-word:last-child { animation: curtain-last 300ms var(--ease-out) calc(var(--w) * 190ms + 80ms) both; }
-html.intro #hero { --intro-delay: 1100ms; }
+html.intro #hero { --intro-delay: 1480ms; }
 /* A foto do hero renderiza sob a cortina (z-index 100) para nao atrasar o LCP. */
 html.intro #hero .hero-photo { --intro-delay: 0ms; }
 @keyframes curtain-up { to { transform: translate3d(0, calc(-100% - 17vh), 0); visibility: hidden; } }
