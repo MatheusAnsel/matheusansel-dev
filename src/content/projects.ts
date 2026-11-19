@@ -11,10 +11,14 @@ import jotaHero from '@/assets/projects/jotajogadbd-hero.webp';
 import jotaAgenda from '@/assets/projects/jotajogadbd-agenda.webp';
 import ecanbuyHome from '@/assets/projects/ecanbuy-home.webp';
 import ecanbuyProdutos from '@/assets/projects/ecanbuy-produtos.webp';
+import type { StaticImageData } from 'next/image';
 import { profileFeatured, synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
 import type { DiscoveredProject, SyncedShot } from '@/lib/readmeSync';
 import { discovered } from './synced';
+
+// No Next.js a imagem importada vira um objeto ({ src, width, height }); nos testes (Vitest), um texto.
+const url = (img: StaticImageData | string): string => (typeof img === 'string' ? img : img.src);
 
 // Fonte: README de cada repositorio (e, para a Barbearia, que e privada, o LinkedIn).
 // A ORDEM, o titulo, a descricao e as tecnologias seguem a tabela "Projetos em destaque" do README
@@ -86,8 +90,8 @@ const baseProjects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'WhatsApp Cloud API', 'Supabase', 'Vercel'],
     shotKind: 'desktop',
     shots: [
-      { src: oficinaSite, alt: 'Site da oficina com o botão de orçamento pelo WhatsApp', width: 1200, height: 750 },
-      { src: oficinaServicos, alt: 'Seção do site em que o cliente escolhe o que está acontecendo com o carro', width: 1152, height: 876 },
+      { src: url(oficinaSite), alt: 'Site da oficina com o botão de orçamento pelo WhatsApp', width: 1200, height: 750 },
+      { src: url(oficinaServicos), alt: 'Seção do site em que o cliente escolhe o que está acontecendo com o carro', width: 1152, height: 876 },
     ],
     shotsCaption: 'Capturas reais do site publicado.',
     repo: 'https://github.com/MatheusAnsel/Sistema-para-oficina',
@@ -119,8 +123,8 @@ const baseProjects: Project[] = [
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'GitHub Actions'],
     shotKind: 'desktop',
     shots: [
-      { src: syreDashboard, alt: 'Dashboard do Syre com indicadores e gráfico de vendas', width: 1200, height: 750 },
-      { src: syreVendas, alt: 'Listagem de vendas do Syre por status', width: 1200, height: 750 },
+      { src: url(syreDashboard), alt: 'Dashboard do Syre com indicadores e gráfico de vendas', width: 1200, height: 750 },
+      { src: url(syreVendas), alt: 'Listagem de vendas do Syre por status', width: 1200, height: 750 },
     ],
     shotsCaption: 'Capturas reais da aplicação, com dados fictícios de demonstração.',
     repo: 'https://github.com/MatheusAnsel/syre',
@@ -152,8 +156,8 @@ const baseProjects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL', 'Docker'],
     shotKind: 'desktop',
     shots: [
-      { src: itsmPainel, alt: 'Painel gerencial do ITSM com chamados em aberto, cumprimento de SLA e volume diário', width: 1200, height: 750 },
-      { src: itsmChamados, alt: 'Fila de chamados do ITSM com filtros, busca e indicador de SLA', width: 1200, height: 750 },
+      { src: url(itsmPainel), alt: 'Painel gerencial do ITSM com chamados em aberto, cumprimento de SLA e volume diário', width: 1200, height: 750 },
+      { src: url(itsmChamados), alt: 'Fila de chamados do ITSM com filtros, busca e indicador de SLA', width: 1200, height: 750 },
     ],
     shotsCaption: 'Capturas reais da demonstração, com dados fictícios.',
     repo: 'https://github.com/MatheusAnsel/ITSM',
@@ -186,8 +190,8 @@ const baseProjects: Project[] = [
     stack: ['Node.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Next.js'],
     shotKind: 'desktop',
     shots: [
-      { src: econSelic, alt: 'Manchete com a Selic, o IPCA em 12 meses e o juro real atuais, e o gráfico de Selic e IPCA', width: 1200, height: 534 },
-      { src: econJuro, alt: 'Gráfico de juro real e início do gráfico de dólar e Selic', width: 1200, height: 534 },
+      { src: url(econSelic), alt: 'Manchete com a Selic, o IPCA em 12 meses e o juro real atuais, e o gráfico de Selic e IPCA', width: 1200, height: 534 },
+      { src: url(econJuro), alt: 'Gráfico de juro real e início do gráfico de dólar e Selic', width: 1200, height: 534 },
     ],
     shotsCaption: 'Capturas reais da demonstração, com dados do Banco Central.',
     repo: 'https://github.com/MatheusAnsel/brasil-econ-dashboard',
@@ -216,8 +220,8 @@ const baseProjects: Project[] = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     shotKind: 'desktop',
     shots: [
-      { src: jotaHero, alt: 'Início do site JotaJogaDBD, com título em laranja sobre fundo preto, botões Assistir Agora e Entrar no Discord e o streamer à direita', width: 1200, height: 750 },
-      { src: jotaAgenda, alt: 'Seção Agenda de Lives do site JotaJogaDBD, com seis cartões de dias da semana e horário das 18h', width: 1200, height: 750 },
+      { src: url(jotaHero), alt: 'Início do site JotaJogaDBD, com título em laranja sobre fundo preto, botões Assistir Agora e Entrar no Discord e o streamer à direita', width: 1200, height: 750 },
+      { src: url(jotaAgenda), alt: 'Seção Agenda de Lives do site JotaJogaDBD, com seis cartões de dias da semana e horário das 18h', width: 1200, height: 750 },
     ],
     shotsCaption: 'Capturas reais do site publicado.',
     repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
@@ -273,8 +277,8 @@ const baseProjects: Project[] = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Shopify Storefront API'],
     shotKind: 'desktop',
     shots: [
-      { src: ecanbuyHome, alt: 'Página inicial da EcanBuy com chamada Vista o seu ritmo e um tênis ilustrado ao fundo', width: 1200, height: 750 },
-      { src: ecanbuyProdutos, alt: 'Listagem de produtos da EcanBuy com filtros por categoria e cartões com preço', width: 1200, height: 750 },
+      { src: url(ecanbuyHome), alt: 'Página inicial da EcanBuy com chamada Vista o seu ritmo e um tênis ilustrado ao fundo', width: 1200, height: 750 },
+      { src: url(ecanbuyProdutos), alt: 'Listagem de produtos da EcanBuy com filtros por categoria e cartões com preço', width: 1200, height: 750 },
     ],
     shotsCaption: 'Prévia da loja em desenvolvimento, em modo demonstração. O código não é público.',
   },
@@ -299,7 +303,7 @@ const baseProjects: Project[] = [
     ],
     stack: ['Next.js', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Docker'],
     shotKind: 'single',
-    shots: [{ src: barbioPreview, alt: 'Prévia do site da Barbearia do Barbio, com tema preto e dourado', width: 1200, height: 585 }],
+    shots: [{ src: url(barbioPreview), alt: 'Prévia do site da Barbearia do Barbio, com tema preto e dourado', width: 1200, height: 585 }],
     shotsCaption: 'Prévia do site em desenvolvimento. O código não é público.',
   },
 ];

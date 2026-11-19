@@ -40,7 +40,7 @@ describe('topo', () => {
 
 describe('fontes', () => {
   it('nao depende do Google Fonts', () => {
-    const html = readFileSync('index.html', 'utf-8');
+    const html = ['src/app/layout.tsx', 'src/index.css'].map((f) => readFileSync(f, 'utf-8')).join('\n');
     expect(html).not.toMatch(/fonts\.googleapis|fonts\.gstatic/);
   });
 });

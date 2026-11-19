@@ -4,7 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Hero } from '@/components/sections/Hero';
 import { Contact } from '@/components/sections/Contact';
 import { WhatsappFloat } from '@/components/common/WhatsappCta';
-import Home from '@/pages/Home';
+import Home from '@/views/Home';
 import { contentFor, developerInfo, projects, whatsappNumber } from '@/content';
 import { currentLang, setLang } from '@/lib/lang';
 

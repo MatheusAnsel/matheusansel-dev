@@ -128,7 +128,7 @@ function Findings({ p }: { p: Project }) {
 }
 
 /** Conta uma vez por visita que a pessoa chegou a ver o projeto (metrica, sem dados pessoais). */
-function useProjectView(id: string, ref: RefObject<HTMLElement>) {
+function useProjectView(id: string, ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

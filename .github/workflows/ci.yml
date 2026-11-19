@@ -16,6 +16,8 @@ jobs:
   qualidade:
     name: Tipos, lint, testes e build
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
     timeout-minutes: 10
 
     steps:

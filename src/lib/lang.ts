@@ -16,7 +16,7 @@ function readStored(): Lang {
 
 let current: Lang = readStored();
 
-const meta = {
+export const siteMeta = {
   pt: {
     htmlLang: 'pt-BR',
     title: 'Matheus Ansel',
@@ -34,7 +34,7 @@ const meta = {
 /** Ajusta <html lang>, o titulo e a descricao da aba ao idioma atual. */
 export function applyDocumentLang(lang: Lang = current) {
   if (typeof document === 'undefined') return;
-  const m = meta[lang];
+  const m = siteMeta[lang];
   document.documentElement.lang = m.htmlLang;
   document.title = m.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);

@@ -12,7 +12,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
  * existe em toque, com "reduzir movimento" nem no modo leve. As imagens so sao pedidas ao servidor
  * depois que o mouse entra na lista pela primeira vez.
  */
-export function ProjectPreview({ scope, shots, label }: { scope: RefObject<HTMLElement>; shots: (Shot | undefined)[]; label: string }) {
+export function ProjectPreview({ scope, shots, label }: { scope: RefObject<HTMLElement | null>; shots: (Shot | undefined)[]; label: string }) {
   const fine = useFinePointer();
   const reduced = useLiteMode(); // modo leve: sem aceleracao de hardware
   const box = useRef<HTMLDivElement>(null);

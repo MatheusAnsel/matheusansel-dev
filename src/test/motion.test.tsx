@@ -5,7 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { Reveal } from '@/components/common/Reveal';
 import { SplitWords } from '@/components/common/SplitWords';
 
-const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
+// O <head> do site: layout do App Router e o script de boot (src/content/site.ts).
+const html = ['../app/layout.tsx', '../content/site.ts'].map((f) => readFileSync(resolve(__dirname, f), 'utf8')).join('\n');
 const css = readFileSync(resolve(__dirname, '../index.css'), 'utf8');
 
 describe('movimento', () => {
@@ -30,7 +31,7 @@ describe('movimento', () => {
   });
 
   it('conteudo so fica escondido com JavaScript (.js) e a cortina so some no modo leve', () => {
-    expect(html).toContain("root.classList.add('js')");
+    expect(html).toContain("classList.add('js')");
     expect(html).not.toMatch(/prefers-reduced-motion/);
     expect(css).not.toMatch(/prefers-reduced-motion/);
     expect(html).toMatch(/perf=lite/);
@@ -55,7 +56,7 @@ describe('foto, contadores e vitrine', () => {
   });
 
   it('o topo traz o retrato com texto alternativo e tamanho definido (sem layout shift)', async () => {
-    const { renderHome } = await import('@/prerender');
+    const { renderHome } = await import('@/test/renderHome');
     const html = renderHome();
     const hero = html.slice(html.indexOf('id="hero"'), html.indexOf('id="projects"'));
     const img = hero.match(/<img[^>]*matheus-ansel-1254\.webp"[^>]*>/)![0];
@@ -67,7 +68,7 @@ describe('foto, contadores e vitrine', () => {
   });
 
   it('cada projeto e uma linha com previa; os detalhes da oficina trazem a tela da gestao', async () => {
-    const { renderHome } = await import('@/prerender');
+    const { renderHome } = await import('@/test/renderHome');
     const html = renderHome();
     expect((html.match(/data-preview="/g) ?? []).length).toBeGreaterThanOrEqual(5);
     const oficina = html.slice(html.indexOf('id="project-oficina"'));
@@ -75,12 +76,8 @@ describe('foto, contadores e vitrine', () => {
   });
 
   it('menu lateral fica fora da leitura enquanto fechado', async () => {
-    const { renderHome } = await import('@/prerender');
+    const { renderHome } = await import('@/test/renderHome');
     expect(renderHome()).toMatch(/id="menu-lateral"[^>]*aria-hidden="true"[^>]*inert/);
   });
 
-  it('o HTML pre-renderizado tem a mesma estrutura do App (com Suspense) para o React hidratar', async () => {
-    const { renderHome } = await import('@/prerender');
-    expect(renderHome()).toContain('<!--$-->');
-  });
 });

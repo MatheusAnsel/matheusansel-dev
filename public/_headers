@@ -14,7 +14,7 @@
   Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 
 # Arquivos do build com hash no nome: podem ficar em cache por 1 ano.
-/assets/*
+/_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
 # Imagens com hash no nome (synced, shots, hero, about): cache longo.

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, fireEvent, within } from '@testing-library/react';
-import Home from '@/pages/Home';
-import NotFound from '@/pages/NotFound';
+import Home from '@/views/Home';
+import NotFound from '@/views/NotFound';
 import { cvOptions, developerInfo, discovered, navLinks, projects, stackLayers } from '@/content';
 
 const repos = [
@@ -133,12 +133,11 @@ describe('NotFound', () => {
 });
 
 describe('pagina 404 e tela de erro', () => {
-  it('so a raiz e a Home; o resto e 404', async () => {
-    const { isHomePath } = await import('@/lib/route');
-    expect(isHomePath('/')).toBe(true);
-    expect(isHomePath('/index.html')).toBe(true);
-    expect(isHomePath('/projetos')).toBe(false);
-    expect(isHomePath('/cv.pdf')).toBe(false);
+  it('a pagina 404 traz o 404 e o link de volta para a Home', async () => {
+    const { renderNotFound } = await import('@/test/renderHome');
+    const html = renderNotFound();
+    expect(html).toContain('404');
+    expect(html).toMatch(/<a [^>]*href="\/"/);
   });
 
   it('a tela de erro fala o idioma do site e leva para a Home', async () => {

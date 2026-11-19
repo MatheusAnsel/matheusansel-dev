@@ -20,6 +20,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -32,7 +34,7 @@ jobs:
       - run: npm ci
 
       - name: Ler os READMEs
-        run: npx vite-node scripts/sync-projects.ts
+        run: npm run sync:projects
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

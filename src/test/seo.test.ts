@@ -1,37 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { metadata } from '@/app/layout';
+import { SITE_URL, personJsonLd } from '@/content/site';
 
 const root = resolve(__dirname, '../..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf-8');
-const html = read('index.html');
-const attr = (re: RegExp) => html.match(re)?.[1];
 
-describe('metadados do index.html', () => {
-  it('canonical e og:url sao URLs absolutas', () => {
-    expect(attr(/rel="canonical" href="([^"]*)"/)).toMatch(/^https:\/\//);
-    expect(attr(/property="og:url" content="([^"]*)"/)).toMatch(/^https:\/\//);
+const og = metadata.openGraph as { url: string; images: { url: string }[] };
+const tw = metadata.twitter as { images: string[] };
+
+describe('metadados do site (src/app/layout.tsx)', () => {
+  it('URL base, og:url e imagens sao absolutas', () => {
+    expect(String(metadata.metadataBase)).toBe(`${SITE_URL}/`);
+    expect(og.url).toMatch(/^https:\/\//);
   });
 
   it('og:image e twitter:image apontam para um arquivo que existe em public/', () => {
-    for (const re of [/property="og:image" content="([^"]*)"/, /name="twitter:image" content="([^"]*)"/]) {
-      const url = attr(re);
+    for (const url of [og.images[0].url, tw.images[0]]) {
       expect(url).toMatch(/^https:\/\//);
-      const file = new URL(url!).pathname.slice(1);
+      const file = new URL(url).pathname.slice(1);
       expect(existsSync(resolve(root, 'public', file))).toBe(true);
     }
   });
 
   it('o JSON-LD e valido e nao carrega o prefixo mailto no e-mail', () => {
-    const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
-    const data = JSON.parse(raw!);
+    const data = JSON.parse(JSON.stringify(personJsonLd));
     expect(data['@type']).toBe('Person');
     expect(data.email).not.toMatch(/^mailto:/);
     expect(data.url).toMatch(/^https:\/\//);
   });
 
   it('nao anuncia tecnologias ou funcoes que o site nao apresenta', () => {
-    const lower = html.toLowerCase();
+    const lower = JSON.stringify({ metadata, personJsonLd }).toLowerCase();
     for (const term of ['spring boot', 'service desk', 'it support']) {
       expect(lower).not.toContain(term);
     }
@@ -59,20 +60,19 @@ describe('higiene do repositorio', () => {
 });
 
 describe('uma fonte so para descricao e cargo', () => {
-  it('a meta description em portugues do lang.ts e a mesma do index.html', async () => {
+  it('a meta description do site e a mesma que o lang.ts aplica em portugues', async () => {
     const { applyDocumentLang } = await import('@/lib/lang');
     const meta = document.createElement('meta');
     meta.name = 'description';
     document.head.appendChild(meta);
     applyDocumentLang('pt');
-    expect(meta.content).toBe(attr(/<meta name="description" content="([^"]*)"/));
+    expect(meta.content).toBe(metadata.description);
     meta.remove();
   });
 
   it('o cargo do JSON-LD e o mesmo do site', async () => {
     const { developerInfo } = await import('@/content');
-    const raw = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
-    expect(JSON.parse(raw!).jobTitle).toBe(developerInfo.role);
+    expect(personJsonLd.jobTitle).toBe(developerInfo.role);
   });
 });
 

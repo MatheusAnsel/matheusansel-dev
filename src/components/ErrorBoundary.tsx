@@ -23,7 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    if (import.meta.env.DEV) {
+    if (process.env.NODE_ENV !== 'production') {
       console.error('Error caught by boundary:', error, errorInfo);
     }
   }
@@ -44,6 +44,8 @@ export class ErrorBoundary extends Component<Props, State> {
             <h1 className="text-3xl md:text-4xl font-light tracking-wide">{error.title}</h1>
             <p className="text-base text-muted-foreground leading-relaxed">{error.text}</p>
           </div>
+          {/* Recarga completa de proposito: depois de um erro, o estado do React nao e confiavel. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
             href="/"
             className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"

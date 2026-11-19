@@ -2,10 +2,10 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { act, render, within } from '@testing-library/react';
-import Home from '@/pages/Home';
+import Home from '@/views/Home';
 import { Contact } from '@/components/sections/Contact';
 import { Hero } from '@/components/sections/Hero';
-import { renderHome } from '@/prerender';
+import { renderHome } from '@/test/renderHome';
 import { contentFor, developerInfo, heroContent, projects } from '@/content';
 import { setLang } from '@/lib/lang';
 

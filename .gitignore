@@ -30,3 +30,8 @@ dist-ssr
 
 # Testes
 coverage
+
+# Next.js
+.next
+next-env.d.ts
+*.tsbuildinfo

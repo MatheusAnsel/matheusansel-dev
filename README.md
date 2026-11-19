@@ -8,7 +8,7 @@ Site: https://matheusansel.com
 
 ## Stack
 
-React 18, TypeScript (strict), Vite 8 e Tailwind CSS 4. Testes com Vitest e Testing Library. Sem roteador: o site tem uma página só, e qualquer outro caminho é a página 404 (`src/lib/route.ts`). O 3D usa CSS (`perspective` e `translate3d`) e as animações são CSS com `IntersectionObserver`, sem biblioteca de animação.
+Next.js 16 (App Router, exportação estática), React 19, TypeScript (strict) e Tailwind CSS 4. Testes com Vitest e Testing Library. O build gera HTML, CSS e JS em `dist/`, sem servidor em produção: a Home (`src/app/page.tsx`), a página 404 (`src/app/not-found.tsx`) e o `/me.json` (`src/app/me.json/route.ts`). O 3D usa CSS (`perspective` e `translate3d`) e as animações são CSS com `IntersectionObserver`, sem biblioteca de animação.
 
 ## Movimento
 
@@ -25,7 +25,7 @@ Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`,
 
 No modo leve (sem aceleração de hardware, `?perf=lite` para testar), tudo isso é desligado (a opção do sistema "reduzir movimento" é ignorada de propósito) e o conteúdo aparece direto. Sem JavaScript, o HTML pré-renderizado aparece completo.
 
-A entrada do topo é só CSS e começa no primeiro desenho da página. O HTML pré-renderizado é hidratado pelo React (`hydrateRoot` em `src/main.tsx`), então o texto aparece sem esperar o JavaScript. Por isso `src/prerender.tsx` precisa manter a mesma estrutura do `App.tsx` (ErrorBoundary, Layout e Suspense).
+A entrada do topo é só CSS e começa no primeiro desenho da página. O `next build` gera o HTML completo da Home e o React só o hidrata, então o texto aparece sem esperar o JavaScript. O `<head>` (metadados, Open Graph, JSON-LD e o script que liga a cortina) fica em `src/app/layout.tsx` e `src/content/site.ts`; tudo que tem estado ou evento do navegador fica abaixo de `src/components/SiteShell.tsx` (`'use client'`).
 
 ## Como rodar
 
@@ -39,9 +39,7 @@ npm run dev        # servidor local em http://localhost:8080
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção em `dist/` e pré-renderização da Home no HTML (`scripts/prerender.ts`) |
-| `npm run build:spa` | Só o build do Vite, sem pré-renderizar |
-| `npm run preview` | Serve o build localmente |
+| `npm run build` | `next build` (site estático em `dist/`) e `scripts/postbuild.ts` (confere o HTML, ajusta a 404 e grava a CSP) |
 | `npm run typecheck` | Verificação de tipos |
 | `npm run lint` | ESLint |
 | `npm test` | Testes (metadados SEO, cabeçalhos de segurança, página 404, integridade dos dados, renderização da Home) |
@@ -105,8 +103,7 @@ nada é publicado e o GitHub avisa por e-mail.
 - Imagens reais em WebP com `width`/`height` (sem layout shift) e `loading="lazy"`.
 - A API do GitHub só é consultada quando a seção se aproxima da tela.
 - No mobile e em telas de toque não há inclinação nem profundidade; `prefers-reduced-motion` desliga animações, reveals e pulsos.
-- Todo conteúdo é HTML semântico e existe sem hover. `index.html` traz um bloco `<noscript>` com o essencial.
-- Limitação conhecida: o site continua sendo uma SPA (sem SSR/SSG). Crawlers que executam JS indexam tudo; um pré-render estático seria o próximo passo.
+- Todo conteúdo é HTML semântico, existe sem hover e já vem no HTML gerado no build (funciona sem JavaScript).
 
 ## Estrutura
 
@@ -125,8 +122,9 @@ src/
     common/         LayerStack (camadas em 3D), Reveal, Chip, SectionHeading, Analytics
     layout/         Header, Footer, Layout
   hooks/           useGithub (cache de sessão), useScrollProgress, usePointerTilt, useActiveSection
-  lib/              medição, idioma, rota (Home ou 404) e ícones de tecnologia
-  pages/            Home e NotFound
+  app/              rotas do Next.js: layout (head), página inicial, 404 e /me.json
+  lib/              medição, idioma, modo leve e ícones de tecnologia
+  views/            Home e NotFound (conteúdo das páginas)
   test/             testes
 ```
 
@@ -135,7 +133,7 @@ src/
 - `src/content/profile.ts`, `projects.ts` e `stack.ts`: tudo que o site afirma. Cada fato vem do README do projeto ou do perfil; não inclua número ou tecnologia sem essa fonte. A fonte é o README do perfil no GitHub e o perfil do LinkedIn; se algo mudar lá, atualize aqui.
 - `src/content/content.ts` e `src/content/navigation.ts`: textos das seções e menu.
 - Currículos: quatro versões em PDF, uma por tipo de vaga (desenvolvedor, analista de sistemas, analista de dados e suporte de TI), cada uma também em inglês (`-en.pdf`). O texto fica em `scripts/cv/build_cvs.py`; rode `python3 scripts/cv/build_cvs.py` para gerar os arquivos em `public/`. A lista do site fica em `cvOptions` (`src/content/profile.ts`) e, em inglês, em `cvOptionsEn` (`src/content/en.ts`): o botão PT/EN troca os quatro links. `cv-matheus-ansel.pdf` e `cv-matheus-ansel-en.pdf` são cópias da versão de desenvolvedor, mantidas para links antigos.
-- `index.html`: título, descrição, Open Graph e JSON-LD. Mantenha `canonical`, `og:url` e `og:image` com URL absoluta.
+- `src/app/layout.tsx` e `src/content/site.ts`: título, descrição, Open Graph e JSON-LD (o cargo e a descrição vêm de `profile.ts` e `lang.ts`, sem cópia).
 
 Ao adicionar um projeto com link de repositório, inclua o nome dele em `PUBLIC_REPOS` em `src/test/data.test.ts`; o teste impede link para repositório que não existe ou é privado.
 
@@ -147,15 +145,15 @@ Configuração do projeto no Cloudflare Pages:
 
 | Campo | Valor |
 |---|---|
-| Framework preset | None (ou Vite) |
+| Framework preset | None (o build já é estático) |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 | Node | 22 (lido de `.node-version`) |
 
-`public/_headers` define os cabeçalhos de segurança (CSP, HSTS, COOP) e o cache dos arquivos de `assets/`. No build, `scripts/prerender.ts` troca o `'unsafe-inline'` do `script-src` pelo hash do script inline do `index.html` (e falha se não conseguir) e gera `dist/404.html`, que o Pages entrega com status 404 em qualquer caminho que não existe.
+`public/_headers` define os cabeçalhos de segurança (CSP, HSTS, COOP) e o cache dos arquivos de `assets/`. No build, `scripts/postbuild.ts` troca o `'unsafe-inline'` do `script-src` pelos hashes dos scripts inline gerados pelo Next (e falha se não conseguir ou se a linha passar do limite de 2.000 caracteres do Cloudflare). O Next gera `dist/404.html`, que o Pages entrega com status 404 em qualquer caminho que não existe.
 
 `vercel.json` só redireciona o endereço antigo `matheusansel-dev.vercel.app` para o domínio atual; mantenha enquanto houver links antigos circulando.
 
-Para trocar o endereço oficial (por exemplo, para um domínio próprio), atualize `canonical`, `og:url`, `og:image` e o JSON-LD em `index.html`, `public/sitemap.xml`, `public/robots.txt`, `socials.portfolio` em `src/content/profile.ts` e `LINKS['portfolio']` em `scripts/cv/build_cvs.py` (depois rode o script para regerar os currículos).
+Para trocar o endereço oficial (por exemplo, para um domínio próprio), atualize `SITE_URL` em `src/content/site.ts` (canonical, Open Graph e JSON-LD), `public/sitemap.xml`, `public/robots.txt`, `socials.portfolio` em `src/content/profile.ts` e `LINKS['portfolio']` em `scripts/cv/build_cvs.py` (depois rode o script para regerar os currículos).
 
 Antes de abrir um PR, rode `npm run typecheck && npm run lint && npm test && npm run build`. O CI (`.github/workflows/ci.yml`) repete esses quatro passos, mais `npm audit` das dependências de produção, em todo push na `main` e em todo pull request.

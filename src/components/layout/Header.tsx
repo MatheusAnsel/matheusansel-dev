@@ -116,7 +116,7 @@ export function Header() {
         ref={panel}
         id="menu-lateral"
         aria-hidden={!open}
-        {...(open ? {} : { inert: '' })}
+        inert={!open}
         className={cn('side-panel fixed inset-y-0 right-0 z-[45] flex w-full flex-col bg-white px-8 pb-10 pt-28 text-black sm:w-[30rem] sm:px-14', open && 'is-open')}
       >
         <p className="border-b border-black/15 pb-4 text-xs font-medium uppercase tracking-widest text-black/50">{t.navigation}</p>

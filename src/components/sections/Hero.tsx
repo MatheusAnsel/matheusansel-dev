@@ -33,7 +33,7 @@ export function Hero() {
             alt={t.portrait(developerInfo.name)}
             width={1254}
             height={1254}
-            {...{ fetchpriority: 'high' }}
+            fetchPriority="high"
             decoding="async"
             className="block h-full w-full object-cover"
           />

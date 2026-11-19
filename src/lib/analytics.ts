@@ -28,7 +28,7 @@ export function track(name: string, props: TrackProps = {}): void {
     window.plausible?.(name, { props });
     window.umami?.track(name, props);
     window.dataLayer?.push({ event: name, ...props });
-    if (import.meta.env.DEV) console.debug('[track]', name, props);
+    if (process.env.NODE_ENV !== 'production') console.debug('[track]', name, props);
   } catch {
     // Medicao nunca pode quebrar a pagina.
   }
