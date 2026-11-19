@@ -28,7 +28,7 @@ describe('topo', () => {
   it('mantem o botao principal e o CV, e GitHub e LinkedIn viram icones com nome acessivel', () => {
     render(<Hero />);
     expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute('href', '#projects');
-    expect(screen.getByRole('link', { name: /Baixar CV/i })).toHaveAttribute('href', '#curriculos');
+    expect(screen.getByRole('link', { name: /Ver currículos/i })).toHaveAttribute('href', '#curriculos');
     const gh = screen.getByRole('link', { name: /Ver GitHub \(abre em nova aba\)/i });
     const li = screen.getByRole('link', { name: /LinkedIn \(abre em nova aba\)/i });
     [gh, li].forEach((a) => {

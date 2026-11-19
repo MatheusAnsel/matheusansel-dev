@@ -11,7 +11,7 @@ export function SecurityLayer() {
     <Reveal as="div" id="security" aria-labelledby="security-title" className="scroll-mt-28 tile p-7 md:p-9">
       <h3 id="security-title" className="text-3xl font-bold tracking-tight">{securityContent.title}</h3>
       <p className="mt-4 eyebrow">{cs.title}</p>
-      <ul className="mt-3 grid gap-2 text-sm">
+      <ul className="mt-3 grid gap-2 text-[0.9375rem]">
         {cs.items.map((item) => (
           <li key={item} className="flex gap-2.5">
             <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-signal" />
@@ -20,7 +20,7 @@ export function SecurityLayer() {
         ))}
       </ul>
       <p className="mt-6 eyebrow">{securityContent.othersLabel}</p>
-      <ul className="mt-3 grid gap-2 text-sm">
+      <ul className="mt-3 grid gap-2 text-[0.9375rem]">
         {others.map((it) => (
           <li key={it.concept} className="flex items-start justify-between gap-4">
             <span className="text-foreground/90 leading-snug">{it.concept}</span>

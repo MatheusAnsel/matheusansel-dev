@@ -38,14 +38,19 @@ export function WhatsappBanner({ className }: { className?: string }) {
 
 /**
  * Botao flutuante do WhatsApp: aparece depois que a pessoa sai do topo (la o convite ja esta a
- * vista) e fica no canto inferior direito. No celular e so o icone; em telas maiores, com texto.
+ * vista), fica no canto inferior direito e some quando o contato entra na tela (la ja ha botao de
+ * WhatsApp). So o icone, para nao cobrir os botoes dos projetos; o nome acessivel diz o que faz.
  */
 export function WhatsappFloat() {
   const { whatsappContent: w, whatsappHref, uiText } = useContent();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
+    const onScroll = () => {
+      const contact = document.getElementById('contact');
+      const contactInView = contact ? contact.getBoundingClientRect().top < window.innerHeight : false;
+      setVisible(window.scrollY > window.innerHeight * 0.6 && !contactInView);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -61,12 +66,11 @@ export function WhatsappFloat() {
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
       className={cn(
-        'fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 font-semibold text-black shadow-lg shadow-black/40 transition-all duration-300 hover:bg-[#3ee07a] sm:bottom-6 sm:right-6 sm:px-5',
+        'fixed bottom-4 right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-black shadow-lg shadow-black/40 transition-all duration-300 hover:bg-[#3ee07a] sm:bottom-6 sm:right-6',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
       )}
     >
-      <FaWhatsapp aria-hidden className="size-6 sm:size-5" />
-      <span className="hidden text-sm sm:inline">{w.cta}</span>
+      <FaWhatsapp aria-hidden className="size-6" />
     </a>
   );
 }

@@ -81,6 +81,7 @@ function projectEn(p: Project): Project {
     shots: p.shots?.map((s: Shot) => altFor(s)),
     shotsCaption: t.shotsCaption ?? p.shotsCaption,
     note: t.note ?? p.note,
+    result: t.result ?? p.result,
   };
 }
 

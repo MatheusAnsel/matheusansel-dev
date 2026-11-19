@@ -57,6 +57,8 @@ export interface Project {
   repo?: string;
   demo?: string;
   note?: string;
+  /** Resultado concreto em destaque acima do resumo (so quando ha evidencia publicada). */
+  result?: string;
 }
 
 const baseProjects: Project[] = [
@@ -65,6 +67,7 @@ const baseProjects: Project[] = [
     title: 'Sistema para Oficina Mecânica',
     kicker: 'Parada 799 · cliente real',
     status: 'Em produção',
+    result: 'Em uso pela oficina, com mais de 20 veículos cadastrados e o site verificado no Google Search Console.',
     pitch:
       'A oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele. Fiz sozinho, do levantamento de requisitos ao deploy: site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O fluxo de orçamento automático pelo WhatsApp já está implementado, mas ainda não foi ativado com a Meta: por enquanto os botões abrem a conversa direto com a oficina.',
     layersLabel: 'Fluxo do sistema',

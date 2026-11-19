@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Download } from 'lucide-react';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { navSectionIds, navHrefFor } from '@/content';
@@ -53,7 +52,8 @@ export function Header() {
             {developerInfo.name}
           </a>
 
-          <nav aria-label={uiText.navMain} className={cn('hidden items-center gap-1 md:flex', fade, hide && gone)}>
+          {/* Links do menu so a partir de 1024 px: no tablet eles quebravam em duas linhas. */}
+          <nav aria-label={uiText.navMain} className={cn('hidden items-center gap-1 lg:flex', fade, hide && gone)}>
             {navLinks.filter((l) => l.href !== '#contact').map((l) => {
               const current = activeHref === l.href;
               return (
@@ -71,14 +71,6 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <a
-              href={headerCv.href}
-              data-track="header_cv"
-              className={cn('fill-hover hidden min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 py-2 text-sm lg:inline-flex', fade, hide && gone)}
-            >
-              <Download aria-hidden className="size-4" />
-              {headerCv.label}
-            </a>
-            <a
               href="#contact"
               data-track="header_contato"
               data-magnetic=""
@@ -95,7 +87,7 @@ export function Header() {
               className={cn(
                 'menu-button relative z-[60] inline-flex size-12 items-center justify-center rounded-full',
                 open ? 'bg-black text-white' : 'bg-white text-black',
-                !isScrolled && !open && 'md:pointer-events-none md:invisible md:scale-0',
+                !isScrolled && !open && 'lg:pointer-events-none lg:invisible lg:scale-0',
               )}
               aria-label={open ? t.closeMenu : t.openMenu}
               aria-expanded={open}

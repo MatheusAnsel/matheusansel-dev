@@ -34,7 +34,7 @@ describe('curriculos em ingles', () => {
     act(() => setLang('pt'));
     const top = render(<Hero />);
     expect(within(top.container).queryByRole('link', { name: /CV em inglês/i })).toBeNull();
-    const cv = within(top.container).getAllByRole('link', { name: /Baixar CV/i });
+    const cv = within(top.container).getAllByRole('link', { name: /Ver currículos/i });
     expect(cv).toHaveLength(1);
     expect(cv[0]).toHaveAttribute('href', '#curriculos');
     top.unmount();

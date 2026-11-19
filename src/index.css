@@ -45,9 +45,9 @@
   --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 220ms;
-  --dur-base: 700ms;
-  --dur-slow: 1100ms;
-  --stagger: 70ms;
+  --dur-base: 450ms;
+  --dur-slow: 650ms;
+  --stagger: 45ms;
 }
 
 .dark { color-scheme: dark; }
@@ -202,7 +202,7 @@
   clip-path: inset(100% 0 0 0);
   transform: scale(1.15);
   transition: clip-path var(--dur-slow) var(--ease-cine) calc(var(--intro-delay, 0ms) + var(--d, 0ms)),
-    transform 1.6s var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms));
+    transform 0.9s var(--ease-out) calc(var(--intro-delay, 0ms) + var(--d, 0ms));
 }
 .js [data-reveal="clip"][data-visible] img { clip-path: inset(0 0 0 0); transform: none; }
 
@@ -228,7 +228,7 @@
   clip-path: none;
   transform: none;
   transition: none;
-  animation: clip-in 1.4s var(--ease-cine) both calc(var(--intro-delay, 0ms) + var(--d, 0ms));
+  animation: clip-in 0.8s var(--ease-cine) both calc(var(--intro-delay, 0ms) + var(--d, 0ms));
 }
 @keyframes hero-in { from { opacity: 0.01; transform: translate3d(0, 28px, 0); } }
 @keyframes word-in { from { transform: translate3d(0, 105%, 0); } }
@@ -278,7 +278,7 @@ html.intro .intro-curtain::after {
   background: currentColor;
 }
 .intro-curtain-word:last-child { animation: curtain-last 300ms var(--ease-out) calc(var(--w) * 190ms + 80ms) both; }
-html.intro #hero { --intro-delay: 1500ms; }
+html.intro #hero { --intro-delay: 1100ms; }
 /* A foto do hero renderiza sob a cortina (z-index 100) para nao atrasar o LCP. */
 html.intro #hero .hero-photo { --intro-delay: 0ms; }
 @keyframes curtain-up { to { transform: translate3d(0, calc(-100% - 17vh), 0); visibility: hidden; } }
@@ -302,7 +302,7 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
   display: flex;
   overflow: hidden;
   white-space: nowrap;
-  font-size: clamp(4.5rem, min(12vw, 21svh), 13rem);
+  font-size: clamp(4rem, min(11vw, 15svh), 11rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.05;
@@ -442,61 +442,11 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 .menu-lines.is-open::before { transform: rotate(45deg); }
 .menu-lines.is-open::after { transform: rotate(-45deg); }
 
-/* Lista de projetos: no hover a linha avanca e as outras recuam; a previa segue o cursor. */
-.project-title { transition: transform 500ms var(--ease-out); }
-.project-row { transition: opacity 400ms var(--ease-out); }
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  [data-preview] { cursor: pointer; }
-  [data-preview]:hover .project-title { transform: translate3d(1.25rem, 0, 0); }
-  .project-list:has([data-preview]:hover) .project-row:not(:has([data-preview]:hover)) { opacity: 0.4; }
+/* Lista de projetos: a captura fica sempre a vista; no hover a imagem cresce de leve. */
+@media (hover: hover) and (pointer: fine) {
+  .project-row .tile-media img { transition: transform 600ms var(--ease-out); }
+  .project-row:hover .tile-media img { transform: scale(1.02); }
 }
-.project-preview {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 30;
-  width: min(30vw, 440px);
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 1rem;
-  background: hsl(0 0% 12%);
-  pointer-events: none;
-  transform: scale(0);
-  will-change: transform;
-}
-@media (max-width: 1023px) { .project-preview { display: none; } }
-.project-preview-strip {
-  height: 100%;
-  transform: translate3d(0, calc(var(--idx, 0) * -100%), 0);
-  transition: transform 600ms var(--ease-cine);
-}
-.project-preview-item { height: 100%; }
-.project-preview-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 4.75rem;
-  height: 4.75rem;
-  margin: -2.375rem 0 0 -2.375rem;
-  border-radius: 9999px;
-  background: #fff;
-  color: #000;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-/* Faixas de telas que deslizam em sentidos opostos com a rolagem (--p do useScrollProgress). */
-.scroll-gallery-row {
-  display: flex;
-  gap: 1rem;
-  width: max-content;
-  transform: translate3d(calc((var(--p, 0.5) - 0.5) * -24vw - 14vw), 0, 0);
-  will-change: transform;
-}
-.scroll-gallery-row.is-reverse { transform: translate3d(calc((var(--p, 0.5) - 0.5) * 24vw - 14vw), 0, 0); }
 
 /* Fecho: folha um tom acima do preto, com o topo arredondado, que continua no rodape. */
 .contact-sheet {
@@ -630,7 +580,6 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 :root[data-perf="lite"] .intro-curtain { display: none !important; }
 :root[data-perf="lite"] .name-track { animation: none; }
 :root[data-perf="lite"] .name-track + .name-track { display: none; }
-:root[data-perf="lite"] .scroll-gallery-row { transform: translate3d(-14vw, 0, 0) !important; will-change: auto; }
 :root[data-perf="lite"] .side-panel, :root[data-perf="lite"] .panel-link { opacity: 1; }
 :root[data-perf="lite"] .tile::after { display: none; }
 :root[data-perf="lite"] [data-magnetic] { transform: none; }
