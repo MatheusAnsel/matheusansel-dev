@@ -121,7 +121,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
   },
   proof: [
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
-    { label: 'Tests', text: `~${tests} automated tests across projects, with CI`, href: '#quality' },
+    { label: 'Tests', text: `About ${tests} automated tests across projects, running in CI on every push`, href: '#quality' },
     { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#security' },
     { label: 'Clients', text: 'Websites and systems built for an auto repair shop, a mobile tire service and a content creator', href: '#projects' },
   ],
@@ -130,7 +130,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
 export const projectsContentEn: typeof projectsContent = {
   title: 'Projects',
   description:
-    'Each project shows its architecture, how it is protected and how it is tested. The code is on GitHub when it is public.',
+    'Three of them serve real clients: an auto repair shop in Irajá, a mobile tire service and a content creator. For each project I show the architecture, how I secured it and how I tested it.',
   indexLabel: 'Go to project',
   labels: {
     architecture: 'Architecture',
@@ -148,23 +148,23 @@ export const projectsContentEn: typeof projectsContent = {
 
 export const moreProjectsContentEn: typeof moreProjectsContent = {
   title: 'Other public repositories',
-  description: 'New repositories show up here on their own, with the description and links taken from the README.',
+  description: 'Labs and smaller projects, with open code you can check.',
   demo: 'View live',
   repo: 'View code',
 };
 
 export const stackContentEn: typeof stackContent = {
-  title: 'How I build',
+  title: 'From the database to the screen',
   description:
-    'The technologies I use in each layer, plus security and testing. Select a technology to see which projects used it.',
+    'What I use in each layer, and which project actually used each technology. Select one to see.',
   hint: 'Select a technology to see where it was used.',
   usedIn: 'Used in',
   connectsWith: 'Connects with',
 };
 
 export const securityContentEn: typeof securityContent = {
-  title: 'Security in practice',
-  description: 'Where I applied each protection in my projects.',
+  title: 'Security you can check',
+  description: 'Every protection below is in the code of a project, not just on my resume.',
   othersLabel: 'In the other projects',
   caseStudy: {
     eyebrow: 'Real case',
@@ -182,14 +182,14 @@ export const securityContentEn: typeof securityContent = {
 };
 
 export const qualityContentEn: typeof qualityContent = {
-  title: 'Tests',
+  title: 'Tests, because a bug in production is expensive for the client',
   description: "The numbers below come from the repositories' READMEs.",
   ciLabel: 'CI pipeline',
 };
 
 export const experienceContentEn: typeof experienceContent = {
   title: 'Experience',
-  description: 'From IT support to building complete systems.',
+  description: 'I started out fixing computers in 2019. Today I build the systems.',
   detailsTitle: 'Work and education',
   certificationsTitle: 'Certifications and courses',
 };
@@ -199,7 +199,7 @@ export const aboutContentEn: typeof aboutContent = { title: 'About me' };
 export const contactContentEn: typeof contactContent = {
   title: 'Contact',
   description:
-    'Open to opportunities as a Back-end or Full Stack Developer, Systems Analyst, Data Analyst or IT Support.',
+    'I am looking for a Systems Analyst, Full Stack or Back-end Developer role, and I also have resumes for Data and IT Support. Need a website or system built? I take those too.',
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Download CV' },
@@ -325,7 +325,7 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Segurança', text: 'Mandatory JWT; identical response for unknown user and wrong password, which prevents email enumeration.' },
       { tag: 'Segurança', text: 'Rotating refresh token and access roles, with a stricter attempt limit on login.' },
       { tag: 'Dados', text: 'Sale total calculated on the server, payments never above the balance, and CPF/CNPJ validated by check digit.' },
-      { tag: 'Testes', text: '280 tests: 255 on the back-end against a real PostgreSQL and 25 on the front-end with Testing Library.' },
+      { tag: 'Testes', text: '290 tests: 259 on the back-end against a real PostgreSQL and 31 on the front-end with Testing Library.' },
       { tag: 'Infra', text: 'Real deployment and testing problems documented in the README, each one with the fix applied.' },
     ],
     shotsCaption: 'Real screenshots of the application, with fictional demo data.',

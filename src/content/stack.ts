@@ -142,8 +142,9 @@ export const securityStages: SecurityStage[] = [
   },
 ];
 
-// Numeros do README do Syre (sincronizados); se faltarem, valem os ultimos conferidos a mao.
-const t = syncedTests ?? { total: 280, backend: 255, frontend: 25 };
+// Numeros do README do Syre (sincronizados); se faltarem, valem os ultimos conferidos a mao
+// (19/11/2026, rodando a suite: 259 no backend e 31 no frontend).
+const t = syncedTests ?? { total: 290, backend: 259, frontend: 31 };
 
 // Total somado de todos os projetos (mesmo calculo do SVG do GitHub README).
 // Syre: sincronizado; ITSM: ~306 (190+ unit + ~80 front + 27 integracao + 9 e2e);
@@ -159,7 +160,8 @@ export const qualityStats = {
   syreTotal: t.total,
   parts: [
     { value: t.total, label: 'no Syre (Vitest + Supertest + RTL)' },
-    { value: itsmApprox, label: 'no ITSM (Jest, Supertest, RTL e Playwright)' },
+    // O README do ITSM da numeros aproximados ("mais de 190", "cerca de 80"): o site mostra com ~.
+    { value: itsmApprox, approx: true, label: 'no ITSM (Jest, Supertest, RTL e Playwright)' },
     { value: brasilEcon, label: 'no brasil-econ-dashboard (Vitest contra PostgreSQL e Redis reais)' },
   ],
   source: 'somados nos projetos, conforme o README de cada repositório',

@@ -23,7 +23,7 @@ export function testsOf(p: Project): MeProject['testes'] {
   if (p.id === 'syre') return { total: qualityStats.syreTotal, aproximado: false };
   const text = p.points.find((pt) => pt.tag === 'Testes')?.text;
   if (!text) return undefined;
-  // "280 testes: 255 ... e 25 ..." -> o total vem antes dos dois-pontos.
+  // "290 testes: 259 ... e 31 ..." -> o total vem antes dos dois-pontos.
   const head = text.match(/^(\d+)\s+testes\s*:/i);
   if (head) return { total: Number(head[1]), aproximado: false };
   const nums = [...text.matchAll(/(\d+)\s+(?:testes?|de integra|no navegador|unit|no front)/gi)].map((m) => Number(m[1]));

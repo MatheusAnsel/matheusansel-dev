@@ -10,13 +10,13 @@ export function Quality() {
     <Reveal as="div" id="quality" aria-labelledby="quality-title" className="scroll-mt-28 tile p-7 md:p-9">
       <h3 id="quality-title" className="text-3xl font-bold tracking-tight">{qualityContent.title}</h3>
       <div className="mt-4 flex items-baseline gap-3">
-        <p className="text-6xl font-extrabold tracking-tighter tabular-nums"><CountUp text={String(qualityStats.total)} /></p>
+        <p className="text-6xl font-extrabold tracking-tighter tabular-nums"><CountUp text={`~${qualityStats.total}`} /></p>
         <p className="text-base">{uiText.qualityHeadline}</p>
       </div>
       <dl className="mt-3 grid gap-1.5 text-sm">
         {qualityStats.parts.map((p) => (
           <div key={p.label} className="flex gap-3">
-            <dt className="w-10 shrink-0 font-medium tabular-nums">{p.value}</dt>
+            <dt className="w-10 shrink-0 font-medium tabular-nums">{'approx' in p && p.approx ? '~' : ''}{p.value}</dt>
             <dd className="text-muted-foreground leading-snug">{p.label}</dd>
           </div>
         ))}

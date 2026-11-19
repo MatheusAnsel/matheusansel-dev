@@ -51,9 +51,9 @@
       ],
       "demo": "https://syre-six.vercel.app/",
       "tests": {
-        "total": 280,
-        "backend": 255,
-        "frontend": 25
+        "total": 290,
+        "backend": 259,
+        "frontend": 31
       },
       "readme": "d19ef54",
       "shots": [
