@@ -14,7 +14,7 @@ React 18, TypeScript (strict), Vite 8 e Tailwind CSS 4. Testes com Vitest e Test
 
 Linguagem cinematográfica definida em tokens no `src/index.css` (`--ease-cine`, `--ease-out`, `--dur-fast`, `--dur-base`, `--dur-slow`, `--stagger`), toda em CSS com `IntersectionObserver` e alguns listeners de ponteiro, sem biblioteca de animação:
 
-- cortina de abertura branca na primeira visita da sessão: "Olá" passa em seis idiomas, depois o nome, e a folha sobe com a base curva (só CSS, não bloqueia cliques);
+- cortina de abertura branca na primeira visita da sessão: "Olá" passa em oito idiomas (incluindo japonês e chinês), depois o nome, e a folha sobe com a base curva (só CSS, não bloqueia cliques);
 - topo em tela cheia com o retrato se dissolvendo no preto e o nome numa faixa em movimento (o `<h1>` é a primeira passagem; as repetições são decorativas);
 - barra do topo que some ao rolar e dá lugar a um botão redondo, que abre o menu lateral (painel branco com a borda curva, `Header.tsx`);
 - projetos como lista de linhas grandes; no desktop a captura segue o cursor (`ProjectPreview`) e clicar na linha abre os detalhes;

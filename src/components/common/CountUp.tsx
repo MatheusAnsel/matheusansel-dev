@@ -36,7 +36,7 @@ export function CountUp({ text, className }: { text: string; className?: string 
         io.disconnect();
         // No topo da primeira visita, espera a cortina de abertura sair.
         const intro = document.documentElement.classList.contains('intro') && el.closest('#hero');
-        timer = window.setTimeout(run, intro ? 2400 : 150);
+        timer = window.setTimeout(run, intro ? 2450 : 150);
       },
       { threshold: 0.6 },
     );
