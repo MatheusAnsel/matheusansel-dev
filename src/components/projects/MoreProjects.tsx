@@ -22,11 +22,13 @@ export function MoreProjects() {
           <p className="mt-3 text-muted-foreground leading-relaxed">{c.description}</p>
         </Reveal>
 
-        <ul className="grid gap-4 md:grid-cols-2 items-start">
+        {/* No celular os cartoes ficam lado a lado com rolagem horizontal (encaixe): a pagina fica bem
+            mais curta. A partir de 768 px, grade de duas colunas. */}
+        <ul aria-label={c.title} tabIndex={0} className="card-rail -mx-6 flex items-start snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:items-start md:overflow-visible md:px-0 md:pb-0">
           {moreProjects.map((p, i) => {
             const id = `more-${p.id}`;
             return (
-              <Reveal as="li" key={p.repo} delay={i * 60} className="tile flex flex-col p-6 md:p-7">
+              <Reveal as="li" key={p.repo} delay={i * 60} className="tile flex w-[85%] shrink-0 snap-start flex-col p-6 md:w-auto md:p-7">
                 <article id={`project-${p.id}`} aria-labelledby={id} className="flex h-full flex-col">
                   {p.shots?.[0] && (
                     <img

@@ -1,6 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type RefObject } from 'react';
 import { ArrowUpRight, ChevronDown, Github, Lock } from 'lucide-react';
-import { Chip } from '@/components/common/Chip';
 import { LayerStack } from '@/components/common/LayerStack';
 import { Reveal } from '@/components/common/Reveal';
 import { trackOnce } from '@/lib/analytics';
@@ -8,6 +7,8 @@ import type { Project } from '@/content';
 import { useContent } from '@/hooks/useContent';
 import { useLang } from '@/hooks/useLang';
 import { heroShot, heroShotAltEn } from '@/content/heroShot';
+import { testsOf } from '@/content/me';
+import { projects as ptProjects } from '@/content/projects';
 import type { Shot } from '@/content';
 
 const external =
@@ -34,7 +35,33 @@ function Heading({ p, index, total, titleId }: { p: Project; index: number; tota
   );
 }
 
-function Points({ p }: { p: Project }) {
+/**
+ * Ficha tecnica do projeto, em fonte monoespacada: a assinatura visual do site. So dados que ja estao
+ * no projeto (stack, testes contados no README e se o codigo e publico). O status ja esta no selo.
+ */
+function SpecSheet({ p }: { p: Project }) {
+  const { spec } = useContent().projectsContent.labels;
+  // Os testes sao contados no texto em portugues (o mesmo que gera o /me.json).
+  const pt = ptProjects.find((x) => x.id === p.id);
+  const tests = pt ? testsOf(pt) : undefined;
+  const rows: [string, string][] = [
+    [spec.stack, p.stack.join(' · ')],
+    ...(tests ? [[spec.tests, `${tests.aproximado ? '~' : ''}${tests.total} ${spec.testsUnit}`] as [string, string]] : []),
+    [spec.code, p.repo ? spec.codePublic : spec.codePrivate],
+  ];
+  return (
+    <dl aria-label={`${spec.title}: ${p.title}`} className="spec-sheet mono grid gap-y-2 border-y border-white/10 py-4 text-[0.8125rem] leading-snug">
+      {rows.map(([k, v]) => (
+        <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3">
+          <dt className="uppercase tracking-wider text-muted-foreground">{k}</dt>
+          <dd className={k === spec.tests ? 'text-signal' : 'text-foreground/90'}>{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export function Points({ p }: { p: Project }) {
   const { projectsContent: { labels }, uiText } = useContent();
   return (
     <>
@@ -91,7 +118,7 @@ function Links({ p }: { p: Project }) {
   );
 }
 
-function Architecture({ p }: { p: Project }) {
+export function Architecture({ p }: { p: Project }) {
   const { labels } = useContent().projectsContent;
   if (!p.layers) return null;
   return (
@@ -102,7 +129,7 @@ function Architecture({ p }: { p: Project }) {
   );
 }
 
-function Findings({ p }: { p: Project }) {
+export function Findings({ p }: { p: Project }) {
   const { labels } = useContent().projectsContent;
   if (!p.findings) return null;
   return (
@@ -197,9 +224,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
             <p className="border-l-2 border-signal pl-4 text-base font-medium leading-snug text-foreground">{p.result}</p>
           )}
           <p className="leading-relaxed text-muted-foreground">{p.pitch}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {p.stack.map((s) => <Chip key={s} label={s} />)}
-          </div>
+          <SpecSheet p={p} />
           <div><Links p={p} /></div>
         </Reveal>
       </div>

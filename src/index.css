@@ -37,8 +37,9 @@
   --surface-border: transparent;
   --hairline: hsl(0 0% 100% / 0.08);
 
-  /* Visual em preto e branco: o "destaque" e o proprio branco (links, estados, foco, linhas). */
-  --signal: #fff;
+  /* Preto e branco com UMA cor propria, usada pouco: status, resultado, numeros, estado ativo e foco.
+   * Vermelho quente (contraste ~6:1 no preto), nao neon. O verde do WhatsApp fica so no icone. */
+  --signal: #ff5a45;
   --signal-foreground: #000;
 
   /* Linguagem de movimento (cinematografica): 2 easings e 3 duracoes, usados no site todo. */
@@ -298,25 +299,14 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
     mask-composite: intersect;
   }
 }
-.name-marquee {
-  display: flex;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: clamp(4rem, min(11vw, 15svh), 11rem);
+.name-static h1 {
+  /* Cabe inteiro em qualquer largura: ~6 em de largura para "Matheus Ansel". */
+  font-size: min(calc((100vw - 3rem) / 6.3), 15svh, 11rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.05;
-  user-select: none;
+  white-space: nowrap;
 }
-.name-track {
-  display: flex;
-  flex-shrink: 0;
-  gap: 0.22em;
-  padding-right: 0.22em;
-  animation: marquee 26s linear infinite;
-}
-.name-track h1 { font: inherit; letter-spacing: inherit; line-height: inherit; }
-@keyframes marquee { to { transform: translate3d(-100%, 0, 0); } }
 
 /* Botao de contorno: no hover, um preenchimento branco sobe de baixo e o texto fica preto. */
 .fill-hover {
@@ -442,6 +432,11 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 .menu-lines.is-open::before { transform: rotate(45deg); }
 .menu-lines.is-open::after { transform: rotate(-45deg); }
 
+/* Trilho de cartoes no celular: rolagem horizontal com encaixe, sem barra visivel. */
+.card-rail { scrollbar-width: none; }
+.card-rail::-webkit-scrollbar { display: none; }
+.card-rail:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+
 /* Lista de projetos: a captura fica sempre a vista; no hover a imagem cresce de leve. */
 @media (hover: hover) and (pointer: fine) {
   .project-row .tile-media img { transition: transform 600ms var(--ease-out); }
@@ -471,13 +466,6 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 }
 .tile[data-spot]::after { opacity: 1; }
 
-/* Botao magnetico: o PointerFx escreve --tx/--ty; a volta ao lugar e suave. */
-[data-magnetic] {
-  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
-  transition-property: color, background-color, border-color, opacity, transform;
-  transition-duration: var(--dur-fast), var(--dur-fast), var(--dur-fast), var(--dur-fast), 450ms;
-  transition-timing-function: var(--ease-out);
-}
 
 /* Botao redondo do menu: cresce quando a pessoa sai do topo. */
 .menu-button {
@@ -578,11 +566,8 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 :root[data-perf="lite"] #hero [data-reveal] .word-inner,
 :root[data-perf="lite"] #hero [data-reveal] img { animation: none; }
 :root[data-perf="lite"] .intro-curtain { display: none !important; }
-:root[data-perf="lite"] .name-track { animation: none; }
-:root[data-perf="lite"] .name-track + .name-track { display: none; }
 :root[data-perf="lite"] .side-panel, :root[data-perf="lite"] .panel-link { opacity: 1; }
 :root[data-perf="lite"] .tile::after { display: none; }
-:root[data-perf="lite"] [data-magnetic] { transform: none; }
 :root[data-perf="lite"] .tilt,
 :root[data-perf="lite"] .layer,
 :root[data-perf="lite"] .depth { transform: none !important; will-change: auto; }

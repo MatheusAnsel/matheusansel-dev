@@ -8,6 +8,7 @@ import type {
   experienceContent,
   heroContent,
   moreProjectsContent,
+  compactProjectsContent,
   projectsContent,
   qualityContent,
   securityContent,
@@ -70,16 +71,6 @@ export const experienceEn: Experience[] = [
       'Remote support with TeamViewer when the issue is software',
     ],
   },
-  {
-    title: 'Online community management (volunteer)',
-    period: 'Feb 2023 – Dec 2024',
-    description: 'Led the management team of a community with about 230 daily active members.',
-    items: [
-      'Grew the team from 8 to as many as 56 people',
-      'Recruited, selected and trained about 30 members',
-      'About 6 large events and several smaller ones',
-    ],
-  },
 ];
 
 /** Os quatro CVs em ingles: rotulo, descricao e o PDF em ingles (gerado por scripts/cv/build_cvs.py). */
@@ -101,10 +92,6 @@ export const certificationsEn: Certification[] = [
   { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Networking Basics', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'AWS Cloud Practitioner Essentials (course)', issuer: 'Amazon Web Services', year: '2026' },
-  { title: 'Google Analytics Certification', issuer: 'Google', year: '2026' },
-  { title: 'AI Foundations and Applied AI Foundations', issuer: 'OpenAI', year: '2026' },
-  { title: 'AI Fluency: Framework and Foundations and Introduction to Claude Cowork', issuer: 'Anthropic', year: '2026' },
-  { title: 'Introduction to the Java Platform', issuer: 'DIO', year: '2026' },
   { title: 'Programming Fundamentals with C# and .NET', issuer: 'Udemy', year: '2026' },
 ];
 
@@ -143,7 +130,21 @@ export const projectsContentEn: typeof projectsContent = {
     findingsTitle: 'Findings and fixes',
     details: 'View architecture and engineering highlights',
     detailsFindings: 'View findings and fixes',
+    spec: {
+      title: 'Spec sheet',
+      stack: 'Stack',
+      tests: 'Tests',
+      testsUnit: 'automated',
+      code: 'Code',
+      codePublic: 'Public on GitHub',
+      codePrivate: 'Private',
+    },
   },
+};
+
+export const compactProjectsContentEn: typeof compactProjectsContent = {
+  title: 'Other projects',
+  description: 'Websites delivered to clients and projects in development.',
 };
 
 export const moreProjectsContentEn: typeof moreProjectsContent = {

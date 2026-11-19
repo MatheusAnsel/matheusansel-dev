@@ -37,7 +37,22 @@ export const projectsContent = {
     findingsTitle: 'Achados e correções',
     details: 'Ver arquitetura e pontos de engenharia',
     detailsFindings: 'Ver achados e correções',
+    spec: {
+      title: 'Ficha técnica',
+      stack: 'Stack',
+      tests: 'Testes',
+      testsUnit: 'automatizados',
+      code: 'Código',
+      codePublic: 'Público no GitHub',
+      codePrivate: 'Não público',
+    },
   },
+};
+
+/** Projetos que nao estao entre os 4 em destaque: cartoes compactos, para a pagina nao ficar longa. */
+export const compactProjectsContent = {
+  title: 'Outros projetos',
+  description: 'Sites entregues a clientes e projetos em desenvolvimento.',
 };
 
 export const moreProjectsContent = {
