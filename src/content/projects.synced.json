@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T06:41:53.349Z",
+  "generatedAt": "2026-11-19T07:34:16.752Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -195,7 +195,7 @@
         "GraphQL"
       ],
       "demo": "https://ecanbuy.vercel.app/",
-      "readme": "14207a8",
+      "readme": "f2be77b",
       "shots": [
         {
           "src": "/synced/ecanbuy-1-b6a48cab.png",
@@ -283,7 +283,7 @@
       {
         "repo": "MatheusAnsel/syre",
         "title": "Syre",
-        "pitch": "Controle financeiro com clientes, fornecedores, estoque, vendas e contas a receber. 280 testes automatizados, refresh token rotativo, perfis de acesso e API em OpenAPI.",
+        "pitch": "Controle financeiro com clientes, fornecedores, estoque, vendas e contas a receber. 290 testes automatizados, refresh token rotativo, perfis de acesso e API em OpenAPI.",
         "stack": [
           "React",
           "Node.js",
@@ -337,6 +337,6 @@
         }
       }
     ],
-    "readme": "4fa788c"
+    "readme": "322388c"
   }
 }
