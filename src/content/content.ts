@@ -10,7 +10,7 @@ export const heroContent = {
     github: { label: 'Ver GitHub', href: developerInfo.socials.github },
     linkedin: { label: 'LinkedIn', href: developerInfo.socials.linkedin },
     // Leva para a escolha entre os quatro curriculos, no contato.
-    cv: { label: 'Baixar CV', href: '#curriculos' },
+    cv: { label: 'Ver currículos', href: '#curriculos' },
   },
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [

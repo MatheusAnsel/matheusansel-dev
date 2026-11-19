@@ -19,8 +19,8 @@ export function Experience() {
                     <h4 className="font-medium">{e.title}</h4>
                     <span className="text-sm text-muted-foreground">{e.period}</span>
                   </div>
-                  <p className="mt-1.5 text-sm text-muted-foreground">{e.description}</p>
-                  <ul className="mt-3 grid gap-1 text-sm text-foreground/85 list-disc pl-5 marker:text-signal">
+                  <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{e.description}</p>
+                  <ul className="mt-3 grid gap-1.5 text-[0.9375rem] text-foreground/85 list-disc pl-5 marker:text-signal">
                     {e.items.map((it) => <li key={it}>{it}</li>)}
                   </ul>
                 </Reveal>

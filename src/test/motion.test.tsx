@@ -66,10 +66,15 @@ describe('foto, contadores e vitrine', () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
   });
 
-  it('cada projeto e uma linha com previa; os detalhes da oficina trazem a tela da gestao', async () => {
+  it('cada projeto mostra a captura a vista (sem depender de hover); os detalhes da oficina trazem a gestao', async () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
-    expect((html.match(/data-preview="/g) ?? []).length).toBeGreaterThanOrEqual(5);
+    expect(html).not.toContain('data-preview');
+    for (const id of ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd']) {
+      const row = html.slice(html.indexOf(`id="project-${id}"`));
+      const head = row.slice(0, row.indexOf('<details'));
+      expect(head, id).toMatch(/<figure[^>]*tile-media(?![^"]*lg:hidden)[^>]*>\s*<img/);
+    }
     const oficina = html.slice(html.indexOf('id="project-oficina"'));
     expect(oficina.slice(0, oficina.indexOf('</article>'))).toContain('/hero/oficina-gestao.webp');
   });

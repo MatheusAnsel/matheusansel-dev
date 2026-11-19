@@ -26,8 +26,8 @@ export function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-end md:justify-between lg:px-8">
         <div className="flex gap-12">
           <div>
-            <p className={label}>{t.version}</p>
-            <p className="mt-2 text-sm">{year} ©</p>
+            <p className={label}>{t.place}</p>
+            <p className="mt-2 text-sm">{developerInfo.location}</p>
           </div>
           <div>
             <p className={label}>{t.localTime}</p>

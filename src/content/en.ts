@@ -117,7 +117,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
     projects: 'Explore projects',
     github: 'View GitHub',
     linkedin: 'LinkedIn',
-    cv: 'Download CV',
+    cv: 'View resumes',
   },
   proof: [
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
@@ -276,6 +276,7 @@ export interface ProjectEn {
   points: { tag: PointTag; text: string }[];
   shotsCaption?: string;
   note?: string;
+  result?: string;
   findings?: Finding[];
 }
 
@@ -287,6 +288,7 @@ export const projectsEn: Record<string, ProjectEn> = {
     title: 'Auto Repair Shop System',
     kicker: 'Parada 799 · real client',
     status: 'In production',
+    result: 'In use at the shop, with more than 20 vehicles registered and the website verified in Google Search Console.',
     pitch:
       'The shop did not show up in searches and did not know whose car was whose or what was wrong with it. I built it on my own, from requirements gathering to deployment: a website on its own domain with local SEO and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. The automated WhatsApp quote flow is already built but not yet switched on with Meta: for now the buttons open a chat directly with the shop.',
     layersLabel: 'System flow',

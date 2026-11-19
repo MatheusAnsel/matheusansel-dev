@@ -44,7 +44,7 @@ export function MoreProjects() {
                     {p.language && <span className="eyebrow">{p.language}</span>}
                   </div>
                   <h4 id={id} className="mt-3 text-2xl font-bold tracking-tight">{p.title}</h4>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.pitch}</p>
+                  <p className="mt-3 text-base leading-relaxed text-muted-foreground">{p.pitch}</p>
                   {p.stack.length > 0 && (
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {p.stack.map((s) => <Chip key={s} label={s} />)}

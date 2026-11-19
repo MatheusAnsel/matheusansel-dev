@@ -41,7 +41,7 @@ function Points({ p }: { p: Project }) {
       <h4 className="eyebrow mb-3">{labels.engineering}</h4>
       <ul className="grid gap-3">
         {p.points.map((pt) => (
-          <li key={pt.text} className="flex gap-3 text-sm leading-relaxed">
+          <li key={pt.text} className="flex gap-3 text-[0.9375rem] leading-relaxed">
             <span className="mt-px w-[4.6rem] shrink-0 text-xs font-medium text-foreground">{uiText.tags[pt.tag] ?? pt.tag}</span>
             <span className="text-foreground/90">{pt.text}</span>
           </li>
@@ -80,12 +80,13 @@ function Links({ p }: { p: Project }) {
             <span className="sr-only">{uiText.newTab}</span>
           </a>
         ) : (
-          <span className={`${external} border border-white/15 text-muted-foreground`}>
-            <Lock aria-hidden className="size-4" /> {labels.privateCode}
+          // Etiqueta, nao botao: nao ha nada para clicar.
+          <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Lock aria-hidden className="size-3.5" /> {labels.privateCode}
           </span>
         )}
       </div>
-      {p.note && <p className="mt-3 text-sm text-muted-foreground leading-relaxed max-w-md">{p.note}</p>}
+      {p.note && <p className="mt-3 text-[0.9375rem] text-muted-foreground leading-relaxed max-w-md">{p.note}</p>}
     </>
   );
 }
@@ -147,10 +148,10 @@ function useProjectView(id: string, ref: RefObject<HTMLElement>) {
 }
 
 /**
- * Um projeto como linha de uma lista grande: titulo enorme a esquerda, resumo, tecnologias e links a
- * direita. No desktop, passar o mouse na linha mostra a captura do projeto seguindo o cursor
- * (ProjectPreview) e clicar nela abre os detalhes. No celular a captura aparece na propria linha.
- * Pontos de engenharia, arquitetura, achados e demais capturas ficam no bloco recolhivel.
+ * Um projeto como linha de uma lista grande: titulo e captura real a esquerda, resultado, resumo,
+ * tecnologias e links a direita. A captura aparece sempre, no desktop e no celular, sem depender
+ * de hover. Clicar na linha abre os detalhes (pontos de engenharia, arquitetura, achados e as demais
+ * capturas, no bloco recolhivel).
  */
 export function ProjectStage({ project: p, index, total }: Props) {
   const ref = useRef<HTMLElement>(null);
@@ -175,20 +176,26 @@ export function ProjectStage({ project: p, index, total }: Props) {
   return (
     <article ref={ref} id={`project-${p.id}`} aria-labelledby={titleId} className="project-row border-t border-white/15">
       <div
-        data-preview={first ? index : undefined}
         onClick={onHeadClick}
-        className="mx-auto grid max-w-6xl gap-6 px-6 py-10 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-14"
+        className="mx-auto grid max-w-6xl gap-6 px-6 py-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8 lg:px-8 lg:py-14"
       >
         <Reveal className="lg:col-span-7">
           <Heading p={p} index={index} total={total} titleId={titleId} />
         </Reveal>
         {first && (
-          <Reveal as="figure" variant="clip" className="tile-media rounded-2xl lg:hidden">
+          <Reveal
+            as="figure"
+            variant="clip"
+            className="tile-media overflow-hidden rounded-2xl border border-white/10 lg:col-span-7 lg:col-start-1 lg:row-start-2"
+          >
             <img src={first.src} alt={first.alt} width={first.width} height={first.height} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
             {p.shotsCaption && <figcaption className="sr-only">{p.shotsCaption}</figcaption>}
           </Reveal>
         )}
-        <Reveal delay={120} className="grid content-start gap-5 lg:col-span-5 lg:pt-12">
+        <Reveal delay={120} className="grid content-start gap-5 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1 lg:pt-12">
+          {p.result && (
+            <p className="border-l-2 border-signal pl-4 text-base font-medium leading-snug text-foreground">{p.result}</p>
+          )}
           <p className="leading-relaxed text-muted-foreground">{p.pitch}</p>
           <div className="flex flex-wrap gap-1.5">
             {p.stack.map((s) => <Chip key={s} label={s} />)}
@@ -205,11 +212,6 @@ export function ProjectStage({ project: p, index, total }: Props) {
         <div className="grid gap-10 pb-12 pt-4 lg:grid-cols-2 lg:gap-14">
           <div className="grid content-start gap-10">
             <div><Points p={p} /></div>
-            {first && (
-              <div className="hidden overflow-hidden rounded-2xl lg:block">
-                <img src={first.src} alt="" width={first.width} height={first.height} loading="lazy" decoding="async" className="block h-auto w-full" />
-              </div>
-            )}
           </div>
           <div className="grid content-start gap-10">
             <Architecture p={p} />
