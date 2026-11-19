@@ -76,16 +76,6 @@ export const experience: Experience[] = [
       'Suporte remoto via TeamViewer quando o problema é de software',
     ],
   },
-  {
-    title: 'Gestão de comunidade online (voluntário)',
-    period: 'fev/2023 – dez/2024',
-    description: 'Liderança da equipe de gestão de uma comunidade com cerca de 230 membros ativos por dia.',
-    items: [
-      'Equipe cresceu de 8 para até 56 pessoas',
-      'Cerca de 30 integrantes recrutados, selecionados e treinados',
-      'Cerca de 6 eventos de grande porte e vários menores',
-    ],
-  },
 ];
 
 export interface CvOption {
@@ -140,9 +130,5 @@ export const certifications: Certification[] = [
   { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Conceitos Básicos de Redes', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'AWS Cloud Practitioner Essentials (curso)', issuer: 'Amazon Web Services', year: '2026' },
-  { title: 'Certificação do Google Analytics', issuer: 'Google', year: '2026' },
-  { title: 'AI Foundations e Applied AI Foundations', issuer: 'OpenAI', year: '2026' },
-  { title: 'AI Fluency: Framework and Foundations e Introduction to Claude Cowork', issuer: 'Anthropic', year: '2026' },
-  { title: 'Introdução à Plataforma Java', issuer: 'DIO', year: '2026' },
   { title: 'Fundamentos de Programação com C# e .NET', issuer: 'Udemy', year: '2026' },
 ];

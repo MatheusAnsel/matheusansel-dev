@@ -14,10 +14,9 @@ const iconLink =
 
 /**
  * Topo: no desktop o retrato ocupa o lado direito e se dissolve no preto, o texto fica a esquerda e o
- * nome atravessa a base numa faixa em movimento. Abaixo de 1024 px o retrato vira uma faixa baixa,
+ * nome fica grande e parado na base. Abaixo de 1024 px o retrato vira uma faixa baixa,
  * para cargo, resumo e "Explorar projetos" caberem na primeira tela. Ordem do texto: cargo e prova
- * primeiro, convite de orcamento depois dos botoes. O <h1> e a primeira passagem do nome; as
- * repeticoes sao decorativas (aria-hidden).
+ * primeiro, convite de orcamento depois dos botoes. O nome e o <h1>.
  */
 export function Hero() {
   const { developerInfo, heroContent, uiText } = useContent();
@@ -63,7 +62,6 @@ export function Hero() {
               <a
                 href={ctas.projects.href}
                 data-track="hero_explorar_projetos"
-                data-magnetic=""
                 className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-white/85"
               >
                 {ctas.projects.label}
@@ -88,19 +86,9 @@ export function Hero() {
           </div>
         </div>
 
-        <Reveal delay={250} className="name-marquee relative order-2 -mt-14 lg:order-3 lg:mt-0 lg:pb-4">
-          <div className="name-track">
-            <h1 id="hero-title">{name}</h1>
-            <span aria-hidden>—</span>
-          </div>
-          <div aria-hidden className="name-track">
-            <span>{name}</span>
-            <span>—</span>
-          </div>
-          <div aria-hidden className="name-track">
-            <span>{name}</span>
-            <span>—</span>
-          </div>
+        {/* Nome grande e parado, alinhado ao texto (sem a faixa em movimento). */}
+        <Reveal delay={250} className="name-static relative order-2 mx-auto -mt-12 w-full max-w-6xl px-6 lg:order-3 lg:mt-0 lg:px-8 lg:pb-6">
+          <h1 id="hero-title">{name}</h1>
         </Reveal>
       </div>
 

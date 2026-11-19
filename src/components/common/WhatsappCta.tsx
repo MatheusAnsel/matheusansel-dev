@@ -17,16 +17,16 @@ export function WhatsappBanner({ className }: { className?: string }) {
       rel="noreferrer"
       data-track="hero_whatsapp_orcamento"
       className={cn(
-        'group inline-flex max-w-full items-center gap-3 rounded-full border border-white/20 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-sm transition-colors hover:border-[#25D366]/70 min-h-11',
+        'group inline-flex max-w-full items-center gap-3 rounded-full border border-white/20 py-1.5 pl-1.5 pr-4 text-sm transition-colors hover:border-white/60 min-h-11',
         className,
       )}
     >
-      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-black">
+      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white/[0.08] text-[#25D366]">
         <FaWhatsapp aria-hidden className="size-[1.1rem]" />
       </span>
       <span className="leading-snug">
         <span className="text-foreground/90">{w.question}</span>{' '}
-        <span className="font-semibold text-foreground underline decoration-[#25D366]/60 underline-offset-4 group-hover:decoration-[#25D366]">
+        <span className="font-semibold text-foreground underline decoration-white/40 underline-offset-4 group-hover:decoration-white">
           {w.cta}
         </span>
       </span>
@@ -66,7 +66,7 @@ export function WhatsappFloat() {
       aria-hidden={!visible}
       tabIndex={visible ? undefined : -1}
       className={cn(
-        'fixed bottom-4 right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-black shadow-lg shadow-black/40 transition-all duration-300 hover:bg-[#3ee07a] sm:bottom-6 sm:right-6',
+        'fixed bottom-4 right-4 z-40 inline-flex size-14 items-center justify-center rounded-full bg-white text-[#128C4A] shadow-lg shadow-black/40 transition-all duration-300 hover:bg-white/90 sm:bottom-6 sm:right-6',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
       )}
     >

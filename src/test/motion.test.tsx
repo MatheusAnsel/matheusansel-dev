@@ -70,10 +70,15 @@ describe('foto, contadores e vitrine', () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
     expect(html).not.toContain('data-preview');
-    for (const id of ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd']) {
+    for (const id of ['oficina', 'syre', 'itsm', 'brasil-econ']) {
       const row = html.slice(html.indexOf(`id="project-${id}"`));
       const head = row.slice(0, row.indexOf('<details'));
       expect(head, id).toMatch(/<figure[^>]*tile-media(?![^"]*lg:hidden)[^>]*>\s*<img/);
+    }
+    // Os demais aparecem em cartoes compactos, tambem com a captura a vista.
+    for (const id of ['jotajogadbd', 'silva-pneus', 'ecanbuy', 'barbearia']) {
+      const card = html.slice(html.indexOf(`id="project-${id}"`));
+      expect(card.slice(0, card.indexOf('<details')), id).toMatch(/<img /);
     }
     const oficina = html.slice(html.indexOf('id="project-oficina"'));
     expect(oficina.slice(0, oficina.indexOf('</article>'))).toContain('/hero/oficina-gestao.webp');

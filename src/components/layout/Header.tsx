@@ -73,7 +73,6 @@ export function Header() {
             <a
               href="#contact"
               data-track="header_contato"
-              data-magnetic=""
               className={cn('hidden min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/85 sm:inline-flex', fade, hide && gone)}
             >
               {uiText.contactButton}
@@ -83,7 +82,6 @@ export function Header() {
               ref={button}
               type="button"
               onClick={() => setOpen(!open)}
-              data-magnetic=""
               className={cn(
                 'menu-button relative z-[60] inline-flex size-12 items-center justify-center rounded-full',
                 open ? 'bg-black text-white' : 'bg-white text-black',

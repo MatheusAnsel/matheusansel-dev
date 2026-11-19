@@ -10,7 +10,7 @@ const pill =
 
 /**
  * Fecho do site: uma "folha" mais clara com o topo arredondado que sobe por cima do conteudo, o
- * convite em letras grandes com a foto, um botao redondo magnetico para o WhatsApp, e-mail, LinkedIn
+ * convite em letras grandes com a foto, um botao redondo para o WhatsApp, e-mail, LinkedIn
  * e os quatro curriculos por tipo de vaga (em ingles quando o site esta em EN).
  */
 export function Contact() {
@@ -37,7 +37,6 @@ export function Contact() {
             target="_blank"
             rel="noreferrer"
             data-track="contato_fale_comigo"
-            data-magnetic="strong"
             className="absolute right-6 top-0 inline-flex size-32 -translate-y-1/2 items-center justify-center rounded-full bg-white text-center font-semibold text-black hover:bg-white/90 md:right-[12%] md:size-44 md:text-lg"
           >
             <span>{t.talk}</span>
