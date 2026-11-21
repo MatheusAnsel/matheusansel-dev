@@ -6,6 +6,7 @@ import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
 import { usePage } from '@/hooks/usePage';
+import { SERVICES_PATH } from '@/lib/route';
 import { cn } from '@/lib/utils';
 
 // Some da barra quando a pessoa sai do topo; no lugar entra o botao redondo do menu.
@@ -81,6 +82,16 @@ export function Header() {
                 </a>
               );
             })}
+            {/* Da Home para /servicos: separado das secoes por um traco, porque leva a outra pagina. */}
+            {!isServices && (
+              <a
+                href={SERVICES_PATH}
+                data-track="header_servicos"
+                className="ml-1 border-l border-white/20 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {uiText.servicesLink}
+              </a>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -137,6 +148,17 @@ export function Header() {
               {l.name}
             </a>
           ))}
+          {!isServices && (
+            <a
+              href={SERVICES_PATH}
+              onClick={() => setOpen(false)}
+              data-track="header_servicos_mobile"
+              style={{ '--i': navLinks.length } as CSSProperties}
+              className="panel-link mt-4 border-t border-black/15 pt-4 text-2xl font-semibold tracking-tight text-black/70 sm:text-3xl"
+            >
+              {uiText.servicesLink}
+            </a>
+          )}
         </nav>
         <div className="mt-auto">
           <p className="text-xs font-medium uppercase tracking-widest text-black/50">{t.socials}</p>

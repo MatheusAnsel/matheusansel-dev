@@ -59,6 +59,20 @@ describe('precos', () => {
   });
 });
 
+describe('caminhos ate /servicos', () => {
+  it('a Home leva a /servicos pelo menu do topo, pelo menu lateral, pelo contato e pelo rodape', () => {
+    const { container } = render(
+      <PageContext.Provider value="home">
+        <Header />
+        <Footer />
+      </PageContext.Provider>,
+    );
+    ['header_servicos', 'header_servicos_mobile', 'footer_servicos'].forEach((track) => {
+      expect(container.querySelector(`[data-track="${track}"]`), track).toHaveAttribute('href', '/servicos');
+    });
+  });
+});
+
 describe('pagina de servicos', () => {
   it('tem as secoes, os precos e todo botao de orcamento abre o WhatsApp com a mensagem de orcamento', () => {
     const { container } = renderServicesPage();
