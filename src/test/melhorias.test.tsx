@@ -9,10 +9,8 @@ afterEach(() => {
 });
 
 describe('menu', () => {
-  it('tem quatro destinos e Seguranca, Testes e Experiencia contam para o item certo', () => {
+  it('tem quatro destinos e Experiencia conta para o item certo', () => {
     expect(navLinks.map((l) => l.name)).toEqual(['Início', 'Projetos', 'Como construo', 'Sobre e trajetória', 'Contato']);
-    expect(navHrefFor('security')).toBe('#stack');
-    expect(navHrefFor('quality')).toBe('#stack');
     expect(navHrefFor('experience')).toBe('#about');
     expect(navHrefFor('contact')).toBe('#contact');
     expect(navHrefFor('inexistente')).toBeUndefined();
@@ -20,7 +18,7 @@ describe('menu', () => {
 
   it('acompanha todas as secoes do menu sem repetir id', () => {
     expect(new Set(navSectionIds).size).toBe(navSectionIds.length);
-    expect(navSectionIds).toEqual(expect.arrayContaining(['hero', 'projects', 'stack', 'security', 'quality', 'about', 'experience', 'contact']));
+    expect(navSectionIds).toEqual(['hero', 'projects', 'stack', 'about', 'experience', 'contact']);
   });
 });
 

@@ -9,14 +9,14 @@ export const heroContent = {
     projects: { label: 'Explorar projetos', href: '#projects' },
     github: { label: 'Ver GitHub', href: developerInfo.socials.github },
     linkedin: { label: 'LinkedIn', href: developerInfo.socials.linkedin },
-    // Leva para a escolha entre os quatro curriculos, no contato.
+    // Leva para a escolha entre os curriculos, no contato.
     cv: { label: 'Ver currículos', href: '#curriculos' },
   },
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [
     { label: 'Em produção', text: 'Sistema de gestão em uso numa oficina mecânica real, com mais de 20 veículos cadastrados', href: '#project-oficina' },
-    { label: 'Testes', text: `Cerca de ${qualityStats.total} testes automatizados nos projetos, rodando no CI a cada push`, href: '#quality' },
-    { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#security' },
+    { label: 'Testes', text: `Cerca de ${qualityStats.total} testes automatizados nos projetos, rodando no CI a cada push`, href: '#project-syre' },
+    { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#project-itsm' },
     { label: 'Clientes', text: 'Sites e sistemas feitos para uma oficina, uma borracharia móvel e um criador de conteúdo', href: '#projects' },
   ],
 };
@@ -111,14 +111,15 @@ export const aboutContent = {
 export const contactContent = {
   title: 'Contato',
   description:
-    'Procuro vaga de Analista de Sistemas, Desenvolvedor Full Stack ou Back-end, e tenho currículo também para Dados e Suporte de TI. Tem um site ou sistema para fazer? Também atendo.',
+    'Procuro vaga de Analista de Sistemas, Desenvolvedor Full Stack ou Back-end, no Rio de Janeiro ou remoto.',
+  services: { text: 'Tem um negócio e precisa de site ou sistema?', link: 'Veja os serviços e preços' },
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Baixar CV' },
   },
   cvs: {
     title: 'Currículos',
-    description: 'Uma versão para cada tipo de vaga. Todas em PDF, com uma página.',
+    description: 'Uma versão para cada vaga. Em PDF, com uma página.',
     download: 'Baixar PDF',
   },
 };
@@ -130,14 +131,11 @@ export const whatsappNumber = developerInfo.phone.replace(/\D/g, '');
 export const whatsappLink = (message: string) =>
   `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-/** Botao flutuante de orcamento: para quem tem uma ideia de site ou sistema. */
+/** WhatsApp do contato da Home (recrutador). O orcamento de site/sistema fica em services.ts. */
 export const whatsappContent = {
-  question: 'Tem uma ideia de site ou sistema?',
-  cta: 'Peça um orçamento',
   // O botao do contato mostra o proprio numero.
   contactLabel: '(21) 98691-9858',
-  ariaLabel: 'Pedir orçamento de site ou sistema pelo WhatsApp',
-  message: 'Olá, Matheus! Vi seu portfólio e tenho uma ideia de site/sistema. Podemos conversar sobre um orçamento?',
+  message: 'Olá, Matheus! Vi seu portfólio e gostaria de conversar.',
 };
 
 /** Textos pequenos de interface (rotulos acessiveis, menu, 404, carregamento). */
@@ -153,6 +151,7 @@ export const uiText = {
   openMenu: 'Abrir menu',
   closeMenu: 'Fechar menu',
   contactButton: 'Contato',
+  servicesLink: 'Serviços',
   email: 'E-mail',
   tags: { Segurança: 'Segurança', Dados: 'Dados', Testes: 'Testes', Infra: 'Infra', Produto: 'Produto' } as Record<string, string>,
   notFound: {

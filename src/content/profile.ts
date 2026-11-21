@@ -14,7 +14,7 @@ export const developerInfo = {
   location: 'Rio de Janeiro, RJ, Brasil (aberto a remoto)',
   email: 'contato.matheusansel@gmail.com',
   phone: '+55 (21) 98691-9858',
-  availability: 'Disponível para vagas de Analista de Sistemas, Full Stack ou Back-end, e para projetos de site e sistema.',
+  availability: 'Disponível para vagas de Analista de Sistemas, Full Stack ou Back-end.',
   /** CV padrao (desenvolvedor). Os quatro por tipo de vaga ficam em cvOptions; em ingles, cvOptionsEn. */
   cvUrl: '/cv-matheus-ansel-desenvolvedor.pdf',
   socials: {
@@ -85,8 +85,12 @@ export interface CvOption {
   href: string;
 }
 
-/** Os quatro curriculos por tipo de vaga (gerados por scripts/cv/build_cvs.py). */
-export const cvOptions: CvOption[] = [
+/**
+ * Todos os curriculos por tipo de vaga (gerados por scripts/cv/build_cvs.py). Os PDFs continuam
+ * publicados para mandar por link quando a vaga pedir, mas o site so mostra os de `featuredCvIds`:
+ * curriculo demais na vitrine passa a impressao de "aceito qualquer vaga".
+ */
+export const allCvOptions: CvOption[] = [
   {
     id: 'desenvolvedor',
     label: 'Desenvolvedor Back-end / Full Stack',
@@ -112,6 +116,10 @@ export const cvOptions: CvOption[] = [
     href: '/cv-matheus-ansel-suporte-ti.pdf',
   },
 ];
+
+/** Curriculos visiveis no site, na ordem: os dois cargos-alvo. */
+export const featuredCvIds = ['desenvolvedor', 'analista-sistemas'];
+export const cvOptions: CvOption[] = allCvOptions.filter((c) => featuredCvIds.includes(c.id));
 
 export const education = {
   title: 'Tecnologia em Análise e Desenvolvimento de Sistemas',

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
+import { usePage } from '@/hooks/usePage';
+import { SERVICES_PATH } from '@/lib/route';
 
 /** Hora no Rio, atualizada a cada meio minuto. So no navegador (vazio no HTML pre-renderizado). */
 function useLocalTime() {
@@ -16,9 +18,13 @@ function useLocalTime() {
 }
 
 export function Footer() {
-  const { developerInfo, footerText, uiText } = useContent();
+  const { developerInfo, footerText, uiText, services } = useContent();
   const t = useMotionText();
   const time = useLocalTime();
+  // Liga as duas paginas: da Home para os servicos, e dos servicos de volta ao portfolio.
+  const other = usePage() === 'services'
+    ? { href: '/', label: services.portfolioLink.label, track: 'footer_portfolio' }
+    : { href: SERVICES_PATH, label: uiText.servicesLink, track: 'footer_servicos' };
   const year = new Date().getFullYear();
   const label = 'text-xs font-medium uppercase tracking-widest text-muted-foreground';
   return (
@@ -40,6 +46,7 @@ export function Footer() {
             <a href={developerInfo.socials.github} target="_blank" rel="noreferrer" data-track="footer_github" className="link-underline inline-flex min-h-11 items-center">GitHub<span className="sr-only">{uiText.newTab}</span></a>
             <a href={developerInfo.socials.linkedin} target="_blank" rel="noreferrer" data-track="footer_linkedin" className="link-underline inline-flex min-h-11 items-center">LinkedIn<span className="sr-only">{uiText.newTab}</span></a>
             <a href={`mailto:${developerInfo.email}`} data-track="footer_email" className="link-underline inline-flex min-h-11 items-center">{uiText.email}</a>
+            <a href={other.href} data-track={other.track} className="link-underline inline-flex min-h-11 items-center">{other.label}</a>
           </div>
         </div>
       </div>

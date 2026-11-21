@@ -82,21 +82,12 @@ describe('orcamento pelo WhatsApp', () => {
     expect(whatsappNumber).toBe('5521986919858');
   });
 
-  it('fica no topo do site e abre o WhatsApp com a mensagem pronta', () => {
-    render(<Hero />);
-    const link = screen.getByRole('link', { name: /Tem uma ideia de site ou sistema\?.*Peça um orçamento/ });
+  it('o contato da Home abre o WhatsApp com uma mensagem neutra, sem pedir orcamento', () => {
+    const { container } = render(<Contact />);
+    const link = container.querySelector<HTMLAnchorElement>('[data-track="contato_whatsapp"]')!;
     const url = new URL(link.getAttribute('href')!);
     expect(url.origin + url.pathname).toBe('https://wa.me/5521986919858');
-    expect(url.searchParams.get('text')).toMatch(/orçamento/);
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link.getAttribute('rel')).toContain('noreferrer');
-  });
-
-  it('em ingles, o convite e a mensagem tambem ficam em ingles', () => {
-    act(() => setLang('en'));
-    render(<Hero />);
-    const link = screen.getByRole('link', { name: /Have an idea for a website or system\?.*Get a quote/ });
-    expect(new URL(link.getAttribute('href')!).searchParams.get('text')).toMatch(/quote/);
+    expect(url.searchParams.get('text')).not.toMatch(/orçamento/);
   });
 
   it('o contato tambem tem o botao do WhatsApp', () => {

@@ -4,6 +4,7 @@ import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
 import { Reveal } from '@/components/common/Reveal';
 import { SplitWords } from '@/components/common/SplitWords';
+import { SERVICES_PATH } from '@/lib/route';
 
 const pill =
   'fill-hover inline-flex max-w-full items-center gap-2 px-5 py-4 rounded-full border border-white/25 font-medium min-h-11 sm:px-6';
@@ -11,7 +12,8 @@ const pill =
 /**
  * Fecho do site: uma "folha" mais clara com o topo arredondado que sobe por cima do conteudo, o
  * convite em letras grandes com a foto, um botao redondo para o WhatsApp, e-mail, LinkedIn
- * e os quatro curriculos por tipo de vaga (em ingles quando o site esta em EN).
+ * e os curriculos dos cargos-alvo (em ingles quando o site esta em EN). No fim, uma linha discreta
+ * leva quem tem um negocio para /servicos.
  */
 export function Contact() {
   const { contactContent, cvOptions, developerInfo, whatsappContent, whatsappHref, uiText } = useContent();
@@ -65,7 +67,7 @@ export function Contact() {
           <div id="curriculos" className="mt-20 scroll-mt-28 border-t border-white/10 pt-12">
             <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{cvs.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{cvs.description}</p>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {cvOptions.map((cv) => (
                 <li key={cv.id}>
                   <a
@@ -86,6 +88,13 @@ export function Contact() {
             </ul>
           </div>
         </Reveal>
+
+        <p className="mt-14 border-t border-white/10 pt-8 text-sm text-muted-foreground">
+          {contactContent.services.text}{' '}
+          <a href={SERVICES_PATH} data-track="contato_servicos" className="link-underline font-medium text-foreground">
+            {contactContent.services.link}
+          </a>
+        </p>
       </div>
     </section>
   );

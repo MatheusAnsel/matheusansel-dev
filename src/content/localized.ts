@@ -23,6 +23,7 @@ import { ciSteps, qualityStats, qualityTools, securityStages, stackLayers } from
 import { footerText, headerCv, navLinks } from './navigation';
 import { syncedTests } from './synced';
 import * as en from './en';
+import { servicesContent } from './services';
 import type { Lang } from '@/lib/lang';
 
 const ptContent = {
@@ -46,6 +47,8 @@ const ptContent = {
   contactContent,
   whatsappContent,
   whatsappHref: whatsappLink(whatsappContent.message),
+  services: servicesContent.pt,
+  servicesWhatsappHref: whatsappLink(servicesContent.pt.whatsapp.message),
   uiText,
   navLinks,
   headerCv,
@@ -116,6 +119,8 @@ function buildEn(): SiteContent {
     contactContent: en.contactContentEn,
     whatsappContent: en.whatsappContentEn,
     whatsappHref: whatsappLink(en.whatsappContentEn.message),
+    services: servicesContent.en,
+    servicesWhatsappHref: whatsappLink(servicesContent.en.whatsapp.message),
     uiText: en.uiTextEn,
     navLinks: navLinks.map((l) => ({ ...l, name: en.navNamesEn[l.href] ?? l.name })),
     headerCv: { ...headerCv, label: en.headerCvLabelEn },

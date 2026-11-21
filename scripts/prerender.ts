@@ -6,6 +6,8 @@
  * Le dist/index.html, gera o HTML da Home com os mesmos componentes do site (src/prerender.tsx),
  * troca o caminho das imagens pelo arquivo com hash que o build gerou e grava tudo dentro de
  * <div id="root">. Tambem gera:
+ * - dist/servicos.html: a pagina /servicos (o Cloudflare Pages serve servicos.html em /servicos), com
+ *   titulo, descricao, canonical e Open Graph proprios;
  * - dist/404.html: pagina 404 de verdade (o Cloudflare Pages a entrega com status 404);
  * - o hash do script inline na CSP de dist/_headers, no lugar de 'unsafe-inline'.
  * Se faltar algo essencial no resultado, o build falha em vez de publicar uma pagina pobre.
@@ -25,8 +27,9 @@ if (!existsSync(indexPath)) {
 
 // Import dinamico por caminho montado em tempo de execucao: o tsconfig dos scripts nao precisa
 // conhecer JSX nem o alias "@/", que so o Vite resolve.
-const { renderHome, renderNotFound } = (await import(/* @vite-ignore */ entry)) as {
+const { renderHome, renderServices, renderNotFound } = (await import(/* @vite-ignore */ entry)) as {
   renderHome: () => string;
+  renderServices: () => string;
   renderNotFound: () => string;
 };
 
@@ -57,17 +60,14 @@ const required = [
   'id="curriculos"',
   'href="/cv-matheus-ansel-desenvolvedor.pdf"',
   'href="/cv-matheus-ansel-analista-sistemas.pdf"',
-  'href="/cv-matheus-ansel-analista-dados.pdf"',
-  'href="/cv-matheus-ansel-suporte-ti.pdf"',
   'id="projects"',
   'id="project-oficina"',
   'id="project-itsm"',
-  'id="security"',
-  'id="quality"',
+  'id="stack"',
   'id="about"',
   'id="experience"',
   'id="contact"',
-  'Sessão e acesso no ITSM',
+  'href="/servicos"',
 ];
 const missing = required.filter((s) => !html.includes(s));
 if (missing.length) {
@@ -82,6 +82,40 @@ if (!source.includes(marker)) {
 
 writeFileSync(indexPath, source.replace(marker, () => `<div id="root">${html}</div>`));
 console.log(`Pre-render ok: ${(html.length / 1024).toFixed(0)} kB de HTML em dist/index.html`);
+
+// --- /servicos -------------------------------------------------------------------------------
+// Mesmo index.html, com titulo, descricao, canonical e Open Graph da pagina de servicos e sem o
+// preload da foto do topo (que so existe na Home).
+const servicesEntry = fileURLToPath(new URL('../src/content/services.ts', import.meta.url));
+const { servicesContent, pendingPrices } = (await import(/* @vite-ignore */ servicesEntry)) as {
+  servicesContent: { pt: { meta: { title: string; description: string } } };
+  pendingPrices: () => string[];
+};
+const sm = servicesContent.pt.meta;
+const servicesUrl = 'https://matheusansel.com/servicos';
+const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const servicesHtml = fixAssets(renderServices());
+const servicesRequired = ['<h1', 'id="pacotes"', 'id="casos"', 'id="como-funciona"', 'id="duvidas"', 'id="orcamento"', 'wa.me/'];
+const servicesMissing = servicesRequired.filter((s) => !servicesHtml.includes(s));
+if (servicesMissing.length) throw new Error(`/servicos pre-renderizado sem: ${servicesMissing.join(', ')}`);
+const servicesPage = source
+  .replace(/<title>[^<]*<\/title>/, `<title>${attr(sm.title)}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*"/, `$1${attr(sm.description)}"`)
+  .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${servicesUrl}"`)
+  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${servicesUrl}"`)
+  .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${attr(sm.title)}"`)
+  .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(sm.description)}"`)
+  .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${attr(sm.title)}"`)
+  .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${attr(sm.description)}"`)
+  .replace(/\s*<link rel="preload" as="image"[^>]*>/, '')
+  .replace(marker, () => `<div id="root">${servicesHtml}</div>`);
+if (!servicesPage.includes(`href="${servicesUrl}"`) || !servicesPage.includes(`<title>${attr(sm.title)}</title>`)) {
+  throw new Error('dist/servicos.html saiu sem o canonical ou o titulo proprios.');
+}
+writeFileSync(`${dist}servicos.html`, servicesPage);
+console.log('Servicos ok: dist/servicos.html');
+const pending = pendingPrices();
+if (pending.length) console.warn(`AVISO: pacotes sem preco em src/content/services.ts: ${pending.join(', ')}`);
 
 // --- 404 -------------------------------------------------------------------------------------
 // Sem canonical (apontaria para a Home) e sem preload da foto do topo; com noindex e <base>.
@@ -103,7 +137,7 @@ console.log('404 ok: dist/404.html');
 // Hash de cada <script> inline executavel (JSON-LD nao executa e nao precisa). Assim a CSP nao
 // precisa de 'unsafe-inline': um script injetado na pagina por XSS nao roda.
 const hashes = new Set<string>();
-for (const file of [indexPath, `${dist}404.html`]) {
+for (const file of [indexPath, `${dist}servicos.html`, `${dist}404.html`]) {
   const page = readFileSync(file, 'utf-8');
   for (const m of page.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) {
     hashes.add(`'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
