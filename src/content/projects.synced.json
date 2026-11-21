@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T07:34:16.752Z",
+  "generatedAt": "2026-11-21T19:23:42.604Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -55,7 +55,7 @@
         "backend": 259,
         "frontend": 31
       },
-      "readme": "d19ef54",
+      "readme": "7986a76",
       "shots": [
         {
           "src": "/synced/syre-1-c1ecf714.png",
@@ -81,7 +81,7 @@
         "Framer Motion"
       ],
       "demo": "https://streamer-landing-page-sigma.vercel.app/",
-      "readme": "719951f",
+      "readme": "bd3feaf",
       "shots": [
         {
           "src": "/synced/jotajogadbd-1-cff40f00.png",
@@ -186,6 +186,38 @@
     }
   },
   "discovered": [
+    {
+      "id": "budgeting-ai-voice",
+      "repo": "MatheusAnsel/budgeting-ai-voice",
+      "title": "Budgeting AI Voice",
+      "pitch": "API de controle de gastos com Spring Boot e Spring AI. Desafio do módulo Spring AI do Bootcamp Itaú Java com IA (DIO).",
+      "status": "Repositório público",
+      "stack": [
+        "Java",
+        "Docker",
+        "MySQL"
+      ],
+      "language": "Java",
+      "createdAt": "2026-11-21T18:47:36Z",
+      "readme": "238c2a7"
+    },
+    {
+      "id": "payment-patterns-api",
+      "repo": "MatheusAnsel/payment-patterns-api",
+      "title": "payment-patterns-api",
+      "pitch": "API REST de pagamentos de pedidos feita com Spring Boot. Aceita Pix, cartão de crédito e boleto, e cada método tem suas próprias regras de taxa, parcelamento e aprovação.",
+      "status": "Repositório público",
+      "stack": [
+        "Java",
+        "PostgreSQL",
+        "Swagger/OpenAPI",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "language": "Java",
+      "createdAt": "2026-11-21T18:31:50Z",
+      "readme": "737b00f"
+    },
     {
       "id": "suporte-ti-lab",
       "repo": "MatheusAnsel/suporte-ti-lab",
