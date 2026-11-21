@@ -24,7 +24,7 @@ export const heroContent = {
 export const projectsContent = {
   title: 'Projetos',
   description:
-    'Três deles atendem clientes de verdade: uma oficina em Irajá, uma borracharia móvel e um criador de conteúdo. Em cada projeto mostro a arquitetura, como protegi e como testei.',
+    'Três foram feitos para clientes de verdade: a oficina em Irajá, já em produção, e os sites de uma borracharia móvel e de um criador de conteúdo, prontos e aguardando entrega. Em cada projeto mostro a arquitetura, como protegi e como testei.',
   indexLabel: 'Ir para o projeto',
   labels: {
     architecture: 'Arquitetura',
@@ -52,7 +52,7 @@ export const projectsContent = {
 /** Projetos que nao estao entre os 4 em destaque: cartoes compactos, para a pagina nao ficar longa. */
 export const compactProjectsContent = {
   title: 'Outros projetos',
-  description: 'O projeto de dados, sites entregues a clientes e projetos em desenvolvimento.',
+  description: 'O projeto de dados, sites feitos para clientes e projetos em desenvolvimento.',
 };
 
 export const moreProjectsContent = {

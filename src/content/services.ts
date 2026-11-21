@@ -4,6 +4,15 @@
 // PRECOS: ficam em `prices`, logo abaixo, em reais. `to` vira faixa ("R$ 80–150"). Se um pacote
 // ficar com null, aparece "R$ —" e o build avisa no log. Vale para PT e EN.
 
+/**
+ * Imagem de previa do link (WhatsApp, LinkedIn): gerada por scripts/og/build-og-servicos.cjs, que
+ * mostra o preco de `landing`. Mudou titulo ou esse preco? Rode o script e suba o ?v= abaixo.
+ */
+export const ogImage = {
+  url: 'https://matheusansel.com/og-image-servicos.png?v=1',
+  alt: 'Sites e sistemas para negócios, a partir de R$ 600, com o site da oficina Parada 799',
+};
+
 /** Valor "a partir de" de cada pacote, em reais. Um lugar so, usado nas duas linguas. */
 export const prices: Record<string, { from: number; to?: number } | null> = {
   landing: { from: 600 },
@@ -34,6 +43,8 @@ export interface ServiceCase {
   result: string;
   /** Endereco do site do cliente, quando e diferente da demonstracao do projeto. */
   href?: string;
+  /** true: no ar no dominio do cliente. false: pronto, mas ainda nao entregue (o link e a demonstracao). */
+  live: boolean;
 }
 
 const pt = {
@@ -59,7 +70,7 @@ const pt = {
     secondary: 'Ver casos reais',
     proof: [
       'Sistema em uso numa oficina mecânica, com mais de 20 veículos cadastrados',
-      'Site de borracharia com as avaliações do Google atualizadas todo dia',
+      'Site com SEO local verificado no Google Search Console',
       'Domínio e hospedagem registrados no nome do cliente',
     ],
   },
@@ -122,8 +133,16 @@ const pt = {
   },
   cases: {
     title: 'Casos reais',
-    description: 'Negócios que já usam o que eu fiz. Clique para ver o site publicado.',
-    labels: { situation: 'Situação', solution: 'O que fiz', result: 'Resultado', visit: 'Ver o site' },
+    description: 'Feitos para negócios de verdade. A oficina já usa o sistema; os outros dois sites estão prontos e aguardam a entrega ao cliente.',
+    labels: {
+      situation: 'Situação',
+      solution: 'O que fiz',
+      result: 'Resultado',
+      visit: 'Ver o site',
+      demo: 'Ver a demonstração',
+      live: 'Em produção',
+      ready: 'Pronto · aguardando entrega',
+    },
     items: [
       {
         projectId: 'oficina',
@@ -133,22 +152,25 @@ const pt = {
         solution: 'Site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento.',
         result: 'Em uso, com mais de 20 veículos cadastrados e o site verificado no Google Search Console.',
         href: 'https://oficinaparada799.com.br',
+        live: true,
       },
       {
         projectId: 'silva-pneus',
         client: 'Silva Pneus',
         segment: 'Borracharia móvel · três bases no Rio',
+        live: false,
         situation: 'O dono dependia de anúncios pagos no Google para ser encontrado.',
         solution: 'Um site para as três fichas do Google Business, com os bairros de cada base, telefone com toque para ligar e WhatsApp.',
-        result: 'Avaliações reais do Google atualizadas todo dia e site estático, sem custo fixo de servidor.',
+        result: 'Site pronto, com as avaliações reais do Google atualizadas todo dia e sem custo fixo de servidor.',
       },
       {
         projectId: 'jotajogadbd',
         client: 'JotaJogaDBD',
         segment: 'Criador de conteúdo · feito em colaboração com Marina Barbs',
+        live: false,
         situation: 'Um streamer de Dead by Daylight queria agenda de lives, clipes e comunidade num só lugar.',
         solution: 'Site institucional com as seções na ordem do briefing e todo o conteúdo em arquivos de configuração.',
-        result: 'Publicado. O cliente atualiza links e imagens sem depender de programador.',
+        result: 'Site pronto. O cliente vai atualizar links e imagens sem depender de programador.',
       },
     ] as ServiceCase[],
   },
@@ -170,7 +192,7 @@ const pt = {
       },
       {
         q: 'Vou ter custo mensal de servidor?',
-        a: 'Um site simples pode ficar em hospedagem gratuita, como o da Silva Pneus, e você paga só o domínio. Um sistema com banco de dados tem custo de hospedagem, que já vem calculado na proposta.',
+        a: 'Um site simples pode ficar em hospedagem gratuita, como o site que fiz para a Silva Pneus, e você paga só o domínio. Um sistema com banco de dados tem custo de hospedagem, que já vem calculado na proposta.',
       },
       {
         q: 'Atende fora do Rio?',
@@ -214,7 +236,7 @@ const en: ServicesContent = {
     secondary: 'See real cases',
     proof: [
       'System in use at an auto repair shop, tracking more than 20 vehicles',
-      'Tire service website with Google reviews refreshed every day',
+      'Website with local SEO verified in Google Search Console',
       "Domain and hosting registered in the client's name",
     ],
   },
@@ -277,8 +299,16 @@ const en: ServicesContent = {
   },
   cases: {
     title: 'Real cases',
-    description: 'Businesses already using what I built. Click to see the live website.',
-    labels: { situation: 'Situation', solution: 'What I did', result: 'Result', visit: 'Visit the website' },
+    description: 'Built for real businesses. The auto shop already uses the system; the other two websites are ready and awaiting delivery to the client.',
+    labels: {
+      situation: 'Situation',
+      solution: 'What I did',
+      result: 'Result',
+      visit: 'Visit the website',
+      demo: 'View the demo',
+      live: 'In production',
+      ready: 'Ready · awaiting delivery',
+    },
     items: [
       {
         projectId: 'oficina',
@@ -288,22 +318,25 @@ const en: ServicesContent = {
         solution: 'A website on its own domain with local SEO, and a management system with work orders, customers, vehicles and a revenue dashboard.',
         result: 'In use, tracking more than 20 vehicles, with the website verified in Google Search Console.',
         href: 'https://oficinaparada799.com.br',
+        live: true,
       },
       {
         projectId: 'silva-pneus',
         client: 'Silva Pneus',
         segment: 'Mobile tire service · three bases in Rio',
+        live: false,
         situation: 'The owner depended on paid Google ads to be found.',
         solution: 'One website for all three Google Business listings, with the neighborhoods of each base, tap-to-call and WhatsApp.',
-        result: 'Real Google reviews refreshed every day, on a static website with no fixed server cost.',
+        result: 'Website ready, with real Google reviews refreshed every day and no fixed server cost.',
       },
       {
         projectId: 'jotajogadbd',
         client: 'JotaJogaDBD',
         segment: 'Content creator · built together with Marina Barbs',
+        live: false,
         situation: 'A Dead by Daylight streamer wanted the stream schedule, clips and community in one place.',
         solution: 'An institutional website with the sections in the order of the brief and all content in configuration files.',
-        result: 'Live. The client updates links and images without depending on a developer.',
+        result: 'Website ready. The client will update links and images without depending on a developer.',
       },
     ],
   },
@@ -325,7 +358,7 @@ const en: ServicesContent = {
       },
       {
         q: 'Will I pay a monthly server fee?',
-        a: 'A simple website can run on free hosting, like the Silva Pneus one, and you only pay for the domain. A system with a database has a hosting cost, which is already included in the proposal.',
+        a: 'A simple website can run on free hosting, like the website I built for Silva Pneus, and you only pay for the domain. A system with a database has a hosting cost, which is already included in the proposal.',
       },
       {
         q: 'Do you work outside Rio?',

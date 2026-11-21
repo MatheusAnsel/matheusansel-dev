@@ -122,7 +122,10 @@ export default function Services() {
                     </Reveal>
                   )}
                   <Reveal delay={120} className="grid content-start gap-4 lg:col-span-5">
-                    <p className="eyebrow">{c.segment}</p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                      <span className={cn('pill', c.live && '!text-signal')}>{c.live ? s.cases.labels.live : s.cases.labels.ready}</span>
+                      <span className="eyebrow">{c.segment}</span>
+                    </div>
                     <h3 id={`caso-${c.projectId}-title`} className="text-3xl font-bold tracking-tight">{c.client}</h3>
                     <dl className="grid gap-3 text-[0.9375rem] leading-relaxed">
                       <div><dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{s.cases.labels.situation}</dt><dd className="mt-1 text-foreground/90">{c.situation}</dd></div>
@@ -131,7 +134,7 @@ export default function Services() {
                     </dl>
                     {href && (
                       <a href={href} target="_blank" rel="noreferrer" data-track={`servicos_caso_${c.projectId}`} className={cn(secondary, 'self-start')}>
-                        {s.cases.labels.visit} <ArrowUpRight aria-hidden className="size-4" />
+                        {c.live ? s.cases.labels.visit : s.cases.labels.demo} <ArrowUpRight aria-hidden className="size-4" />
                         <span className="sr-only">{`: ${c.client}${uiText.newTab}`}</span>
                       </a>
                     )}

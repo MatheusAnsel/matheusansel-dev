@@ -72,7 +72,7 @@
       ]
     },
     "jotajogadbd": {
-      "pitch": "Projeto real, entregue a cliente: landing page institucional para o streamer de Dead by Daylight JotaJogaDBD, construída em colaboração com Marina Barbs.",
+      "pitch": "Projeto real para cliente: landing page institucional para o streamer de Dead by Daylight JotaJogaDBD, construída em colaboração com Marina Barbs. O site está pronto e aguarda a entrega ao cliente.",
       "stack": [
         "Next.js",
         "React",
