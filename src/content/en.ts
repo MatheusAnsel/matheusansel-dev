@@ -117,7 +117,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
 export const projectsContentEn: typeof projectsContent = {
   title: 'Projects',
   description:
-    'Three of them serve real clients: an auto repair shop in Irajá, a mobile tire service and a content creator. For each project I show the architecture, how I secured it and how I tested it.',
+    'Three were built for real clients: the auto repair shop in Irajá, already in production, and the websites for a mobile tire service and a content creator, ready and awaiting delivery. For each project I show the architecture, how I secured it and how I tested it.',
   indexLabel: 'Go to project',
   labels: {
     architecture: 'Architecture',
@@ -144,7 +144,7 @@ export const projectsContentEn: typeof projectsContent = {
 
 export const compactProjectsContentEn: typeof compactProjectsContent = {
   title: 'Other projects',
-  description: 'The data project, websites delivered to clients and projects in development.',
+  description: 'The data project, websites built for clients and projects in development.',
 };
 
 export const moreProjectsContentEn: typeof moreProjectsContent = {
@@ -382,9 +382,9 @@ export const projectsEn: Record<string, ProjectEn> = {
   },
   jotajogadbd: {
     kicker: 'Content creator website · real client',
-    status: 'Live',
+    status: 'Ready · awaiting delivery',
     pitch:
-      'Website delivered to a Dead by Daylight streamer, built in collaboration with Marina Barbs. The client updates links and images without depending on a developer.',
+      'Institutional website built for a Dead by Daylight streamer, together with Marina Barbs. It is ready and awaiting delivery to the client. All content lives in configuration files, so he can update links and images without depending on a developer.',
     layersLabel: 'Architecture',
     layers: [
       { label: 'Editable content', tech: ['/config', 'socials.ts', 'site.ts'], note: 'Links, texts, stats, schedule and clips isolated in configuration files.' },
@@ -397,19 +397,19 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Produto', text: 'Architecture designed for whoever maintains it: no link or text is hard-coded inside the components.' },
       { tag: 'Produto', text: "Sections built in the order of the client's brief." },
     ],
-    shotsCaption: 'Real screenshots of the live website.',
+    shotsCaption: 'Real screenshots of the demo.',
   },
   'silva-pneus': {
     kicker: 'Mobile tire service · real client',
-    status: 'Live · private code',
+    status: 'Ready · awaiting delivery · private code',
     pitch:
-      'Website for a mobile tire service with three bases in Rio (Parada de Lucas, Padre Miguel and Barra da Tijuca). The owner depended on paid Google ads to be found; the site serves all three Google Business listings, lists the neighborhoods each base covers and shows the real reviews, refreshed every day.',
+      'Website for a mobile tire service with three bases in Rio (Parada de Lucas, Padre Miguel and Barra da Tijuca). The owner depended on paid Google ads to be found; the site was built to serve all three Google Business listings, lists the neighborhoods each base covers and shows the real reviews, refreshed every day. It is ready and awaiting delivery to the client.',
     layersLabel: 'Architecture',
     layers: [
       { label: 'Content', tech: ['lib/dados.ts'], note: 'Phone, hours, services, bases, neighborhoods, photos and FAQ in a single file, separate from the layout.' },
       { label: 'Website', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Static export: only HTML, CSS and JS, no server and no database.' },
       { label: 'Reviews', tech: ['Google Places API'], note: 'Fetched at build time. The key stays on the build server and never reaches the visitor; if Google fails, the reviews saved in the code are used.' },
-      { label: 'Delivery', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: "A daily workflow triggers a new build to refresh the reviews. The demo runs on Vercel; final hosting is on Cloudflare Pages, in the client's name." },
+      { label: 'Delivery', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: "A daily workflow triggers a new build to refresh the reviews. The demo runs on Vercel; final hosting will be on Cloudflare Pages, in the client's name." },
     ],
     points: [
       { tag: 'Produto', text: 'Large tap-to-call phone number, WhatsApp button and a fixed bar at the bottom on mobile, because whoever looks for a tire service has a flat tire.' },
@@ -417,7 +417,7 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Dados', text: 'AutoRepair structured data, service area and the neighborhoods of each base for local search.' },
       { tag: 'Infra', text: 'Static site with no fixed server cost, self-hosted font and no calls to Google Fonts.' },
     ],
-    shotsCaption: 'Real screenshot of the live website.',
+    shotsCaption: 'Real screenshot of the demo.',
   },
   ecanbuy: {
     kicker: 'Headless dropshipping store · in development',

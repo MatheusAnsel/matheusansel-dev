@@ -201,9 +201,9 @@ const baseProjects: Project[] = [
     id: 'jotajogadbd',
     title: 'JotaJogaDBD',
     kicker: 'Site de criador de conteúdo · cliente real',
-    status: 'Publicado',
+    status: 'Pronto · aguardando entrega',
     pitch:
-      'Site institucional entregue a um streamer de Dead by Daylight, desenvolvido em colaboração com Marina Barbs. O cliente atualiza links e imagens sem depender de programador.',
+      'Site institucional feito para um streamer de Dead by Daylight, em colaboração com Marina Barbs. Está pronto e aguarda a entrega ao cliente. Todo o conteúdo fica em arquivos de configuração, para ele atualizar links e imagens sem depender de programador.',
     layersLabel: 'Arquitetura',
     layers: [
       { label: 'Conteúdo editável', tech: ['/config', 'socials.ts', 'site.ts'], note: 'Links, textos, estatísticas, agenda e clipes isolados em arquivos de configuração.' },
@@ -222,7 +222,7 @@ const baseProjects: Project[] = [
       { src: jotaHero, alt: 'Início do site JotaJogaDBD, com título em laranja sobre fundo preto, botões Assistir Agora e Entrar no Discord e o streamer à direita', width: 1200, height: 750 },
       { src: jotaAgenda, alt: 'Seção Agenda de Lives do site JotaJogaDBD, com seis cartões de dias da semana e horário das 18h', width: 1200, height: 750 },
     ],
-    shotsCaption: 'Capturas reais do site publicado.',
+    shotsCaption: 'Capturas reais da demonstração.',
     repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
     demo: 'https://streamer-landing-page-sigma.vercel.app',
   },
@@ -230,15 +230,15 @@ const baseProjects: Project[] = [
     id: 'silva-pneus',
     title: 'Silva Pneus',
     kicker: 'Borracharia móvel · cliente real',
-    status: 'Publicado · código não público',
+    status: 'Pronto · aguardando entrega · código não público',
     pitch:
-      'Site de uma borracharia móvel com três bases no Rio (Parada de Lucas, Padre Miguel e Barra da Tijuca). O dono dependia de anúncios pagos no Google para ser encontrado; o site atende as três fichas do Google Business, lista os bairros de cada base e mostra as avaliações reais, atualizadas todo dia.',
+      'Site de uma borracharia móvel com três bases no Rio (Parada de Lucas, Padre Miguel e Barra da Tijuca). O dono dependia de anúncios pagos no Google para ser encontrado; o site foi feito para atender as três fichas do Google Business, lista os bairros de cada base e mostra as avaliações reais, atualizadas todo dia. Está pronto e aguarda a entrega ao cliente.',
     layersLabel: 'Arquitetura',
     layers: [
       { label: 'Conteúdo', tech: ['lib/dados.ts'], note: 'Telefone, horário, serviços, bases, bairros, fotos e perguntas num único arquivo, separado do layout.' },
       { label: 'Site', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Exportação estática: só HTML, CSS e JS, sem servidor e sem banco.' },
       { label: 'Avaliações', tech: ['Google Places API'], note: 'Buscadas durante o build. A chave fica no servidor de build e não chega ao visitante; se o Google falhar, entram as avaliações salvas no código.' },
-      { label: 'Entrega', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: 'Um workflow diário dispara um novo build para atualizar as avaliações. A demonstração fica na Vercel; a hospedagem final é no Cloudflare Pages, no nome do cliente.' },
+      { label: 'Entrega', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: 'Um workflow diário dispara um novo build para atualizar as avaliações. A demonstração fica na Vercel; a hospedagem final será no Cloudflare Pages, no nome do cliente.' },
     ],
     points: [
       { tag: 'Produto', text: 'Telefone grande com toque para ligar, botão de WhatsApp e barra fixa no rodapé do celular, porque quem procura borracharia está com o pneu furado.' },
@@ -251,7 +251,7 @@ const baseProjects: Project[] = [
     // Repositorio do cliente e privado: sem link de codigo e fora da sincronizacao (sync.ts).
     // A captura fica em public/shots, que a sincronizacao nao apaga.
     shots: [{ src: '/shots/silva-pneus-1-3a3a6c03.jpg', alt: 'Topo do site no desktop', width: 1440, height: 860 }],
-    shotsCaption: 'Captura real do site publicado.',
+    shotsCaption: 'Captura real da demonstração.',
     demo: 'https://borrachariasilva.vercel.app',
   },
   {
