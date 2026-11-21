@@ -1,6 +1,9 @@
 // Idioma do site (portugues ou ingles), guardado no navegador como a escolha de tema costuma ser.
 // Store minima para useSyncExternalStore: sem provider, funciona igual no pre-render (sempre pt).
 
+import { servicesContent } from '@/content/services';
+import { currentPage } from './route';
+
 export type Lang = 'pt' | 'en';
 
 const KEY = 'lang';
@@ -31,10 +34,16 @@ const meta = {
   },
 } as const;
 
+/** Titulo e descricao da pagina no idioma pedido (a Home ou /servicos). */
+export function metaFor(lang: Lang, page = currentPage()) {
+  const base = meta[lang];
+  return page === 'services' ? { ...base, ...servicesContent[lang].meta } : base;
+}
+
 /** Ajusta <html lang>, o titulo e a descricao da aba ao idioma atual. */
 export function applyDocumentLang(lang: Lang = current) {
   if (typeof document === 'undefined') return;
-  const m = meta[lang];
+  const m = metaFor(lang);
   document.documentElement.lang = m.htmlLang;
   document.title = m.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);

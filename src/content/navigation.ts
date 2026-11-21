@@ -10,11 +10,11 @@ export interface NavLink {
 }
 
 // Quatro itens, na ordem de leitura de quem avalia: o que foi feito, como e construido, quem sou, contato.
-// Seguranca e Testes ficam dentro de "Como construo"; Experiencia dentro de "Sobre e trajetoria".
+// Seguranca e Testes viraram prova dentro de cada projeto; Experiencia fica dentro de "Sobre e trajetoria".
 export const navLinks: NavLink[] = [
   { name: 'Início',            href: '#hero' },
   { name: 'Projetos',          href: '#projects' },
-  { name: 'Como construo',     href: '#stack', includes: ['security', 'quality'] },
+  { name: 'Como construo',     href: '#stack' },
   { name: 'Sobre e trajetória', href: '#about', includes: ['experience'] },
   { name: 'Contato',           href: '#contact' },
 ];
@@ -26,7 +26,7 @@ export const navSectionIds = navLinks.flatMap((l) => [l.href.slice(1), ...(l.inc
 export const navHrefFor = (sectionId: string): string | undefined =>
   navLinks.find((l) => l.href.slice(1) === sectionId || l.includes?.includes(sectionId))?.href;
 
-// O botao do topo leva para a escolha entre os quatro curriculos.
+// O botao do topo leva para a escolha entre os curriculos.
 export const headerCv = { label: 'Baixar CV', href: '#curriculos' };
 
 export const footerText = {

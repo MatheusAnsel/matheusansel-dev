@@ -66,12 +66,22 @@ describe('Home', () => {
     });
   });
 
-  it('tem ancoras para seguranca e testes e uma por projeto', () => {
+  it('tem uma ancora por projeto, e seguranca e testes nao sao mais secoes separadas', () => {
     mockGithub(true);
     const { container } = renderHome();
-    ['#security', '#quality', ...projects.map((p) => `#project-${p.id}`)].forEach((id) => {
+    projects.map((p) => `#project-${p.id}`).forEach((id) => {
       expect(container.querySelector(id), id).not.toBeNull();
     });
+    expect(container.querySelector('#security')).toBeNull();
+    expect(container.querySelector('#quality')).toBeNull();
+  });
+
+  it('o topo nao tem convite de orcamento: ele fica em /servicos, ligado pelo contato', () => {
+    mockGithub(true);
+    const { container } = renderHome();
+    const hero = container.querySelector<HTMLElement>('#hero')!;
+    expect(hero.querySelector('a[href^="https://wa.me/"]')).toBeNull();
+    expect(container.querySelector('#contact a[href="/servicos"]')).not.toBeNull();
   });
 
   it('renderiza as secoes na mesma ordem do menu', () => {

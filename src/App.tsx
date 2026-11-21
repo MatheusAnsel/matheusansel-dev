@@ -3,22 +3,29 @@ import { Layout } from '@/components/layout/Layout';
 import { SkipToContent } from '@/components/ui/SkipToContent';
 import { LoadingFallback } from '@/components/ui/LoadingFallback';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { isHomePath } from '@/lib/route';
+import { PageContext } from '@/hooks/usePage';
+import { pageFor } from '@/lib/route';
 
-const Home = lazy(() => import('./pages/Home'));
-const NotFound = lazy(() => import('./pages/NotFound'));
+const pages = {
+  home: lazy(() => import('./pages/Home')),
+  services: lazy(() => import('./pages/Services')),
+  notFound: lazy(() => import('./pages/NotFound')),
+};
 
 const App = () => {
-  const Page = isHomePath(window.location.pathname) ? Home : NotFound;
+  const page = pageFor(window.location.pathname);
+  const Page = pages[page];
   return (
-    <ErrorBoundary>
-      <SkipToContent />
-      <Layout>
-        <Suspense fallback={<LoadingFallback />}>
-          <Page />
-        </Suspense>
-      </Layout>
-    </ErrorBoundary>
+    <PageContext.Provider value={page}>
+      <ErrorBoundary>
+        <SkipToContent />
+        <Layout>
+          <Suspense fallback={<LoadingFallback />}>
+            <Page />
+          </Suspense>
+        </Layout>
+      </ErrorBoundary>
+    </PageContext.Provider>
   );
 };
 

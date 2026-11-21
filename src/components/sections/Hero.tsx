@@ -1,7 +1,6 @@
 import { ArrowUpRight, FileText, Github, Linkedin } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
-import { WhatsappBanner } from '@/components/common/WhatsappCta';
 import { Reveal } from '@/components/common/Reveal';
 import { CountUp } from '@/components/common/CountUp';
 
@@ -15,8 +14,8 @@ const iconLink =
 /**
  * Topo: no desktop o retrato ocupa o lado direito e se dissolve no preto, o texto fica a esquerda e o
  * nome fica grande e parado na base. Abaixo de 1024 px o retrato vira uma faixa baixa,
- * para cargo, resumo e "Explorar projetos" caberem na primeira tela. Ordem do texto: cargo e prova
- * primeiro, convite de orcamento depois dos botoes. O nome e o <h1>.
+ * para cargo, resumo e "Explorar projetos" caberem na primeira tela. O topo fala so com quem
+ * contrata: o convite de orcamento de site/sistema fica em /servicos. O nome e o <h1>.
  */
 export function Hero() {
   const { developerInfo, heroContent, uiText } = useContent();
@@ -78,10 +77,6 @@ export function Hero() {
                   <Linkedin aria-hidden className="size-5" />
                 </a>
               </span>
-            </Reveal>
-
-            <Reveal delay={400}>
-              <WhatsappBanner className="mt-8" />
             </Reveal>
           </div>
         </div>

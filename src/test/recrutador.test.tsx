@@ -17,7 +17,7 @@ vi.stubGlobal(
 );
 
 describe('curriculos em ingles', () => {
-  it('cada um dos quatro tem o PDF em ingles em public/, diferente do de portugues', () => {
+  it('cada curriculo visivel tem o PDF em ingles em public/, diferente do de portugues', () => {
     const pt = contentFor('pt').cvOptions;
     const en = contentFor('en').cvOptions;
     expect(en.map((c) => c.id)).toEqual(pt.map((c) => c.id));
@@ -30,7 +30,7 @@ describe('curriculos em ingles', () => {
     expect(existsSync(resolve(root, 'public', 'cv-matheus-ansel-en.pdf'))).toBe(true);
   });
 
-  it('nao ha mais botao separado de CV em ingles: o botao de idioma troca os quatro', () => {
+  it('nao ha mais botao separado de CV em ingles: o botao de idioma troca os curriculos', () => {
     act(() => setLang('pt'));
     const top = render(<Hero />);
     expect(within(top.container).queryByRole('link', { name: /CV em inglês/i })).toBeNull();
@@ -48,7 +48,8 @@ describe('curriculos em ingles', () => {
     const en = render(<Contact />);
     const links = within(en.container.querySelector<HTMLElement>('#curriculos')!).getAllByRole('link');
     expect(links.map((l) => l.getAttribute('href'))).toEqual(contentFor('en').cvOptions.map((c) => c.href));
-    expect(within(en.container).getByText('Data Analyst')).toBeInTheDocument();
+    expect(within(en.container).getByText('Systems Analyst')).toBeInTheDocument();
+    expect(within(en.container).queryByText('Data Analyst')).toBeNull();
     en.unmount();
     act(() => setLang('pt'));
   });
@@ -106,8 +107,8 @@ describe('pre-render do build', () => {
   it('traz o conteudo essencial sem depender de JavaScript', () => {
     expect(html).toContain('<h1');
     expect(html).toContain(`href="${developerInfo.cvUrl}"`);
-    expect(html).toContain('Sessão e acesso no ITSM');
-    ['projects', 'security', 'quality', 'about', 'experience', 'contact', ...projects.map((p) => `project-${p.id}`)].forEach((id) => {
+    expect(html).toContain('href="/servicos"');
+    ['projects', 'stack', 'about', 'experience', 'contact', ...projects.map((p) => `project-${p.id}`)].forEach((id) => {
       expect(html, id).toContain(`id="${id}"`);
     });
   });

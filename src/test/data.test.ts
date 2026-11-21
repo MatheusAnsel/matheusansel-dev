@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
-  aboutBullets, certifications, cvOptions, developerInfo, education, experience, heroContent, navLinks, projects,
+  aboutBullets, allCvOptions, certifications, cvOptions, developerInfo, education, experience, heroContent, navLinks, projects,
   moreProjects, qualityStats, securityContent, securityStages, stackLayers, stackRelations, workStyle,
 } from '@/content';
 import { techIcons } from '@/lib/techIcons';
@@ -28,8 +28,11 @@ describe('dados do portfolio', () => {
     expect(existsSync(resolve(root, 'public', 'cv-matheus-ansel.pdf'))).toBe(true);
   });
 
-  it('ha um curriculo por tipo de vaga, cada um com seu PDF', () => {
-    expect(cvOptions.map((c) => c.id)).toEqual(['desenvolvedor', 'analista-sistemas', 'analista-dados', 'suporte-ti']);
+  it('o site mostra so os curriculos dos cargos-alvo; os outros PDFs continuam no ar para mandar por link', () => {
+    expect(cvOptions.map((c) => c.id)).toEqual(['desenvolvedor', 'analista-sistemas']);
+    allCvOptions.forEach((c) => {
+      expect(existsSync(resolve(root, 'public', c.href.replace(/^\//, ''))), c.label).toBe(true);
+    });
     expect(new Set(cvOptions.map((c) => c.href)).size).toBe(cvOptions.length);
     cvOptions.forEach((c) => {
       expect(existsSync(resolve(root, 'public', c.href.replace(/^\//, ''))), c.label).toBe(true);

@@ -26,7 +26,7 @@ export const developerInfoEn = {
   heroIntro:
     'I build web systems from the database to the interface. One of them is in production at an auto repair shop in Rio, and the public projects have tests, CI and deployment you can check on GitHub.',
   location: 'Rio de Janeiro, RJ, Brazil (open to remote)',
-  availability: 'Available for Systems Analyst, Full Stack or Back-end roles, and for website and system projects.',
+  availability: 'Available for Systems Analyst, Full Stack or Back-end roles.',
 };
 
 export const aboutBulletsEn: string[] = [
@@ -73,7 +73,7 @@ export const experienceEn: Experience[] = [
   },
 ];
 
-/** Os quatro CVs em ingles: rotulo, descricao e o PDF em ingles (gerado por scripts/cv/build_cvs.py). */
+/** Os CVs em ingles: rotulo, descricao e o PDF em ingles (gerado por scripts/cv/build_cvs.py). */
 export const cvOptionsEn: Record<string, { label: string; description: string; href: string }> = {
   desenvolvedor: { label: 'Back-end / Full Stack Developer', description: 'Auto repair shop in production, Syre, ITSM and the dashboard, with stack and tests.', href: '/cv-matheus-ansel-desenvolvedor-en.pdf' },
   'analista-sistemas': { label: 'Systems Analyst', description: 'Requirements, business rules and use cases, featuring ITSM.', href: '/cv-matheus-ansel-analista-sistemas-en.pdf' },
@@ -108,8 +108,8 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
   },
   proof: [
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
-    { label: 'Tests', text: `About ${tests} automated tests across projects, running in CI on every push`, href: '#quality' },
-    { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#security' },
+    { label: 'Tests', text: `About ${tests} automated tests across projects, running in CI on every push`, href: '#project-syre' },
+    { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#project-itsm' },
     { label: 'Clients', text: 'Websites and systems built for an auto repair shop, a mobile tire service and a content creator', href: '#projects' },
   ],
 });
@@ -144,7 +144,7 @@ export const projectsContentEn: typeof projectsContent = {
 
 export const compactProjectsContentEn: typeof compactProjectsContent = {
   title: 'Other projects',
-  description: 'Websites delivered to clients and projects in development.',
+  description: 'The data project, websites delivered to clients and projects in development.',
 };
 
 export const moreProjectsContentEn: typeof moreProjectsContent = {
@@ -200,24 +200,22 @@ export const aboutContentEn: typeof aboutContent = { title: 'About me' };
 export const contactContentEn: typeof contactContent = {
   title: 'Contact',
   description:
-    'I am looking for a Systems Analyst, Full Stack or Back-end Developer role, and I also have resumes for Data and IT Support. Need a website or system built? I take those too.',
+    'I am looking for a Systems Analyst, Full Stack or Back-end Developer role, in Rio de Janeiro or remote.',
+  services: { text: 'Own a business and need a website or system?', link: 'See services and prices' },
   buttons: {
     linkedin: { label: 'LinkedIn' },
     cv: { label: 'Download CV' },
   },
   cvs: {
     title: 'Resumes',
-    description: 'One version for each kind of role. All are one-page PDFs.',
+    description: 'One version for each role. One-page PDFs.',
     download: 'Download PDF',
   },
 };
 
 export const whatsappContentEn: typeof whatsappContent = {
-  question: 'Have an idea for a website or system?',
-  cta: 'Get a quote',
   contactLabel: '+55 21 98691-9858',
-  ariaLabel: 'Ask for a website or system quote on WhatsApp',
-  message: "Hi, Matheus! I saw your portfolio and I have an idea for a website/system. Can we talk about a quote?",
+  message: "Hi, Matheus! I saw your portfolio and I'd like to talk.",
 };
 
 export const uiTextEn: typeof uiText = {
@@ -232,6 +230,7 @@ export const uiTextEn: typeof uiText = {
   openMenu: 'Open menu',
   closeMenu: 'Close menu',
   contactButton: 'Contact',
+  servicesLink: 'Services',
   email: 'Email',
   tags: { Segurança: 'Security', Dados: 'Data', Testes: 'Tests', Infra: 'Infra', Produto: 'Product' },
   notFound: {

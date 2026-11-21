@@ -5,6 +5,8 @@ import { navSectionIds, navHrefFor } from '@/content';
 import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
+import { usePage } from '@/hooks/usePage';
+import { SERVICES_PATH } from '@/lib/route';
 import { cn } from '@/lib/utils';
 
 // Some da barra quando a pessoa sai do topo; no lugar entra o botao redondo do menu.
@@ -15,12 +17,25 @@ const gone = 'invisible -translate-y-3 opacity-0';
  * No topo da pagina: nome, links e botoes numa barra transparente. Depois de rolar, a barra some e
  * fica so um botao redondo (e a chave de idioma), que abre o menu lateral: um painel branco que
  * desliza da direita com a borda curva. No celular o botao redondo aparece desde o inicio.
+ * Em /servicos o menu troca para as secoes daquela pagina, o botao do topo pede orcamento e o
+ * painel leva de volta ao portfolio.
  */
 export function Header() {
-  const { developerInfo, navLinks, headerCv, uiText } = useContent();
+  const { developerInfo, navLinks: homeLinks, headerCv, uiText, services } = useContent();
   const t = useMotionText();
   const { isScrolled } = useScrollPosition();
-  const activeHref = navHrefFor(useActiveSection(navSectionIds));
+  const isServices = usePage() === 'services';
+  const navLinks = isServices ? [...services.nav, { name: services.headerCta, href: '#orcamento' }] : homeLinks;
+  // Em /servicos o topo (#hero) nao tem item no menu: entra na lista so para nada ficar ativo nele.
+  const sectionIds = isServices ? ['hero', ...services.nav.map((l) => l.href.slice(1))] : navSectionIds;
+  const activeId = useActiveSection(sectionIds);
+  const activeHref = isServices ? `#${activeId}` : navHrefFor(activeId);
+  const topButton = isServices
+    ? { href: '#orcamento', label: services.headerCta, track: 'header_servicos_orcamento' }
+    : { href: '#contact', label: uiText.contactButton, track: 'header_contato' };
+  const panelLink = isServices
+    ? { href: services.portfolioLink.href, label: services.portfolioLink.label, track: 'header_portfolio_mobile' }
+    : { href: headerCv.href, label: headerCv.label, track: 'header_cv_mobile' };
   const [open, setOpen] = useState(false);
   const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -48,13 +63,13 @@ export function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-4 lg:px-8">
-          <a href="#hero" className={cn('text-sm font-bold tracking-tight sm:text-base', fade, hide && gone)}>
+          <a href={isServices ? '/' : '#hero'} className={cn('text-sm font-bold tracking-tight sm:text-base', fade, hide && gone)}>
             {developerInfo.name}
           </a>
 
           {/* Links do menu so a partir de 1024 px: no tablet eles quebravam em duas linhas. */}
           <nav aria-label={uiText.navMain} className={cn('hidden items-center gap-1 lg:flex', fade, hide && gone)}>
-            {navLinks.filter((l) => l.href !== '#contact').map((l) => {
+            {navLinks.filter((l) => l.href !== topButton.href).map((l) => {
               const current = activeHref === l.href;
               return (
                 <a
@@ -67,15 +82,25 @@ export function Header() {
                 </a>
               );
             })}
+            {/* Da Home para /servicos: separado das secoes por um traco, porque leva a outra pagina. */}
+            {!isServices && (
+              <a
+                href={SERVICES_PATH}
+                data-track="header_servicos"
+                className="ml-1 border-l border-white/20 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {uiText.servicesLink}
+              </a>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
             <a
-              href="#contact"
-              data-track="header_contato"
+              href={topButton.href}
+              data-track={topButton.track}
               className={cn('hidden min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/85 sm:inline-flex', fade, hide && gone)}
             >
-              {uiText.contactButton}
+              {topButton.label}
             </a>
             <LanguageToggle />
             <button
@@ -123,6 +148,17 @@ export function Header() {
               {l.name}
             </a>
           ))}
+          {!isServices && (
+            <a
+              href={SERVICES_PATH}
+              onClick={() => setOpen(false)}
+              data-track="header_servicos_mobile"
+              style={{ '--i': navLinks.length } as CSSProperties}
+              className="panel-link mt-4 border-t border-black/15 pt-4 text-2xl font-semibold tracking-tight text-black/70 sm:text-3xl"
+            >
+              {uiText.servicesLink}
+            </a>
+          )}
         </nav>
         <div className="mt-auto">
           <p className="text-xs font-medium uppercase tracking-widest text-black/50">{t.socials}</p>
@@ -133,8 +169,8 @@ export function Header() {
                 <span className="sr-only">{uiText.newTab}</span>
               </a>
             ))}
-            <a href={headerCv.href} onClick={() => setOpen(false)} data-track="header_cv_mobile" className="link-underline">
-              {headerCv.label}
+            <a href={panelLink.href} onClick={() => setOpen(false)} data-track={panelLink.track} className="link-underline">
+              {panelLink.label}
             </a>
           </div>
         </div>

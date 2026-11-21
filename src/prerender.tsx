@@ -5,6 +5,9 @@ import { SkipToContent } from '@/components/ui/SkipToContent';
 import { LoadingFallback } from '@/components/ui/LoadingFallback';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import Home from '@/pages/Home';
+import Services from '@/pages/Services';
+import { PageContext } from '@/hooks/usePage';
+import type { Page } from '@/lib/route';
 import NotFound from '@/pages/NotFound';
 
 /**
@@ -17,18 +20,23 @@ import NotFound from '@/pages/NotFound';
  * So entra aqui o que renderiza sem navegador: efeitos (useEffect) nao rodam no servidor, entao
  * observadores de scroll e efeitos de cursor ficam de fora, como esperado.
  */
-function page(children: ReactNode): string {
+function page(name: Page, children: ReactNode): string {
   return renderToString(
-    <ErrorBoundary>
-      <SkipToContent />
-      <Layout>
-        <Suspense fallback={<LoadingFallback />}>{children}</Suspense>
-      </Layout>
-    </ErrorBoundary>,
+    <PageContext.Provider value={name}>
+      <ErrorBoundary>
+        <SkipToContent />
+        <Layout>
+          <Suspense fallback={<LoadingFallback />}>{children}</Suspense>
+        </Layout>
+      </ErrorBoundary>
+    </PageContext.Provider>,
   );
 }
 
-export const renderHome = (): string => page(<Home />);
+export const renderHome = (): string => page('home', <Home />);
+
+/** /servicos (dist/servicos.html): para quem quer um site ou sistema. */
+export const renderServices = (): string => page('services', <Services />);
 
 /** Pagina 404 (dist/404.html): o Cloudflare Pages a entrega com status 404 em caminhos que nao existem. */
-export const renderNotFound = (): string => page(<NotFound />);
+export const renderNotFound = (): string => page('notFound', <NotFound />);

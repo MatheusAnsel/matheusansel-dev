@@ -3,7 +3,6 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { Analytics } from '@/components/common/Analytics';
 import { SiteBackground } from './SiteBackground';
-import { WhatsappFloat } from '@/components/common/WhatsappCta';
 import { PointerFx } from '@/components/common/PointerFx';
 
 interface LayoutProps {
@@ -21,7 +20,6 @@ export function Layout({ children }: LayoutProps) {
         {children}
       </main>
       <Footer />
-      <WhatsappFloat />
     </div>
   );
 }
