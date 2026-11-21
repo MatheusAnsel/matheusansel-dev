@@ -4,6 +4,15 @@
 // PRECOS: ficam em `prices`, logo abaixo, em reais. `to` vira faixa ("R$ 80–150"). Se um pacote
 // ficar com null, aparece "R$ —" e o build avisa no log. Vale para PT e EN.
 
+/**
+ * Imagem de previa do link (WhatsApp, LinkedIn): gerada por scripts/og/build-og-servicos.cjs, que
+ * mostra o preco de `landing`. Mudou titulo ou esse preco? Rode o script e suba o ?v= abaixo.
+ */
+export const ogImage = {
+  url: 'https://matheusansel.com/og-image-servicos.png?v=1',
+  alt: 'Sites e sistemas para negócios, a partir de R$ 600, com o site da oficina Parada 799',
+};
+
 /** Valor "a partir de" de cada pacote, em reais. Um lugar so, usado nas duas linguas. */
 export const prices: Record<string, { from: number; to?: number } | null> = {
   landing: { from: 600 },

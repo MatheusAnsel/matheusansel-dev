@@ -87,10 +87,14 @@ console.log(`Pre-render ok: ${(html.length / 1024).toFixed(0)} kB de HTML em dis
 // Mesmo index.html, com titulo, descricao, canonical e Open Graph da pagina de servicos e sem o
 // preload da foto do topo (que so existe na Home).
 const servicesEntry = fileURLToPath(new URL('../src/content/services.ts', import.meta.url));
-const { servicesContent, pendingPrices } = (await import(/* @vite-ignore */ servicesEntry)) as {
+const { servicesContent, pendingPrices, ogImage } = (await import(/* @vite-ignore */ servicesEntry)) as {
   servicesContent: { pt: { meta: { title: string; description: string } } };
   pendingPrices: () => string[];
+  ogImage: { url: string; alt: string };
 };
+if (!existsSync(`${dist}${new URL(ogImage.url).pathname.slice(1)}`)) {
+  throw new Error(`Imagem de previa de /servicos nao existe em dist: ${ogImage.url}`);
+}
 const sm = servicesContent.pt.meta;
 const servicesUrl = 'https://matheusansel.com/servicos';
 const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -107,10 +111,18 @@ const servicesPage = source
   .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(sm.description)}"`)
   .replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${attr(sm.title)}"`)
   .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${attr(sm.description)}"`)
+  .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${ogImage.url}"`)
+  .replace(/(<meta property="og:image:secure_url" content=")[^"]*"/, `$1${ogImage.url}"`)
+  .replace(/(<meta property="og:image:alt" content=")[^"]*"/, `$1${attr(ogImage.alt)}"`)
+  .replace(/(<meta name="twitter:image" content=")[^"]*"/, `$1${ogImage.url}"`)
   .replace(/\s*<link rel="preload" as="image"[^>]*>/, '')
   .replace(marker, () => `<div id="root">${servicesHtml}</div>`);
-if (!servicesPage.includes(`href="${servicesUrl}"`) || !servicesPage.includes(`<title>${attr(sm.title)}</title>`)) {
-  throw new Error('dist/servicos.html saiu sem o canonical ou o titulo proprios.');
+if (
+  !servicesPage.includes(`href="${servicesUrl}"`) ||
+  !servicesPage.includes(`<title>${attr(sm.title)}</title>`) ||
+  servicesPage.includes('og-image.png')
+) {
+  throw new Error('dist/servicos.html saiu sem o canonical, o titulo ou a imagem de previa proprios.');
 }
 writeFileSync(`${dist}servicos.html`, servicesPage);
 console.log('Servicos ok: dist/servicos.html');

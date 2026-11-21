@@ -127,3 +127,17 @@ describe('pagina de servicos', () => {
     expect(html).toContain('R$ 1.200');
   });
 });
+
+describe('previa do link de /servicos', () => {
+  it('tem imagem propria em public/, 1200x630', async () => {
+    const { ogImage } = await import('@/content/services');
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const file = resolve(__dirname, '../../public', new URL(ogImage.url).pathname.slice(1));
+    const png = readFileSync(file);
+    // Largura e altura ficam nos bytes 16-23 do cabecalho IHDR do PNG.
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+    expect(ogImage.url).not.toContain('og-image.png');
+  });
+});
