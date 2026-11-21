@@ -70,13 +70,13 @@ describe('foto, contadores e vitrine', () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
     expect(html).not.toContain('data-preview');
-    for (const id of ['oficina', 'syre', 'itsm', 'brasil-econ']) {
+    for (const id of ['oficina', 'syre', 'itsm']) {
       const row = html.slice(html.indexOf(`id="project-${id}"`));
       const head = row.slice(0, row.indexOf('<details'));
       expect(head, id).toMatch(/<figure[^>]*tile-media(?![^"]*lg:hidden)[^>]*>\s*<img/);
     }
     // Os demais aparecem em cartoes compactos, tambem com a captura a vista.
-    for (const id of ['jotajogadbd', 'silva-pneus', 'ecanbuy', 'barbearia']) {
+    for (const id of ['brasil-econ', 'jotajogadbd', 'silva-pneus', 'ecanbuy', 'barbearia']) {
       const card = html.slice(html.indexOf(`id="project-${id}"`));
       expect(card.slice(0, card.indexOf('<details')), id).toMatch(/<img /);
     }

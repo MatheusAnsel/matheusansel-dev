@@ -4,9 +4,9 @@ import { MoreProjects } from '@/components/projects/MoreProjects';
 import { ProjectStage } from '@/components/projects/ProjectStage';
 import { useContent } from '@/hooks/useContent';
 
-// Os 4 primeiros (ordem da vitrine do perfil no GitHub) sao linhas grandes com captura, ficha tecnica e
-// detalhes; os demais viram cartoes compactos, para a pagina nao ficar longa.
-const FEATURED = 4;
+// Os 3 primeiros (ordem da vitrine do perfil no GitHub: Oficina, Syre e ITSM) sao linhas grandes com
+// captura, ficha tecnica e detalhes; os demais viram cartoes compactos, para a pagina nao ficar longa.
+const FEATURED = 3;
 export function Projects() {
   const { projects, projectsContent } = useContent();
   return (

@@ -52,7 +52,7 @@ export const projectsContent = {
 /** Projetos que nao estao entre os 4 em destaque: cartoes compactos, para a pagina nao ficar longa. */
 export const compactProjectsContent = {
   title: 'Outros projetos',
-  description: 'Sites entregues a clientes e projetos em desenvolvimento.',
+  description: 'O projeto de dados, sites entregues a clientes e projetos em desenvolvimento.',
 };
 
 export const moreProjectsContent = {

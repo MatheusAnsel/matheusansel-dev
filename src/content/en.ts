@@ -144,7 +144,7 @@ export const projectsContentEn: typeof projectsContent = {
 
 export const compactProjectsContentEn: typeof compactProjectsContent = {
   title: 'Other projects',
-  description: 'Websites delivered to clients and projects in development.',
+  description: 'The data project, websites delivered to clients and projects in development.',
 };
 
 export const moreProjectsContentEn: typeof moreProjectsContent = {
