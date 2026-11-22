@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21T19:23:42.604Z",
+  "generatedAt": "2026-11-22T06:59:20.710Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
@@ -194,12 +194,12 @@
       "status": "Repositório público",
       "stack": [
         "Java",
-        "Docker",
-        "MySQL"
+        "MySQL",
+        "Docker"
       ],
       "language": "Java",
       "createdAt": "2026-11-21T18:47:36Z",
-      "readme": "238c2a7"
+      "readme": "07be99b"
     },
     {
       "id": "payment-patterns-api",
@@ -216,7 +216,7 @@
       ],
       "language": "Java",
       "createdAt": "2026-11-21T18:31:50Z",
-      "readme": "737b00f"
+      "readme": "eb5995f"
     },
     {
       "id": "suporte-ti-lab",
