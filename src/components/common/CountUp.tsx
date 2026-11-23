@@ -6,8 +6,11 @@ const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 /**
  * Mostra um texto e faz o primeiro numero dele (10 ou mais) contar de 0 ate o valor quando aparece
- * na tela. O HTML pre-renderizado e quem esta com "reduzir movimento" ou no modo leve veem o valor
- * final direto. Largura fixa em `ch` para o texto em volta nao pular durante a contagem.
+ * na tela. A contagem e so visual: o texto do elemento fica sempre com o valor final, e o numero
+ * animado e desenhado por cima com ::after (classe `count-up`, em index.css), sem entrar na arvore
+ * de acessibilidade. Assim leitor de tela, copia de texto, crawler e quem chega antes da animacao
+ * leem o valor real, nunca "0". O HTML pre-renderizado e o modo leve tambem ficam no valor final.
+ * Largura fixa em `ch` para o texto em volta nao pular durante a contagem.
  */
 export function CountUp({ text, className }: { text: string; className?: string }) {
   const match = /\d{2,}/.exec(text);
@@ -18,15 +21,22 @@ export function CountUp({ text, className }: { text: string; className?: string 
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced || !target) return;
-    el.textContent = '0';
+    const show = (n: number) => el.setAttribute('data-count', String(n));
+    const stop = () => {
+      el.classList.remove('is-counting');
+      el.removeAttribute('data-count');
+    };
+    show(0);
+    el.classList.add('is-counting');
     let raf = 0;
     let timer = 0;
     const run = () => {
       const start = performance.now();
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / DURATION);
-        el.textContent = String(Math.round(easeOutExpo(t) * target));
+        show(Math.round(easeOutExpo(t) * target));
         if (t < 1) raf = requestAnimationFrame(tick);
+        else stop();
       };
       raf = requestAnimationFrame(tick);
     };
@@ -45,7 +55,7 @@ export function CountUp({ text, className }: { text: string; className?: string 
       io.disconnect();
       clearTimeout(timer);
       cancelAnimationFrame(raf);
-      el.textContent = String(target);
+      stop();
     };
   }, [reduced, target]);
 
@@ -55,7 +65,7 @@ export function CountUp({ text, className }: { text: string; className?: string 
   return (
     <span className={className}>
       {before}
-      <span ref={ref} className="inline-block tabular-nums" style={{ minWidth: `${match[0].length}ch` }}>
+      <span ref={ref} className="count-up inline-block tabular-nums" style={{ minWidth: `${match[0].length}ch` }}>
         {match[0]}
       </span>
       {after}
