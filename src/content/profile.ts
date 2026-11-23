@@ -28,7 +28,7 @@ export const developerInfo = {
 // "Sobre mim" do README do perfil.
 export const aboutBullets: string[] = [
   'Desenvolvedor full stack, do banco de dados à interface.',
-  'Atuo como desenvolvedor desde 2024 e em suporte técnico de TI desde 2019, atendendo pessoas presencialmente e por acesso remoto em formatação, montagem, troca de peças, remoção de vírus e lentidão de computadores e notebooks.',
+  'Desenvolvo para clientes desde 2026 e atuo em suporte técnico de TI desde 2019, atendendo pessoas presencialmente e por acesso remoto em formatação, montagem, troca de peças, remoção de vírus e lentidão de computadores e notebooks.',
   'Também trabalho com dados: SQL, Python com pandas, Excel avançado com tabelas dinâmicas e Power Query, e Power BI, aplicados no brasil-econ-dashboard.',
   'Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISUAM (2022 a 2024). Inglês técnico intermediário.',
 ];
@@ -55,7 +55,7 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     title: 'Desenvolvedor Full Stack (autônomo)',
-    period: 'jan/2024 – atual',
+    period: 'ago/2026 – atual',
     description: 'Sites e sistemas web sob demanda, do levantamento de requisitos ao deploy.',
     items: [
       'Sistema de uma oficina mecânica feito sozinho, do levantamento com o dono ao deploy: a oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele',

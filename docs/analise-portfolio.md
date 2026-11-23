@@ -273,7 +273,7 @@ Formato: arquivos Markdown no repositório, rotas `/blog/<slug>`, ou publicar no
 Roteiro de 75 a 90 segundos, voz sua, com gravação de tela dos projetos reais. Sem inventar nenhum dado.
 
 1. **0:00 a 0:10.** "Oi, eu sou o Matheus Ansel, desenvolvedor full stack no Rio de Janeiro. Faço aplicações web do banco de dados à interface." (rosto ou apenas voz sobre o hero)
-2. **0:10 a 0:30.** "Trabalho com Node.js, TypeScript, React e PostgreSQL. Desde 2024 entrego sistemas para clientes reais: uma oficina mecânica, uma barbearia e um criador de conteúdo." (tela: cartões dos projetos)
+2. **0:10 a 0:30.** "Trabalho com Node.js, TypeScript, React e PostgreSQL. Desde 2026 entrego sistemas para clientes reais: uma oficina mecânica, uma barbearia e um criador de conteúdo." (tela: cartões dos projetos)
 3. **0:30 a 0:50.** Oficina: "Para a oficina, fiz o orçamento automatizado pelo WhatsApp e um sistema de gestão. O webhook é validado por HMAC e as tabelas têm RLS." (tela: dashboard no celular)
 4. **0:50 a 1:05.** Segurança e testes: "Revisitei um projeto acadêmico e corrigi cinco falhas de segurança, documentadas com antes e depois. No Syre, tenho 280 testes rodando no CI." (tela: lista antes/depois e o selo de testes)
 5. **1:05 a 1:20.** "Estou buscando minha primeira vaga como Back-end, Full Stack ou Analista de Sistemas Júnior. O portfólio, o código e o contato estão no link." (tela: seção de contato)

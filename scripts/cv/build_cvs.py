@@ -161,7 +161,7 @@ VOLUNTARIO_NUMEROS = (
     "grandes e vários menores."
 )
 
-DEV_HEAD = "Desenvolvedor Full Stack — Autônomo | jan/2024 – atual"
+DEV_HEAD = "Desenvolvedor Full Stack — Autônomo | ago/2026 – atual"
 
 FORMACAO_PT = [
     "<b>Tecnologia em Análise e Desenvolvimento de Sistemas</b> — UNISUAM (Centro Universitário Augusto Motta) | "
@@ -416,7 +416,7 @@ SHOP_PROBLEM_EN = (
     "Janeiro that did not show up in searches and had no control over vehicles: staff often did not know whose car it "
     "was or what was wrong with it, and cars were sometimes picked up by someone other than the person who left them."
 )
-DEV_HEAD_EN = "Full Stack Developer — Self-employed | Jan 2024 – Present"
+DEV_HEAD_EN = "Full Stack Developer — Self-employed | Aug 2026 – Present"
 SUPPORT_HEAD_EN = "IT Support Technician — Self-employed | Dec 2019 – Present"
 SUPPORT_SHORT_EN = (
     "On-site and remote (TeamViewer) support for individuals on desktops and laptops: diagnosis, OS installs, "
@@ -451,7 +451,7 @@ EN = {
             "I keep public projects with automated tests, CI and documented APIs, and I have worked in IT support since 2019."
         )),
         ("Experience", [
-            {"head": "Full Stack Developer — Self-employed | Jan 2024 – Present", "items": [
+            {"head": "Full Stack Developer — Self-employed | Aug 2026 – Present", "items": [
                 "Built on my own, from requirements with the owner to deployment, the system of an auto repair shop in Rio de "
                 "Janeiro that did not show up in searches and had no control over vehicles: staff often did not know whose car "
                 "it was or what was wrong with it, and cars were sometimes picked up by someone other than the person who left them.",

@@ -31,7 +31,7 @@ export const developerInfoEn = {
 
 export const aboutBulletsEn: string[] = [
   'Full stack developer, from the database to the interface.',
-  'Working as a developer since 2024 and in IT support since 2019, helping people on site and remotely with OS installs, assembly, part replacement, malware removal and slow computers and laptops.',
+  'Developing for clients since 2026 and working in IT support since 2019, helping people on site and remotely with OS installs, assembly, part replacement, malware removal and slow computers and laptops.',
   'I also work with data: SQL, Python with pandas, advanced Excel with pivot tables and Power Query, and Power BI, applied in brasil-econ-dashboard.',
   "Associate degree in Systems Analysis and Development from UNISUAM (2022 to 2024). Intermediate technical English.",
 ];
@@ -50,7 +50,7 @@ export const workStyleEn: typeof workStyle = {
 export const experienceEn: Experience[] = [
   {
     title: 'Full Stack Developer (self-employed)',
-    period: 'Jan 2024 – present',
+    period: 'Aug 2026 – present',
     description: 'Websites and web systems built on demand, from requirements to deployment.',
     items: [
       "An auto repair shop's system built on my own, from requirements with the owner to deployment: the shop did not show up in searches and did not know whose car was whose or what was wrong with it",
