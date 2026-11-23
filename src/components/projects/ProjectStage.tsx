@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown, Github, Lock } from 'lucide-react';
 import { LayerStack } from '@/components/common/LayerStack';
 import { Reveal } from '@/components/common/Reveal';
 import { trackOnce } from '@/lib/analytics';
+import { wakeDemo } from '@/lib/wakeDemo';
 import type { Project } from '@/content';
 import { useContent } from '@/hooks/useContent';
 import { useLang } from '@/hooks/useLang';
@@ -89,6 +90,8 @@ function Links({ p }: { p: Project }) {
             target="_blank"
             rel="noreferrer"
             data-track={`projeto_${p.id}_publicado`}
+            onPointerEnter={() => wakeDemo(p.id)}
+            onFocus={() => wakeDemo(p.id)}
             className={`${external} bg-white text-black font-semibold hover:bg-white/85`}
           >
             {labels.demo} <ArrowUpRight aria-hidden className="size-4" />
@@ -164,6 +167,8 @@ function useProjectView(id: string, ref: RefObject<HTMLElement>) {
       ([entry]) => {
         if (entry.isIntersecting) {
           trackOnce(`project:${id}`, 'project_view', { id });
+          // A API da demo (plano gratuito) comeca a acordar enquanto a pessoa le o projeto.
+          wakeDemo(id);
           io.disconnect();
         }
       },

@@ -85,6 +85,17 @@ describe('dados do portfolio', () => {
     expect(b.status.toLowerCase()).toContain('não público');
   });
 
+  it('o rotulo de codigo bate com o repositorio: link => "público", sem link => "não público"', () => {
+    for (const p of projects) {
+      const s = p.status.toLowerCase();
+      if (p.repo) expect(s, p.title).not.toContain('não público');
+      else if (/código/.test(s)) expect(s, p.title).toContain('não público');
+    }
+    const ecan = projects.find((p) => p.id === 'ecanbuy')!;
+    expect(ecan.repo).toBe('https://github.com/MatheusAnsel/Ecanbuy');
+    expect(ecan.shotsCaption?.toLowerCase()).not.toContain('não é público');
+  });
+
   it('nenhum projeto ou cartao linka repositorio privado (o visitante veria 404)', () => {
     const links = [...projects.map((p) => p.repo ?? ''), ...moreProjects.map((p) => p.repo)].join(' ').toLowerCase();
     PRIVATE_REPOS.forEach((r) => expect(links, r).not.toContain(r.toLowerCase()));

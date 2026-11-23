@@ -1,8 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight, ChevronDown, Github, Lock } from 'lucide-react';
 import { Architecture, Findings, Points } from '@/components/projects/ProjectStage';
 import { Reveal } from '@/components/common/Reveal';
 import type { Project } from '@/content';
 import { useContent } from '@/hooks/useContent';
+import { DEMO_HEALTH, wakeDemo } from '@/lib/wakeDemo';
 
 const link = 'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition min-h-11';
 
@@ -14,9 +16,30 @@ const link = 'inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm fo
  */
 export function CompactProjects({ items }: { items: Project[] }) {
   const { compactProjectsContent: c, projectsContent: { labels }, uiText } = useContent();
+  const section = useRef<HTMLElement>(null);
+
+  // Cartao com demo em API gratuita: acorda a API quando o cartao aparece (uma vez por visita).
+  useEffect(() => {
+    const root = section.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const id = (e.target as HTMLElement).dataset.wake;
+          if (id) wakeDemo(id);
+          io.unobserve(e.target);
+        }
+      },
+      { threshold: 0.4 },
+    );
+    root.querySelectorAll<HTMLElement>('[data-wake]').forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [items]);
+
   if (!items.length) return null;
   return (
-    <section aria-labelledby="compact-projects-title" className="relative py-16 md:py-24">
+    <section ref={section} aria-labelledby="compact-projects-title" className="relative py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <Reveal className="mb-10 max-w-2xl">
           <h3 id="compact-projects-title" className="text-3xl font-bold tracking-tight text-balance md:text-4xl">{c.title}</h3>
@@ -31,7 +54,7 @@ export function CompactProjects({ items }: { items: Project[] }) {
             const shot = p.shots?.[0];
             return (
               <Reveal as="li" key={p.id} delay={i * 60} className="tile flex w-[85%] shrink-0 snap-start flex-col p-6 md:w-auto md:p-7">
-                <article id={`project-${p.id}`} aria-labelledby={titleId} className="flex h-full flex-col">
+                <article id={`project-${p.id}`} aria-labelledby={titleId} data-wake={DEMO_HEALTH[p.id] && p.demo ? p.id : undefined} className="flex h-full flex-col">
                   {shot && (
                     <img
                       src={shot.src}
@@ -57,6 +80,8 @@ export function CompactProjects({ items }: { items: Project[] }) {
                         target="_blank"
                         rel="noreferrer"
                         data-track={`projeto_${p.id}_publicado`}
+                        onPointerEnter={() => wakeDemo(p.id)}
+                        onFocus={() => wakeDemo(p.id)}
                         className={`${link} bg-white font-semibold text-black hover:bg-white/85`}
                       >
                         {labels.demo} <ArrowUpRight aria-hidden className="size-4" />
