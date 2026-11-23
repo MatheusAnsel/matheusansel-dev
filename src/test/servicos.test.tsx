@@ -141,3 +141,39 @@ describe('previa do link de /servicos', () => {
     expect(ogImage.url).not.toContain('og-image.png');
   });
 });
+
+describe('abertura e transicao entre paginas', () => {
+  // Roda o script inline do index.html (o mesmo que vai para /servicos) com location e
+  // sessionStorage simulados, e devolve se a cortina "Ola" foi ligada.
+  const runIntro = async (pathname: string, seen = false) => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf-8');
+    const code = html.match(/<script>([\s\S]*?)<\/script>/)![1];
+    const store = new Map<string, string>(seen ? [['intro-seen', '1']] : []);
+    const classes = new Set<string>();
+    const fakeDocument = { documentElement: { classList: { add: (c: string) => classes.add(c) } } };
+    const fakeSession = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
+    new Function('document', 'location', 'sessionStorage', code)(fakeDocument, { pathname, search: '' }, fakeSession);
+    return { intro: classes.has('intro'), seen: store.get('intro-seen') === '1' };
+  };
+
+  it('/servicos nunca mostra a abertura e marca como vista', async () => {
+    for (const p of ['/servicos', '/servicos/', '/servicos.html']) {
+      expect(await runIntro(p), p).toEqual({ intro: false, seen: true });
+    }
+  });
+
+  it('a Home continua com a abertura na primeira visita da sessao, e so nela', async () => {
+    expect(await runIntro('/')).toEqual({ intro: true, seen: true });
+    expect(await runIntro('/', true)).toEqual({ intro: false, seen: true });
+  });
+
+  it('a troca de pagina usa View Transitions, desligada no modo leve como o resto do site', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const css = readFileSync(resolve(__dirname, '../index.css'), 'utf-8');
+    expect(css).toMatch(/@view-transition\s*\{\s*navigation:\s*auto;/);
+    expect(css).toMatch(/:root\[data-perf="lite"\]::view-transition-new\(root\)\s*\{\s*animation:\s*none;/);
+  });
+});

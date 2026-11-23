@@ -22,7 +22,11 @@
         root.classList.add('js');
         try {
           var lite = /[?&]perf=lite/.test(location.search);
-          if (!lite && !sessionStorage.getItem('intro-seen')) {
+          // /servicos nunca mostra a abertura: entra direto, com a transicao entre paginas.
+          // Marca como vista para quem segue dali ao portfolio tambem nao cair na cortina.
+          if (/^\/servicos(\/|\.html)?$/.test(location.pathname)) {
+            sessionStorage.setItem('intro-seen', '1');
+          } else if (!lite && !sessionStorage.getItem('intro-seen')) {
             root.classList.add('intro');
             sessionStorage.setItem('intro-seen', '1');
           }

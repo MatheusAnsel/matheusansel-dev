@@ -286,6 +286,17 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 @keyframes curtain-word { 0% { opacity: 0; } 1%, 99% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes curtain-last { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; } }
 
+/* Transicao entre paginas (Home <-> /servicos): View Transitions entre documentos, so CSS. A pagina
+ * que sai esmaece subindo um pouco e a que entra aparece vindo de baixo. Navegador sem suporte
+ * (Firefox, por enquanto) troca de pagina normalmente. Como o resto do site, so o modo leve desliga. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: page-out 260ms var(--ease-out) both; }
+::view-transition-new(root) { animation: page-in 420ms var(--ease-out) 60ms both; }
+@keyframes page-out { to { opacity: 0; transform: translate3d(0, -12px, 0); } }
+@keyframes page-in { from { opacity: 0; transform: translate3d(0, 16px, 0); } }
+:root[data-perf="lite"]::view-transition-old(root),
+:root[data-perf="lite"]::view-transition-new(root) { animation: none; }
+
 /* Topo: retrato que se dissolve no preto e o nome numa faixa em movimento na base da tela. */
 .hero-photo {
   -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 45%);
