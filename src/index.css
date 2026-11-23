@@ -575,3 +575,19 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 :root[data-perf="lite"] .spine::after { animation: none; opacity: 0.8; }
 :root[data-perf="lite"] .rail::after { transform: none; }
 :root[data-perf="lite"] .animate-pulse { animation: none; }
+
+/* CountUp: o texto real fica com o valor final; durante a contagem ele some so visualmente e o
+   numero animado e desenhado por cima. O "/ ''" tira o ::after da arvore de acessibilidade. */
+.count-up {
+  position: relative;
+}
+.count-up.is-counting {
+  -webkit-text-fill-color: transparent;
+}
+.count-up.is-counting::after {
+  content: attr(data-count);
+  content: attr(data-count) / '';
+  position: absolute;
+  inset: 0;
+  -webkit-text-fill-color: currentColor;
+}

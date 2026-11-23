@@ -54,6 +54,16 @@ describe('foto, contadores e vitrine', () => {
     expect(html.replace(/<[^>]+>/g, '')).toBe('280 testes automatizados');
   });
 
+  it('CountUp nunca troca o texto real por 0: a contagem fica so no ::after', async () => {
+    const { CountUp } = await import('@/components/common/CountUp');
+    const { container } = render(<CountUp text="mais de 20 veiculos cadastrados" />);
+    const num = container.querySelector('.count-up')!;
+    // Montado e ja observado: o texto lido por leitor de tela e copia continua o valor final.
+    expect(container.textContent).toBe('mais de 20 veiculos cadastrados');
+    expect(num.textContent).toBe('20');
+    expect(css).toMatch(/\.count-up\.is-counting::after\s*{[^}]*content: attr\(data-count\) \/ ''/);
+  });
+
   it('o topo traz o retrato com texto alternativo e tamanho definido (sem layout shift)', async () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
