@@ -57,6 +57,8 @@ export interface Project {
   repo?: string;
   demo?: string;
   note?: string;
+  /** Trecho da nota que vira link (ex.: o dominio do site do cliente em producao). */
+  noteLink?: { text: string; href: string };
   /** Resultado concreto em destaque acima do resumo (so quando ha evidencia publicada). */
   result?: string;
 }
@@ -96,6 +98,7 @@ const baseProjects: Project[] = [
     repo: 'https://github.com/MatheusAnsel/Sistema-para-oficina',
     demo: 'https://parada799.vercel.app',
     note: 'O site do cliente está no ar em oficinaparada799.com.br. O link "Ver publicado" abre a demonstração, com dados fictícios; o repositório público é uma cópia para avaliação, separada da versão entregue.',
+    noteLink: { text: 'oficinaparada799.com.br', href: 'https://oficinaparada799.com.br' },
   },
   {
     id: 'syre',
