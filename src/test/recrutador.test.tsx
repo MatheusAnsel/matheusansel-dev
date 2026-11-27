@@ -132,3 +132,16 @@ describe('pre-render da Home em ingles', () => {
     expect(renderHome()).toContain('Analista de Sistemas');
   });
 });
+
+describe('prova de producao da oficina', () => {
+  it('o dominio do site do cliente na nota do projeto e um link clicavel, em PT e EN', () => {
+    const oficina = projects.find((p) => p.id === 'oficina');
+    expect(oficina?.noteLink?.href).toBe('https://oficinaparada799.com.br');
+    for (const lang of ['pt', 'en'] as const) {
+      const p = contentFor(lang).projects.find((x) => x.id === 'oficina');
+      expect(p?.note, lang).toContain(p?.noteLink?.text);
+    }
+    act(() => setLang('pt'));
+    expect(renderHome()).toMatch(/<a href="https:\/\/oficinaparada799\.com\.br"[^>]*target="_blank"[^>]*rel="noreferrer"/);
+  });
+});
