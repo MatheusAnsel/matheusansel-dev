@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-22T06:59:20.710Z",
+  "generatedAt": "2026-11-27T21:24:44.254Z",
   "projects": {
     "oficina": {
-      "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Em produção: site e sistema de gestão em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados. O atendimento automatizado pelo WhatsApp está pronto e entra no ar quando a oficina ativar o número.",
+      "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Versão de portfólio, com modo demo e dados fictícios. O sistema está em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados, mas a versão de produção fica em um repositório privado de entrega, com código fechado. Este repositório mostra a arquitetura, a gestão e as decisões técnicas do projeto.",
       "stack": [
         "Next.js",
         "React",
@@ -17,7 +17,7 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "4463399",
+      "readme": "3e5e6f5",
       "shots": [
         {
           "src": "/synced/oficina-1-073c99e5.png",
@@ -221,8 +221,8 @@
     {
       "id": "suporte-ti-lab",
       "repo": "MatheusAnsel/suporte-ti-lab",
-      "title": "Laboratorio de Suporte de TI",
-      "pitch": "Ambiente de laboratorio que reproduz a rotina de um service desk: dominio Active Directory com usuarios, grupos e politicas, ferramenta de chamados GLPI com SLA e base de conhecimento, e scripts PowerShell para os atendimentos mais comuns de N1.",
+      "title": "Laboratório de Suporte de TI",
+      "pitch": "Ambiente de laboratório que reproduz a rotina de um service desk: domínio Active Directory com usuários, grupos e políticas, ferramenta de chamados GLPI com SLA e base de conhecimento, e scripts PowerShell para os atendimentos mais comuns de N1.",
       "status": "Repositório público",
       "stack": [
         "Docker"
@@ -230,7 +230,7 @@
       "demo": "https://matheusansel.pages.dev/",
       "language": "PowerShell",
       "createdAt": "2026-10-31T19:31:57Z",
-      "readme": "d3edd07"
+      "readme": "7a8be5e"
     },
     {
       "id": "agendamento-api",
@@ -342,6 +342,6 @@
         }
       }
     ],
-    "readme": "322388c"
+    "readme": "85d078e"
   }
 }
