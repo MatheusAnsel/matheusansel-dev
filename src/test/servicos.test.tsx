@@ -38,7 +38,8 @@ describe('rotas', () => {
   it('titulo e descricao proprios, nos dois idiomas', () => {
     expect(metaFor('pt', 'services').title).toBe(servicesContent.pt.meta.title);
     expect(metaFor('en', 'services').title).toBe(servicesContent.en.meta.title);
-    expect(metaFor('pt', 'home').title).toBe('Matheus Ansel');
+    expect(metaFor('pt', 'home').title).toBe('Matheus Ansel | Analista de Sistemas e Desenvolvedor Full Stack');
+    expect(metaFor('en', 'home').title).toBe('Matheus Ansel | Systems Analyst and Full Stack Developer');
   });
 });
 

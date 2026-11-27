@@ -9,6 +9,7 @@ import Services from '@/pages/Services';
 import { PageContext } from '@/hooks/usePage';
 import type { Page } from '@/lib/route';
 import NotFound from '@/pages/NotFound';
+import { setRenderLang } from '@/lib/lang';
 
 /**
  * HTML gerado no build (scripts/prerender.ts) e gravado dentro de #root. Serve a quem nao
@@ -34,6 +35,16 @@ function page(name: Page, children: ReactNode): string {
 }
 
 export const renderHome = (): string => page('home', <Home />);
+
+/** Home em ingles (dist/en.html, servida em /en). Volta para portugues depois, mesmo se falhar. */
+export function renderHomeEn(): string {
+  setRenderLang('en');
+  try {
+    return page('home', <Home />);
+  } finally {
+    setRenderLang('pt');
+  }
+}
 
 /** /servicos (dist/servicos.html): para quem quer um site ou sistema. */
 export const renderServices = (): string => page('services', <Services />);

@@ -28,6 +28,12 @@
   Cache-Control: public, max-age=31536000, immutable
   X-Robots-Tag: noindex, noimageindex
 
+# Curriculos em PDF: continuam abrindo (links ja enviados em candidaturas, inclusive versoes antigas
+# como cv-matheus-ansel.pdf), mas ficam fora do Google. A busca pelo nome deve levar ao portfolio, que
+# mostra a versao certa de cada curriculo, e nao a um PDF solto ou desatualizado.
+/cv-*
+  X-Robots-Tag: noindex
+
 # Resumo do portfolio lido pelo README do perfil no GitHub.
 /me.json
   Content-Type: application/json; charset=utf-8

@@ -120,3 +120,15 @@ describe('pre-render do build', () => {
     blank.forEach((a) => expect(a).toContain('noreferrer'));
   });
 });
+
+describe('pre-render da Home em ingles', () => {
+  it('renderHomeEn sai em ingles e o idioma volta para portugues depois', async () => {
+    const { renderHomeEn } = await import('@/prerender');
+    const { currentRenderLang } = await import('@/lib/lang');
+    const html = renderHomeEn();
+    expect(html).toContain('Systems Analyst and Full Stack Developer');
+    expect(html).toContain('id="project-oficina"');
+    expect(currentRenderLang()).toBe('pt');
+    expect(renderHome()).toContain('Analista de Sistemas');
+  });
+});

@@ -8,6 +8,7 @@
  * <div id="root">. Tambem gera:
  * - dist/servicos.html: a pagina /servicos (o Cloudflare Pages serve servicos.html em /servicos), com
  *   titulo, descricao, canonical e Open Graph proprios;
+ * - dist/en.html: a Home em ingles, servida em /en, com lang, titulo, descricao, canonical e hreflang;
  * - dist/404.html: pagina 404 de verdade (o Cloudflare Pages a entrega com status 404);
  * - o hash do script inline na CSP de dist/_headers, no lugar de 'unsafe-inline'.
  * Se faltar algo essencial no resultado, o build falha em vez de publicar uma pagina pobre.
@@ -27,8 +28,9 @@ if (!existsSync(indexPath)) {
 
 // Import dinamico por caminho montado em tempo de execucao: o tsconfig dos scripts nao precisa
 // conhecer JSX nem o alias "@/", que so o Vite resolve.
-const { renderHome, renderServices, renderNotFound } = (await import(/* @vite-ignore */ entry)) as {
+const { renderHome, renderHomeEn, renderServices, renderNotFound } = (await import(/* @vite-ignore */ entry)) as {
   renderHome: () => string;
+  renderHomeEn: () => string;
   renderServices: () => string;
   renderNotFound: () => string;
 };
@@ -83,6 +85,47 @@ if (!source.includes(marker)) {
 writeFileSync(indexPath, source.replace(marker, () => `<div id="root">${html}</div>`));
 console.log(`Pre-render ok: ${(html.length / 1024).toFixed(0)} kB de HTML em dist/index.html`);
 
+const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+/** Paginas que nao sao a Home nao tem versao em outro idioma: tira os hreflang da Home. */
+const dropHreflang = (page: string) => page.replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g, '');
+
+// --- /en -------------------------------------------------------------------------------------
+// Mesma Home, pre-renderizada em ingles, com a URL propria no canonical e no Open Graph. O og:title
+// continua so o nome (decisao de 18/nov/2026), como na versao em portugues.
+const langEntry = fileURLToPath(new URL('../src/lib/lang.ts', import.meta.url));
+const { metaFor } = (await import(/* @vite-ignore */ langEntry)) as {
+  metaFor: (lang: 'pt' | 'en', page: 'home') => { htmlLang: string; title: string; description: string };
+};
+const enMeta = metaFor('en', 'home');
+const enUrl = 'https://matheusansel.com/en';
+const enOgDescription =
+  'Node.js, TypeScript, React and PostgreSQL. REST APIs, automated tests and CI/CD. Available for Systems Analyst, Full Stack or Back-end roles.';
+const htmlEn = fixAssets(renderHomeEn());
+if (!htmlEn.includes('Systems Analyst') || !htmlEn.includes('id="project-oficina"')) {
+  throw new Error('Home em ingles pre-renderizada sem o conteudo em ingles.');
+}
+const enPage = source
+  .replace('<html lang="pt-BR"', `<html lang="${enMeta.htmlLang}"`)
+  .replace(/<title>[^<]*<\/title>/, `<title>${attr(enMeta.title)}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*"/, `$1${attr(enMeta.description)}"`)
+  .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${enUrl}"`)
+  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${enUrl}"`)
+  .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(enOgDescription)}"`)
+  .replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${attr(enOgDescription)}"`)
+  .replace('<meta property="og:locale" content="pt_BR" />', '<meta property="og:locale" content="en_US" />')
+  .replace('<meta property="og:locale:alternate" content="en_US" />', '<meta property="og:locale:alternate" content="pt_BR" />')
+  .replace(marker, () => `<div id="root">${htmlEn}</div>`);
+if (
+  !enPage.includes('<html lang="en"') ||
+  !enPage.includes(`<link rel="canonical" href="${enUrl}"`) ||
+  !enPage.includes('hreflang="pt-BR"') ||
+  !enPage.includes(`<title>${attr(enMeta.title)}</title>`)
+) {
+  throw new Error('dist/en.html saiu sem lang, canonical, hreflang ou titulo em ingles.');
+}
+writeFileSync(`${dist}en.html`, enPage);
+console.log('Ingles ok: dist/en.html');
+
 // --- /servicos -------------------------------------------------------------------------------
 // Mesmo index.html, com titulo, descricao, canonical e Open Graph da pagina de servicos e sem o
 // preload da foto do topo (que so existe na Home).
@@ -97,12 +140,11 @@ if (!existsSync(`${dist}${new URL(ogImage.url).pathname.slice(1)}`)) {
 }
 const sm = servicesContent.pt.meta;
 const servicesUrl = 'https://matheusansel.com/servicos';
-const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const servicesHtml = fixAssets(renderServices());
 const servicesRequired = ['<h1', 'id="pacotes"', 'id="casos"', 'id="como-funciona"', 'id="duvidas"', 'id="orcamento"', 'wa.me/'];
 const servicesMissing = servicesRequired.filter((s) => !servicesHtml.includes(s));
 if (servicesMissing.length) throw new Error(`/servicos pre-renderizado sem: ${servicesMissing.join(', ')}`);
-const servicesPage = source
+const servicesPage = dropHreflang(source)
   .replace(/<title>[^<]*<\/title>/, `<title>${attr(sm.title)}</title>`)
   .replace(/(<meta name="description" content=")[^"]*"/, `$1${attr(sm.description)}"`)
   .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${servicesUrl}"`)
@@ -133,7 +175,7 @@ if (pending.length) console.warn(`AVISO: pacotes sem preco em src/content/servic
 // Sem canonical (apontaria para a Home) e sem preload da foto do topo; com noindex e <base>.
 const notFoundHtml = fixAssets(renderNotFound());
 if (!notFoundHtml.includes('404')) throw new Error('Pagina 404 pre-renderizada sem o "404".');
-const page404 = source
+const page404 = dropHreflang(source)
   .replace(/\s*<link rel="canonical"[^>]*>/, '')
   .replace(/\s*<link rel="preload" as="image"[^>]*>/, '')
   // <base href="/">: os links do menu ("#projects", "#contact") levam para as secoes da Home.
@@ -149,7 +191,7 @@ console.log('404 ok: dist/404.html');
 // Hash de cada <script> inline executavel (JSON-LD nao executa e nao precisa). Assim a CSP nao
 // precisa de 'unsafe-inline': um script injetado na pagina por XSS nao roda.
 const hashes = new Set<string>();
-for (const file of [indexPath, `${dist}servicos.html`, `${dist}404.html`]) {
+for (const file of [indexPath, `${dist}en.html`, `${dist}servicos.html`, `${dist}404.html`]) {
   const page = readFileSync(file, 'utf-8');
   for (const m of page.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) {
     hashes.add(`'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);

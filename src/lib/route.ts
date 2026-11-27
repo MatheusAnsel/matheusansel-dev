@@ -1,9 +1,16 @@
 /**
- * Duas paginas, sem roteador: "/" e a Home (para quem contrata CLT) e "/servicos" e a pagina de
+ * Duas paginas, sem roteador ("/en" e a mesma Home, em ingles): "/" e a Home (para quem contrata CLT) e "/servicos" e a pagina de
  * servicos (para quem quer um site ou sistema). Qualquer outro caminho e 404.
  * No Cloudflare Pages, dist/servicos.html e servido em /servicos (sem barra no fim).
  */
-export const isHomePath = (pathname: string) => pathname === '/' || pathname === '/index.html';
+export const EN_HOME_PATH = '/en';
+
+/** A Home em ingles tem URL propria (/en, servida de dist/en.html) para ser indexada separadamente. */
+export const isEnHomePath = (pathname: string) =>
+  pathname === EN_HOME_PATH || pathname === `${EN_HOME_PATH}/` || pathname === `${EN_HOME_PATH}.html`;
+
+export const isHomePath = (pathname: string) =>
+  pathname === '/' || pathname === '/index.html' || isEnHomePath(pathname);
 
 export const SERVICES_PATH = '/servicos';
 
