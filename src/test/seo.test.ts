@@ -85,3 +85,27 @@ describe('cabecalhos de seguranca (public/_headers)', () => {
     expect(headers).toContain("object-src 'none'");
   });
 });
+
+describe('versao em ingles indexavel (/en)', () => {
+  it('o <title> leva nome e cargo; o og:title continua so o nome', () => {
+    expect(attr(/<title>([^<]*)<\/title>/)).toBe('Matheus Ansel | Analista de Sistemas e Desenvolvedor Full Stack');
+    expect(attr(/property="og:title" content="([^"]*)"/)).toBe('Matheus Ansel');
+  });
+
+  it('a Home declara as duas versoes por hreflang, com x-default em portugues', () => {
+    expect(attr(/hreflang="pt-BR" href="([^"]*)"/)).toBe('https://matheusansel.com/');
+    expect(attr(/hreflang="en" href="([^"]*)"/)).toBe('https://matheusansel.com/en');
+    expect(attr(/hreflang="x-default" href="([^"]*)"/)).toBe('https://matheusansel.com/');
+  });
+
+  it('o sitemap lista /en com as alternativas de idioma', () => {
+    const sitemap = read('public/sitemap.xml');
+    expect(sitemap).toContain('<loc>https://matheusansel.com/en</loc>');
+    expect(sitemap.match(/hreflang="en" href="https:\/\/matheusansel\.com\/en"/g)).toHaveLength(2);
+  });
+
+  it('curriculos em PDF continuam publicos, mas com noindex', () => {
+    expect(read('public/_headers')).toMatch(/^\/cv-\*\n\s+X-Robots-Tag: noindex$/m);
+    expect(existsSync(resolve(root, 'public/cv-matheus-ansel.pdf'))).toBe(true);
+  });
+});

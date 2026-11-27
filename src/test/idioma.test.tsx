@@ -19,7 +19,7 @@ describe('botao de idioma (PT/EN)', () => {
     expect(currentLang()).toBe('en');
     expect(localStorage.getItem('lang')).toBe('en');
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe('Matheus Ansel');
+    expect(document.title).toBe('Matheus Ansel | Systems Analyst and Full Stack Developer');
     expect(screen.getByRole('link', { name: /Explore projects/ })).toHaveAttribute('href', '#projects');
     expect(screen.getByText('Systems Analyst and Full Stack Developer')).toBeInTheDocument();
     expect(toggle()).toHaveAccessibleName('Switch the site to Portuguese');
@@ -108,5 +108,35 @@ describe('orcamento pelo WhatsApp', () => {
     expect(btn).toHaveAttribute('aria-hidden', 'false');
     expect(btn).not.toHaveAttribute('tabindex');
     Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
+  });
+});
+
+describe('URL por idioma na Home', () => {
+  it('/en e a Home, e /servicos continua sem versao em ingles', async () => {
+    const { pageFor, isEnHomePath } = await import('@/lib/route');
+    ['/en', '/en/', '/en.html'].forEach((p) => {
+      expect(pageFor(p), p).toBe('home');
+      expect(isEnHomePath(p), p).toBe(true);
+    });
+    expect(pageFor('/en/servicos')).toBe('notFound');
+  });
+
+  it('trocar o idioma na Home troca a URL entre "/" e "/en", mantendo a ancora', () => {
+    act(() => setLang('pt'));
+    window.history.replaceState(null, '', '/#projects');
+    act(() => setLang('en'));
+    expect(window.location.pathname).toBe('/en');
+    expect(window.location.hash).toBe('#projects');
+    act(() => setLang('pt'));
+    expect(window.location.pathname).toBe('/');
+  });
+
+  it('em /servicos a URL nao muda com o idioma', () => {
+    act(() => setLang('pt'));
+    window.history.replaceState(null, '', '/servicos');
+    act(() => setLang('en'));
+    expect(window.location.pathname).toBe('/servicos');
+    act(() => setLang('pt'));
+    window.history.replaceState(null, '', '/');
   });
 });

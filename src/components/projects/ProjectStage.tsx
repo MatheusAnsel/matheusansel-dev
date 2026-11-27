@@ -113,7 +113,35 @@ function Links({ p }: { p: Project }) {
           </span>
         )}
       </div>
-      {p.note && <p className="mt-3 text-[0.9375rem] text-muted-foreground leading-relaxed max-w-md">{p.note}</p>}
+      {p.note && (
+        <p className="mt-3 text-[0.9375rem] text-muted-foreground leading-relaxed max-w-md">
+          <NoteText p={p} newTab={uiText.newTab} />
+        </p>
+      )}
+    </>
+  );
+}
+
+/** Nota do projeto; se `noteLink.text` aparece no texto, esse trecho vira link externo. */
+function NoteText({ p, newTab }: { p: Project; newTab: string }) {
+  const note = p.note ?? '';
+  const link = p.noteLink;
+  const at = link ? note.indexOf(link.text) : -1;
+  if (!link || at < 0) return <>{note}</>;
+  return (
+    <>
+      {note.slice(0, at)}
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noreferrer"
+        data-track={`projeto_${p.id}_producao`}
+        className="text-foreground underline underline-offset-4 decoration-white/40 hover:decoration-white"
+      >
+        {link.text}
+        <span className="sr-only">{newTab}</span>
+      </a>
+      {note.slice(at + link.text.length)}
     </>
   );
 }

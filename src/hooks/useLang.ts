@@ -1,5 +1,8 @@
 import { useSyncExternalStore } from 'react';
-import { currentLang, subscribeLang, type Lang } from '@/lib/lang';
+import { currentLang, currentRenderLang, subscribeLang, type Lang } from '@/lib/lang';
 
-/** Idioma atual do site. No servidor (pre-render) e sempre portugues. */
-export const useLang = (): Lang => useSyncExternalStore(subscribeLang, currentLang, () => 'pt');
+/**
+ * Idioma atual do site. Na hidratacao usa o idioma em que o HTML foi pre-renderizado ("/" em
+ * portugues, "/en" em ingles), para nao haver diferenca entre servidor e cliente.
+ */
+export const useLang = (): Lang => useSyncExternalStore(subscribeLang, currentLang, currentRenderLang);
