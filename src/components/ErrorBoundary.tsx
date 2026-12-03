@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
           </div>
           <a
             href="/"
-            className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white text-black font-semibold hover:bg-white/85 transition min-h-12"
+            className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-ink text-ink-foreground font-semibold hover:bg-ink/85 transition min-h-12"
           >
             {error.back}
           </a>

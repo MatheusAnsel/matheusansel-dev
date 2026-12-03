@@ -23,6 +23,15 @@
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
+        // Tema claro escolhido numa visita anterior: aplica antes da primeira pintura, sem piscar.
+        try {
+          if (localStorage.getItem('theme') === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+            document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+          }
+        } catch (e) {}
         try {
           var lite = /[?&]perf=lite/.test(location.search);
           // /servicos nunca mostra a abertura: entra direto, com a transicao entre paginas.

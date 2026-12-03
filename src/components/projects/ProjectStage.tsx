@@ -50,7 +50,7 @@ function SpecSheet({ p }: { p: Project }) {
     [spec.code, p.repo ? spec.codePublic : spec.codePrivate],
   ];
   return (
-    <dl aria-label={`${spec.title}: ${p.title}`} className="spec-sheet mono grid gap-y-2 border-y border-white/10 py-4 text-[0.8125rem] leading-snug">
+    <dl aria-label={`${spec.title}: ${p.title}`} className="spec-sheet mono grid gap-y-2 border-y border-foreground/10 py-4 text-[0.8125rem] leading-snug">
       {rows.map(([k, v]) => (
         <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3">
           <dt className="uppercase tracking-wider text-muted-foreground">{k}</dt>
@@ -89,7 +89,7 @@ function Links({ p }: { p: Project }) {
             target="_blank"
             rel="noreferrer"
             data-track={`projeto_${p.id}_publicado`}
-            className={`${external} bg-white text-black font-semibold hover:bg-white/85`}
+            className={`${external} bg-ink text-ink-foreground font-semibold hover:bg-ink/85`}
           >
             {labels.demo} <ArrowUpRight aria-hidden className="size-4" />
             <span className="sr-only">{uiText.newTab}</span>
@@ -101,7 +101,7 @@ function Links({ p }: { p: Project }) {
             target="_blank"
             rel="noreferrer"
             data-track={`projeto_${p.id}_codigo`}
-            className={`${external} fill-hover border border-white/25`}
+            className={`${external} fill-hover border border-foreground/25`}
           >
             <Github aria-hidden className="size-4" /> {labels.repo} <ArrowUpRight aria-hidden className="size-4" />
             <span className="sr-only">{uiText.newTab}</span>
@@ -229,7 +229,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
   };
 
   return (
-    <article ref={ref} id={`project-${p.id}`} aria-labelledby={titleId} className="project-row border-t border-white/15">
+    <article ref={ref} id={`project-${p.id}`} aria-labelledby={titleId} className="project-row border-t border-foreground/15">
       <div
         onClick={onHeadClick}
         className="mx-auto grid max-w-6xl gap-6 px-6 py-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8 lg:px-8 lg:py-14"
@@ -241,7 +241,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
           <Reveal
             as="figure"
             variant="clip"
-            className="tile-media overflow-hidden rounded-2xl border border-white/10 lg:col-span-7 lg:col-start-1 lg:row-start-2"
+            className="tile-media overflow-hidden rounded-2xl border border-foreground/10 lg:col-span-7 lg:col-start-1 lg:row-start-2"
           >
             <img src={first.src} alt={first.alt} width={first.width} height={first.height} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
             {p.shotsCaption && <figcaption className="sr-only">{p.shotsCaption}</figcaption>}
@@ -258,7 +258,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
       </div>
 
       <details ref={details} open={openByDefault} className="group mx-auto max-w-6xl px-6 lg:px-8">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 border-t border-white/10 py-4 text-sm font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 border-t border-foreground/10 py-4 text-sm font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
           <span>{openByDefault ? labels.detailsFindings : labels.details}</span>
           <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
         </summary>

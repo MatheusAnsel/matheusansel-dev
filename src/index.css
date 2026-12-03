@@ -2,7 +2,9 @@
 @import "tw-animate-css";
 
 /* Portfolio — fundo preto puro, sem nada atras do conteudo, botoes brancos e uma cor de destaque
- * (--signal) para detalhes. Somente tema escuro. As animacoes rodam sempre; so o modo leve (sem GPU) as desliga.
+ * (--signal) para detalhes. O escuro e o padrao; o tema claro (html.light) inverte preto e branco e
+ * escurece o vermelho para manter o contraste. As animacoes rodam sempre; so o modo leve (sem GPU) as desliga.
+ * Cores fixas ficam so aqui: os componentes usam ink (botao cheio), foreground e os demais tokens.
  */
 
 :root {
@@ -42,6 +44,14 @@
   --signal: #ff5a45;
   --signal-foreground: #000;
 
+  /* "Tinta": o botao cheio e o painel do menu. Branco com texto preto no escuro, o inverso no claro. */
+  --ink: #fff;
+  --ink-foreground: #000;
+  --tile-media: hsl(0 0% 12%);
+  --glow: hsl(0 0% 100% / 0.06);
+  --line: hsl(0 0% 100% / 0.14);
+  --rail: hsl(0 0% 100% / 0.1);
+
   /* Linguagem de movimento (cinematografica): 2 easings e 3 duracoes, usados no site todo. */
   --ease-cine: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -52,6 +62,43 @@
 }
 
 .dark { color-scheme: dark; }
+
+/* Tema claro: fundo branco, texto quase preto, cartoes um tom abaixo do branco. O vermelho fica mais
+ * escuro (#c8321f, contraste ~5,3:1 no branco) porque o do escuro (~3:1 no branco) nao passa no AA. */
+html.light {
+  color-scheme: light;
+  --background: #fff;
+  --foreground: hsl(0 0% 4%);
+  --card: hsl(0 0% 96%);
+  --card-foreground: hsl(0 0% 4%);
+  --popover: #fff;
+  --popover-foreground: hsl(0 0% 4%);
+  --primary: hsl(0 0% 4%);
+  --primary-foreground: hsl(0 0% 98%);
+  --primary-glow: hsl(0 0% 0%);
+  --secondary: hsl(0 0% 93%);
+  --secondary-foreground: hsl(0 0% 4%);
+  --muted: hsl(0 0% 93%);
+  --muted-foreground: hsl(0 0% 36%);
+  --accent: hsl(0 0% 4%);
+  --accent-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 86%);
+  --input: hsl(0 0% 93%);
+  --ring: hsl(0 0% 4%);
+  --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(0 0% 97%));
+  --gradient-fade: radial-gradient(circle at 50% 0%, hsl(0 0% 0% / 0.03), transparent 60%);
+  --shadow-elevated: 0 1px 3px hsl(0 0% 0% / 0.12);
+  --surface: hsl(0 0% 96%);
+  --hairline: hsl(0 0% 0% / 0.08);
+  --signal: #c8321f;
+  --signal-foreground: #fff;
+  --ink: hsl(0 0% 4%);
+  --ink-foreground: #fff;
+  --tile-media: hsl(0 0% 90%);
+  --glow: hsl(0 0% 0% / 0.04);
+  --line: hsl(0 0% 0% / 0.14);
+  --rail: hsl(0 0% 0% / 0.1);
+}
 
 @theme {
   --color-background: var(--background);
@@ -76,6 +123,8 @@
   --color-ring: var(--ring);
   --color-signal: var(--signal);
   --color-signal-foreground: var(--signal-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -107,7 +156,7 @@
     outline-offset: 3px;
     border-radius: 4px;
   }
-  ::selection { background: #fff; color: #000; }
+  ::selection { background: var(--ink); color: var(--ink-foreground); }
 }
 
 @layer utilities {
@@ -134,7 +183,7 @@
     font-weight: 500;
     font-family: var(--font-sans);
     letter-spacing: 0;
-    color: hsl(0 0% 64%);
+    color: var(--muted-foreground);
   }
   /* Cartao: superficie um tom acima do preto, cantos bem arredondados, sem borda. */
   .tile {
@@ -143,7 +192,7 @@
   }
   /* Midia no topo do cartao: ocupa a largura toda, com fundo claro para telas escuras nao sumirem. */
   .tile-media {
-    background: hsl(0 0% 12%);
+    background: var(--tile-media);
     aspect-ratio: 16 / 10;
     overflow: hidden;
   }
@@ -152,8 +201,8 @@
     display: inline-flex;
     align-items: center;
     border-radius: 9999px;
-    background: #fff;
-    color: #000;
+    background: var(--ink);
+    color: var(--ink-foreground);
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1;
@@ -245,8 +294,8 @@ html.intro .intro-curtain {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #fff;
-  color: #000;
+  background: var(--ink);
+  color: var(--ink-foreground);
   pointer-events: none;
   animation: curtain-up 1000ms var(--ease-cine) 1590ms forwards;
 }
@@ -257,7 +306,7 @@ html.intro .intro-curtain::after {
   left: -15%;
   width: 130%;
   height: 16vh;
-  background: #fff;
+  background: var(--ink);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
 }
 .intro-curtain-word {
@@ -310,6 +359,19 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
     mask-composite: intersect;
   }
 }
+/* No claro a foto (escura) tambem se dissolve no topo, para o cabecalho ficar sobre fundo branco. */
+html.light .hero-photo {
+  -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 45%), linear-gradient(to bottom, transparent 8%, #000 48%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to top, transparent 2%, #000 45%), linear-gradient(to bottom, transparent 8%, #000 48%);
+  mask-composite: intersect;
+}
+@media (min-width: 1024px) {
+  html.light .hero-photo {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%), linear-gradient(to bottom, transparent 4%, #000 24%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%), linear-gradient(to bottom, transparent 4%, #000 24%);
+  }
+}
 .name-static h1 {
   /* Cabe inteiro em qualquer largura: ~6 em de largura para "Matheus Ansel". */
   font-size: min(calc((100vw - 3rem) / 6.3), 15svh, 11rem);
@@ -335,12 +397,12 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
   width: 130%;
   height: 160%;
   border-radius: 50% 50% 0 0 / 30% 30% 0 0;
-  background: #fff;
+  background: var(--ink);
   transform: translate3d(0, 101%, 0);
   transition: transform 500ms var(--ease-out);
 }
 @media (hover: hover) {
-  .fill-hover:hover { color: #000; border-color: #fff; }
+  .fill-hover:hover { color: var(--ink-foreground); border-color: var(--ink); }
   .fill-hover:hover::before { transform: none; }
 }
 
@@ -394,7 +456,7 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
   width: 170px;
   height: 120%;
   border-radius: 50%;
-  background: #fff;
+  background: var(--ink);
   transform: translateX(-50%) scaleX(1);
   transition: transform 800ms var(--ease-cine);
 }
@@ -471,7 +533,7 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), hsl(0 0% 100% / 0.06), transparent 45%);
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), var(--glow), transparent 45%);
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease-out);
 }
@@ -502,7 +564,7 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
   width: 1px;
   height: 1.25rem;
   margin: 0 auto;
-  background: linear-gradient(to bottom, hsl(0 0% 100% / 0.14), hsl(0 0% 100% / 0.14));
+  background: linear-gradient(to bottom, var(--line), var(--line));
 }
 .spine::after {
   content: '';
@@ -534,7 +596,7 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
   bottom: 0;
   width: 1px;
 }
-.rail::before { background: hsl(0 0% 100% / 0.1); }
+.rail::before { background: var(--rail); }
 .rail::after {
   background: var(--signal);
   transform-origin: top;

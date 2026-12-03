@@ -57,7 +57,7 @@ export function CompactProjects({ items }: { items: Project[] }) {
                         target="_blank"
                         rel="noreferrer"
                         data-track={`projeto_${p.id}_publicado`}
-                        className={`${link} bg-white font-semibold text-black hover:bg-white/85`}
+                        className={`${link} bg-ink font-semibold text-ink-foreground hover:bg-ink/85`}
                       >
                         {labels.demo} <ArrowUpRight aria-hidden className="size-4" />
                         <span className="sr-only">{uiText.newTab}</span>
@@ -69,7 +69,7 @@ export function CompactProjects({ items }: { items: Project[] }) {
                         target="_blank"
                         rel="noreferrer"
                         data-track={`projeto_${p.id}_codigo`}
-                        className={`${link} border border-white/25 hover:border-white`}
+                        className={`${link} border border-foreground/25 hover:border-foreground`}
                       >
                         <Github aria-hidden className="size-4" /> {labels.repo} <ArrowUpRight aria-hidden className="size-4" />
                         <span className="sr-only">{uiText.newTab}</span>
@@ -80,7 +80,7 @@ export function CompactProjects({ items }: { items: Project[] }) {
                       </span>
                     )}
                   </div>
-                  <details className="group mt-6 border-t border-white/10">
+                  <details className="group mt-6 border-t border-foreground/10">
                     <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-3 text-sm font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
                       <span>{p.findings?.length && !p.layers?.length ? labels.detailsFindings : labels.details}</span>
                       <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />
