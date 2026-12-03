@@ -161,12 +161,18 @@ VOLUNTARIO_NUMEROS = (
     "grandes e vários menores."
 )
 
-DEV_HEAD = "Desenvolvedor Full Stack — Autônomo | ago/2026 – atual"
+JAVA_HEAD = "payment-patterns-api — API de pagamentos (Bootcamp Itaú Java com IA, DIO) | Java 21, Spring Boot 3.5, PostgreSQL, Flyway, Docker"
+JAVA_ITEM = (
+    "Pix, cartão e boleto com regras próprias de taxa, parcelamento e aprovação: Strategy por método, antifraude em "
+    "Chain of Responsibility e notificação só após o commit; 72 testes e CI no GitHub Actions."
+)
+
+DEV_HEAD = "Desenvolvedor Full Stack e Analista de Sistemas — Autônomo | ago/2026 – atual"
 
 FORMACAO_PT = [
     "<b>Tecnologia em Análise e Desenvolvimento de Sistemas</b> — UNISUAM (Centro Universitário Augusto Motta) | "
     "jun/2022 – dez/2024",
-    "<b>Certificados e cursos (2026):</b> Cisco (Fundamentos da Análise de Dados, Data Science Essentials with Python, Conceitos Básicos de Redes) · AWS Cloud Practitioner Essentials (curso) · Google Analytics · OpenAI e Anthropic (fundamentos de IA) · DIO (Introdução à Plataforma Java) · Udemy (C# e .NET)",
+    "<b>Cursos (2026):</b> Bootcamp Itaú Java com Inteligência Artificial (DIO) · Cisco Networking Academy (Fundamentos da Análise de Dados, Data Science Essentials with Python, Conceitos Básicos de Redes) · AWS Cloud Practitioner Essentials · Udemy (Fundamentos de Programação com C# e .NET)",
 ]
 IDIOMAS_PT = "Português (nativo) · Inglês técnico intermediário"
 
@@ -183,11 +189,11 @@ DEV = {
     "file": "cv-matheus-ansel-desenvolvedor.pdf",
     "doc_title": "Matheus de Almeida Ansel - Currículo - Desenvolvedor Back-end e Full Stack",
     "subject": "Currículo de Desenvolvedor Back-end e Full Stack",
-    "role": "Desenvolvedor Backend e Full Stack | Node.js · TypeScript · React · PostgreSQL",
+    "role": "Desenvolvedor Full Stack e Back-end | Node.js · TypeScript · React · PostgreSQL",
     "contact": CONTACT_PT,
     "sections": [
         ("Resumo", (
-            "Desenvolvedor Backend e Full Stack que conduz sistemas web do levantamento de requisitos ao deploy. "
+            "Desenvolvedor Full Stack e Back-end que conduz sistemas web do levantamento de requisitos ao deploy. "
             "Desenvolvi sozinho e vendi por contrato o sistema de gestão de uma oficina mecânica real, hoje em uso com "
             "mais de 20 veículos cadastrados. Mantenho projetos públicos com testes automatizados, CI e API documentada, "
             "e trabalho com suporte técnico de TI desde 2019."
@@ -200,7 +206,7 @@ DEV = {
         ("Projetos", [
             {"head": "Syre — gestão financeira para pequenas e médias empresas | React, TypeScript, Node.js, Express, PostgreSQL", "items": [
                 "Clientes, fornecedores, estoque, vendas e contas a receber num só lugar, com pagamento parcial e painel de indicadores.",
-                "Refresh token rotativo, perfis de acesso e API documentada em OpenAPI; 280 testes automatizados e CI no GitHub Actions.",
+                "Refresh token rotativo, perfis de acesso e API documentada em OpenAPI; 290 testes automatizados e CI no GitHub Actions.",
                 SYRE_DEMO,
             ]},
             {"head": "ITSM — service desk e ativos de TI | NestJS, Prisma, PostgreSQL, Next.js, Docker", "items": [
@@ -212,15 +218,11 @@ DEV = {
                 "ETL agendado e idempotente de 5 séries desde 2005, API com cache em Redis e OpenAPI, análise de Selic, inflação e juro real.",
                 ECON_DEMO,
             ]},
-            {"head": "Outro projeto", "items": [
-                # Sem link de demo: igual ao portfolio, a demo so entra quando a loja ficar pronta.
-                "Ecanbuy (em desenvolvimento): loja de dropshipping headless integrada à Shopify Storefront API "
-                "(Next.js, TypeScript, GraphQL).",
-            ]},
+            {"head": JAVA_HEAD, "items": [JAVA_ITEM + " Código: " + gh("payment-patterns-api")]},
         ]),
         ("Formação e idiomas", formacao_e_idiomas()),
         ("Habilidades técnicas", [
-            "<b>Back-end:</b> Node.js, TypeScript, Express, NestJS, APIs REST, OpenAPI, JWT, Prisma, Zod, Python (FastAPI)",
+            "<b>Back-end:</b> Node.js, TypeScript, Express, NestJS, APIs REST, OpenAPI, JWT, Prisma, Zod · Java e Spring Boot (projetos de estudo) · Python (FastAPI)",
             "<b>Front-end e banco:</b> React, Next.js, Tailwind CSS · PostgreSQL, Redis, MySQL, modelagem relacional, migrações",
             "<b>Infraestrutura e testes:</b> Docker, GitHub Actions, Vercel, Render, Supabase · Vitest, Jest, Supertest, Playwright",
             "<b>Segurança e práticas:</b> refresh token rotativo, RLS, rate limiting · Clean Architecture, Scrum e Kanban, casos de uso, UML",
@@ -240,10 +242,11 @@ ANALISTA_SISTEMAS = {
     "contact": CONTACT_PT,
     "sections": [
         ("Resumo", (
-            "Formado em Análise e Desenvolvimento de Sistemas, com experiência em levantar necessidades com o cliente, "
-            "documentar requisitos e regras de negócio e acompanhar o sistema até o uso. Fiz sozinho o sistema de gestão de "
-            "uma oficina mecânica real, hoje em uso, e especifiquei e construí um service desk com SLA, perfis de acesso e "
-            "trilha de auditoria. Atendo usuários em suporte técnico de TI desde 2019."
+            "Tecnólogo em Análise e Desenvolvimento de Sistemas (UNISUAM, 2024). Como autônomo, levanto requisitos com o "
+            "cliente, documento regras de negócio e acompanho o sistema da especificação ao uso. Desenvolvi e implantei o "
+            "sistema de gestão de uma oficina mecânica, vendido por contrato e em uso com mais de 20 veículos cadastrados, e "
+            "especifiquei um service desk com SLA, perfis de acesso e trilha de auditoria. Atendo usuários em suporte técnico "
+            "de TI desde 2019."
         )),
         ("Experiência", [
             {"head": DEV_HEAD, "items": [
@@ -271,16 +274,17 @@ ANALISTA_SISTEMAS = {
                 ECON_DEMO,
             ]},
             {"head": "Syre — gestão financeira para pequenas e médias empresas | React, Node.js, PostgreSQL", "items": [
-                "Clientes, fornecedores, estoque, vendas e contas a receber, com pagamento parcial, perfis de acesso e 280 testes automatizados. "
+                "Clientes, fornecedores, estoque, vendas e contas a receber, com pagamento parcial, perfis de acesso e 290 testes automatizados. "
                 + SYRE_DEMO,
             ]},
+            {"head": JAVA_HEAD, "items": [JAVA_ITEM + " Código: " + gh("payment-patterns-api")]},
         ]),
         ("Formação e idiomas", formacao_e_idiomas()),
         ("Competências", [
             "<b>Análise:</b> levantamento de requisitos, regras de negócio, casos de uso, UML e diagramas de fluxo de dados, "
             "documentação técnica, Scrum e Kanban",
             "<b>Dados:</b> SQL (PostgreSQL, MySQL), modelagem relacional, Excel avançado (tabelas dinâmicas, Power Query), Power BI",
-            "<b>Desenvolvimento:</b> Node.js, TypeScript, React, Next.js, APIs REST, OpenAPI · Git, GitHub Actions, Docker",
+            "<b>Desenvolvimento:</b> Node.js, TypeScript, React, Next.js, APIs REST, OpenAPI · Java e Spring Boot (projetos de estudo) · Git, GitHub Actions, Docker",
             "<b>Da graduação:</b> sistemas ERP, Microsoft 365, redes TCP/IP, Windows Server, Linux e fundamentos de AWS",
         ]),
     ],
@@ -412,11 +416,16 @@ ITSM_DEMO_EN = dc("https://itsm-demo-six.vercel.app", "ITSM")
 ECON_DEMO_EN = dc("https://brasil-econ-dashboard-apps.vercel.app", "brasil-econ-dashboard")
 
 SHOP_PROBLEM_EN = (
-    "Built on my own, from requirements with the owner to deployment, the system of an auto repair shop in Rio de "
-    "Janeiro that did not show up in searches and had no control over vehicles: staff often did not know whose car it "
+    "Single-handedly built and deployed a management system for an auto repair shop in Rio de Janeiro, from "
+    "gathering requirements with the owner to production. The shop did not show up in searches and had no control over vehicles: staff often did not know whose car it "
     "was or what was wrong with it, and cars were sometimes picked up by someone other than the person who left them."
 )
-DEV_HEAD_EN = "Full Stack Developer — Self-employed | Aug 2026 – Present"
+JAVA_HEAD_EN = "payment-patterns-api — payments API (Itaú Java with AI Bootcamp, DIO) | Java 21, Spring Boot 3.5, PostgreSQL, Flyway, Docker"
+JAVA_ITEM_EN = (
+    "Pix, credit card and boleto payments, each with its own fee, installment and approval rules: one Strategy per "
+    "method, Chain of Responsibility fraud checks and notifications sent only after commit; 72 tests and CI on GitHub Actions."
+)
+DEV_HEAD_EN = "Full Stack Developer and Systems Analyst — Self-employed | Aug 2026 – Present"
 SUPPORT_HEAD_EN = "IT Support Technician — Self-employed | Dec 2019 – Present"
 SUPPORT_SHORT_EN = (
     "On-site and remote (TeamViewer) support for individuals on desktops and laptops: diagnosis, OS installs, "
@@ -434,39 +443,35 @@ VOLUNTEER_NUMBERS_EN = (
 EDUCATION_EN = [
     "<b>Associate degree in Systems Analysis and Development</b> — UNISUAM (Centro Universitário Augusto Motta) | "
     "Jun 2022 – Dec 2024",
-    "<b>Certificates and courses (2026):</b> Cisco (Data Analytics Essentials, Data Science Essentials with Python, Networking Basics) · AWS Cloud Practitioner Essentials (course) · Google Analytics · OpenAI and Anthropic (AI foundations) · DIO (Introduction to the Java Platform) · Udemy (C# and .NET)",
+    "<b>Courses (2026):</b> Itaú Java with Artificial Intelligence Bootcamp (DIO) · Cisco Networking Academy (Data Analytics Essentials, Data Science Essentials with Python, Networking Basics) · AWS Cloud Practitioner Essentials · Udemy (C# and .NET Programming Fundamentals)",
     "<b>Languages:</b> Portuguese (native) · English (intermediate)",
 ]
 
 EN = {
     "file": "cv-matheus-ansel-desenvolvedor-en.pdf",
     "doc_title": "Matheus de Almeida Ansel - Resume",
-    "subject": "Back-end and Full Stack Developer resume",
-    "role": "Back-end and Full Stack Developer | Node.js · TypeScript · React · PostgreSQL",
+    "subject": "Full Stack and Back-end Developer resume",
+    "role": "Full Stack and Back-end Developer | Node.js · TypeScript · React · PostgreSQL",
     "contact": CONTACT_EN,
     "sections": [
         ("Summary", (
-            "Back-end and Full Stack developer who takes web systems from requirements to deployment. I built on my own, and "
-            "sold under contract, the management system of a real auto repair shop, now in use with more than 20 vehicles. "
-            "I keep public projects with automated tests, CI and documented APIs, and I have worked in IT support since 2019."
+            "Full Stack and Back-end developer who takes web systems from requirements to deployment. I independently built "
+            "and sold, under contract, the management system of a real auto repair shop, now in use with more than 20 "
+            "vehicles. I maintain public projects with automated tests, CI and documented APIs, and have worked in IT support "
+            "since 2019."
         )),
         ("Experience", [
-            {"head": "Full Stack Developer — Self-employed | Aug 2026 – Present", "items": [
-                "Built on my own, from requirements with the owner to deployment, the system of an auto repair shop in Rio de "
-                "Janeiro that did not show up in searches and had no control over vehicles: staff often did not know whose car "
-                "it was or what was wrong with it, and cars were sometimes picked up by someone other than the person who left them.",
-                "Customer, vehicle and work order management, with owner, contact, problem, photo, parts and labor recorded "
-                "per vehicle. Sold under contract and in use, with more than 20 vehicles.",
+            {"head": DEV_HEAD_EN, "items": [
+SHOP_PROBLEM_EN,
+                "Built customer, vehicle and work order management, recording owner, contact, issue, photo, parts and labor "
+                "for each vehicle. Sold under contract and in use, with more than 20 vehicles.",
                 "Updated the shop's Google profile and connected it to a website on its own domain, with service pages and "
                 "local SEO, verified in Google Search Console.",
                 "Next.js, TypeScript and PostgreSQL (Supabase) with Row Level Security, tests and CI; infrastructure in the "
-                "client's name for about US$ 14 a month vs US$ 45 for the alternative; WhatsApp Cloud API quotes ready for activation.",
+                "client's name for about US$ 14 a month vs US$ 45 for the alternative; quote requests via WhatsApp Cloud API, ready to go live.",
                 demo_code("https://parada799.vercel.app", "Sistema-para-oficina", "Demo", "Code"),
             ]},
-            {"head": "IT Support Technician — Self-employed | Dec 2019 – Present", "items": [
-                "On-site and remote (TeamViewer) support for individuals on desktops and laptops: diagnosis, OS installs, "
-                "assembly, part replacement, malware removal and performance fixes.",
-            ]},
+            {"head": SUPPORT_HEAD_EN, "items": [SUPPORT_SHORT_EN]},
             {"head": "Online Community Management — Volunteer | Feb 2023 – Dec 2024", "items": [
                 "Led the management team of an online community with about 230 daily active members; the team grew from 8 to "
                 "as many as 56 people, I recruited and trained about 30 and organized about 6 large events.",
@@ -475,7 +480,7 @@ EN = {
         ("Projects", [
             {"head": "Syre — financial management for small and mid-sized companies | React, TypeScript, Node.js, PostgreSQL", "items": [
                 "Customers, suppliers, inventory, sales and receivables, with partial payments, rotating refresh tokens, access "
-                "profiles, an OpenAPI-documented API and 280 automated tests.",
+                "profiles, an OpenAPI-documented API and 290 automated tests.",
                 demo_code("https://syre-six.vercel.app", "syre", "Demo", "Code"),
             ]},
             {"head": "ITSM — IT service desk and asset management | NestJS, Prisma, PostgreSQL, Next.js, Docker", "items": [
@@ -483,16 +488,17 @@ EN = {
                 "(real PostgreSQL) and browser (Playwright) tests.",
                 demo_code("https://itsm-demo-six.vercel.app", "ITSM", "Demo", "Code"),
             ]},
-            {"head": "brasil-econ-dashboard — Brazilian Central Bank data | Node.js, TypeScript, PostgreSQL, Redis, Power BI", "items": [
+            {"head": "brasil-econ-dashboard — Central Bank of Brazil data | Node.js, TypeScript, PostgreSQL, Redis, Power BI", "items": [
                 "Scheduled, idempotent ETL of 5 series since 2005, Redis-cached API with OpenAPI docs, 7 analytical SQL "
                 "queries and a Power BI report built with Power Query and DAX.",
                 demo_code("https://brasil-econ-dashboard-apps.vercel.app", "brasil-econ-dashboard", "Demo", "Code"),
             ]},
+            {"head": JAVA_HEAD_EN, "items": [JAVA_ITEM_EN + " Code: " + gh("payment-patterns-api")]},
         ]),
         ("Education and languages", EDUCATION_EN),
         ("Technical skills", [
-            "<b>Back end:</b> Node.js, TypeScript, Express, NestJS, REST APIs, OpenAPI, JWT, Prisma, Zod, Python (FastAPI)",
-            "<b>Front end and data:</b> React, Next.js, Tailwind CSS · PostgreSQL, Redis, MySQL, SQL, Power BI, Excel",
+            "<b>Back-end:</b> Node.js, TypeScript, Express, NestJS, REST APIs, OpenAPI, JWT, Prisma, Zod · Java and Spring Boot (study projects) · Python (FastAPI)",
+            "<b>Front-end and data:</b> React, Next.js, Tailwind CSS · PostgreSQL, Redis, MySQL, SQL, Power BI, Excel",
             "<b>Infrastructure and testing:</b> Docker, GitHub Actions, Vercel, Render, Supabase · Vitest, Jest, Supertest, Playwright",
         ]),
     ],
@@ -506,10 +512,10 @@ SYSTEMS_EN = {
     "contact": CONTACT_EN,
     "sections": [
         ("Summary", (
-            "Systems Analysis and Development graduate with experience gathering needs with the client, documenting "
-            "requirements and business rules, and following the system through to real use. I built on my own the "
-            "management system of a real auto repair shop, now in use, and specified and built a service desk with SLA, "
-            "access profiles and an audit trail. I have supported users in IT support since 2019."
+            "Systems Analysis and Development graduate (UNISUAM, 2024). As a freelancer, I gather requirements from clients, "
+            "document business rules and follow each system from specification to real use. I built and deployed the "
+            "management system of an auto repair shop, sold under contract and in use with more than 20 vehicles, and "
+            "specified a service desk with SLA, access profiles and an audit trail. Providing IT support to end users since 2019."
         )),
         ("Experience", [
             {"head": DEV_HEAD_EN, "items": [
@@ -518,7 +524,7 @@ SYSTEMS_EN = {
                 "recorded, and work orders with a validated status flow. Sold under contract and in use, with more than 20 vehicles.",
                 "Updated the shop's Google profile, which was outdated and had no website, and connected it to a website on its "
                 "own domain, with service pages and local SEO, verified in Google Search Console.",
-                "Contract with scope, fix period and maintenance defined in writing; infrastructure in the client's name.",
+                "Written contract defining scope, bug-fix period and maintenance; infrastructure in the client's name.",
                 SHOP_DEMO_EN,
             ]},
             {"head": SUPPORT_HEAD_EN, "items": [SUPPORT_SHORT_EN]},
@@ -532,21 +538,22 @@ SYSTEMS_EN = {
                 "assets, management dashboard and audit trail.",
                 "Flows validated by unit, integration and browser (Playwright) tests. " + ITSM_DEMO_EN,
             ]},
-            {"head": "brasil-econ-dashboard — Brazilian Central Bank data | PostgreSQL, SQL, Power BI, Node.js", "items": [
+            {"head": "brasil-econ-dashboard — Central Bank of Brazil data | PostgreSQL, SQL, Power BI, Node.js", "items": [
                 "Scheduled ETL of 5 series since 2005, 7 analytical SQL queries and a Power BI report with Power Query and DAX.",
                 ECON_DEMO_EN,
             ]},
             {"head": "Syre — financial management for small and mid-sized companies | React, Node.js, PostgreSQL", "items": [
-                "Customers, suppliers, inventory, sales and receivables, with partial payments, access profiles and 280 "
+                "Customers, suppliers, inventory, sales and receivables, with partial payments, access profiles and 290 "
                 "automated tests. " + SYRE_DEMO_EN,
             ]},
+            {"head": JAVA_HEAD_EN, "items": [JAVA_ITEM_EN + " Code: " + gh("payment-patterns-api")]},
         ]),
         ("Education and languages", EDUCATION_EN),
         ("Skills", [
             "<b>Analysis:</b> requirements gathering, business rules, use cases, UML and data flow diagrams, technical "
             "documentation, Scrum and Kanban",
             "<b>Data:</b> SQL (PostgreSQL, MySQL), relational modeling, advanced Excel (pivot tables, Power Query), Power BI",
-            "<b>Development:</b> Node.js, TypeScript, React, Next.js, REST APIs, OpenAPI · Git, GitHub Actions, Docker",
+            "<b>Development:</b> Node.js, TypeScript, React, Next.js, REST APIs, OpenAPI · Java and Spring Boot (study projects) · Git, GitHub Actions, Docker",
             "<b>From my degree:</b> ERP systems, Microsoft 365, TCP/IP networking, Windows Server, Linux and AWS fundamentals",
         ]),
     ],
@@ -562,7 +569,7 @@ DATA_EN = {
         ("Summary", (
             "Systems Analysis and Development graduate with the technical base to work with data end to end: collection "
             "and processing (ETL), analytical SQL queries, modeling and Power BI reports. I built a project with real "
-            "Brazilian Central Bank data, from 2005 to today, with tested SQL queries and a Power BI report. I also build "
+            "Central Bank of Brazil data, from 2005 to today, with tested SQL queries and a Power BI report. I also build "
             "web systems and have supported users in IT since 2019."
         )),
         ("Data project", [
@@ -624,8 +631,8 @@ SUPPORT_EN = {
                 "Malware removal and performance fixes; remote support when the issue is software, avoiding a trip.",
             ]},
             {"head": DEV_HEAD_EN, "items": [
-                "Built on my own the system of a real auto repair shop, from requirements with the owner to deployment: "
-                "website, Google presence and customer, vehicle and work order management. Sold under contract and in use, "
+                "Single-handedly built a management system for a real auto repair shop, from gathering requirements with the "
+                "owner to deployment: website, Google presence and customer, vehicle and work order management. Sold under contract and in use, "
                 "with more than 20 vehicles. " + SHOP_DEMO_EN,
             ]},
             {"head": VOLUNTEER_HEAD_EN, "items": [VOLUNTEER_TEAM_EN, VOLUNTEER_NUMBERS_EN]},
