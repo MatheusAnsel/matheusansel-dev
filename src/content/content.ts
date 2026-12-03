@@ -15,7 +15,7 @@ export const heroContent = {
   // Prova primeiro: o que ja esta em producao e o que ja esta verificavel nos repositorios.
   proof: [
     { label: 'Em produção', text: 'Sistema de gestão em uso numa oficina mecânica real, com mais de 20 veículos cadastrados', href: '#project-oficina' },
-    { label: 'Testes', text: `Cerca de ${qualityStats.total} testes automatizados nos projetos, rodando no CI a cada push`, href: '#project-syre' },
+    { label: 'Testes', text: `Mais de ${qualityStats.totalFloor} testes automatizados nos projetos, rodando no CI a cada push`, href: '#project-syre' },
     { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#project-itsm' },
     { label: 'Clientes', text: 'Sites e sistemas feitos para uma oficina, uma borracharia móvel e um criador de conteúdo', href: '#projects' },
   ],
