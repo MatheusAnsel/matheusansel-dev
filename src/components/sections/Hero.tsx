@@ -25,11 +25,11 @@ export function Hero() {
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="relative flex flex-col lg:min-h-svh">
-        <Reveal className="hero-photo pointer-events-none relative h-[30svh] min-h-52 w-full sm:h-[34svh] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[min(100svh,60vw)]">
+        <Reveal className="hero-photo pointer-events-none relative mx-auto mb-4 mt-20 aspect-square w-[min(64vw,17rem)] sm:w-72 lg:absolute lg:right-[3vw] lg:top-[12svh] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(70svh,42vw)]">
           <img
             src="/about/matheus-ansel-1254.webp"
             srcSet="/about/matheus-ansel-640.webp 640w, /about/matheus-ansel-1254.webp 1254w"
-            sizes="(min-width: 1024px) 60vw, 100vw"
+            sizes="(min-width: 1024px) 42vw, 288px"
             alt={t.portrait(developerInfo.name)}
             width={1254}
             height={1254}

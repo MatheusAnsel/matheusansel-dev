@@ -347,30 +347,11 @@ html.intro #hero .hero-photo { --intro-delay: 0ms; }
 :root[data-perf="lite"]::view-transition-new(root) { animation: none; }
 
 /* Topo: retrato que se dissolve no preto e o nome numa faixa em movimento na base da tela. */
+/* Retrato menor: se dissolve em volta (degrade circular), igual nos dois temas e em qualquer largura.
+ * No celular fica centralizado abaixo do cabecalho; no desktop, ao lado do texto. */
 .hero-photo {
-  -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 45%);
-  mask-image: linear-gradient(to top, transparent 2%, #000 45%);
-}
-@media (min-width: 1024px) {
-  .hero-photo {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%);
-    mask-composite: intersect;
-  }
-}
-/* No claro a foto (escura) tambem se dissolve no topo, para o cabecalho ficar sobre fundo branco. */
-html.light .hero-photo {
-  -webkit-mask-image: linear-gradient(to top, transparent 2%, #000 45%), linear-gradient(to bottom, transparent 8%, #000 48%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to top, transparent 2%, #000 45%), linear-gradient(to bottom, transparent 8%, #000 48%);
-  mask-composite: intersect;
-}
-@media (min-width: 1024px) {
-  html.light .hero-photo {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%), linear-gradient(to bottom, transparent 4%, #000 24%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 35%), linear-gradient(to bottom, transparent 4%, #000 24%);
-  }
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
 }
 .name-static h1 {
   /* Cabe inteiro em qualquer largura: ~6 em de largura para "Matheus Ansel". */
