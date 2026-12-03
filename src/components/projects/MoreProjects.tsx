@@ -59,7 +59,7 @@ export function MoreProjects() {
                         target="_blank"
                         rel="noreferrer"
                         data-track={`projeto_${p.id}_publicado`}
-                        className={`${link} bg-white font-semibold text-black hover:bg-white/85`}
+                        className={`${link} bg-ink font-semibold text-ink-foreground hover:bg-ink/85`}
                       >
                         {c.demo} <ArrowUpRight aria-hidden className="size-4" />
                         <span className="sr-only">{uiText.newTab}</span>
@@ -70,7 +70,7 @@ export function MoreProjects() {
                       target="_blank"
                       rel="noreferrer"
                       data-track={`projeto_${p.id}_codigo`}
-                      className={`${link} border border-white/25 hover:border-white`}
+                      className={`${link} border border-foreground/25 hover:border-foreground`}
                     >
                       <Github aria-hidden className="size-4" /> {c.repo} <ArrowUpRight aria-hidden className="size-4" />
                       <span className="sr-only">{uiText.newTab}</span>

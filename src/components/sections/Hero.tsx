@@ -5,7 +5,7 @@ import { Reveal } from '@/components/common/Reveal';
 import { CountUp } from '@/components/common/CountUp';
 
 const secondary =
-  'fill-hover inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/25 font-medium min-h-11';
+  'fill-hover inline-flex items-center gap-2 px-5 py-3 rounded-full border border-foreground/25 font-medium min-h-11';
 
 // GitHub e LinkedIn sao ligacoes secundarias: icones de 44 px, que tambem estao no menu e no rodape.
 const iconLink =
@@ -44,8 +44,8 @@ export function Hero() {
             <Reveal delay={100}>
               <p className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
                 <span aria-hidden className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-white/60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-white" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-foreground/60" />
+                  <span className="relative inline-flex size-2 rounded-full bg-foreground" />
                 </span>
                 {t.location}
               </p>
@@ -61,7 +61,7 @@ export function Hero() {
               <a
                 href={ctas.projects.href}
                 data-track="hero_explorar_projetos"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-white/85"
+                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-ink-foreground hover:bg-ink/85"
               >
                 {ctas.projects.label}
                 <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

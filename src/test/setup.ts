@@ -2,10 +2,12 @@ import '@testing-library/jest-dom/vitest';
 import { afterEach, vi } from 'vitest';
 import { act, cleanup } from '@testing-library/react';
 import { setLang } from '@/lib/lang';
+import { setTheme } from '@/lib/theme';
 
 afterEach(() => {
   cleanup();
   act(() => setLang('pt'));
+  act(() => setTheme('dark'));
   localStorage.clear();
   vi.restoreAllMocks();
 });

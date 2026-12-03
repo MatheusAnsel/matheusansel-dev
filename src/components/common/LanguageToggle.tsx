@@ -17,21 +17,21 @@ export function LanguageToggle({ className }: { className?: string }) {
       title={uiText.language.switchTo}
       data-track={isEn ? 'idioma_pt' : 'idioma_en'}
       className={cn(
-        'relative inline-flex h-11 shrink-0 items-center rounded-full border border-white/20 bg-background/60 p-1 text-xs font-semibold tracking-wide transition-colors hover:border-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal',
+        'relative inline-flex h-11 shrink-0 items-center rounded-full border border-foreground/20 bg-background/60 p-1 text-xs font-semibold tracking-wide transition-colors hover:border-foreground/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal',
         className,
       )}
     >
       <span
         aria-hidden
         className={cn(
-          'absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-white transition-transform duration-300 ease-out',
+          'absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-ink transition-transform duration-300 ease-out',
           isEn && 'translate-x-full',
         )}
       />
-      <span aria-hidden className={cn('relative z-10 w-9 text-center transition-colors', isEn ? 'text-muted-foreground' : 'text-black')}>
+      <span aria-hidden className={cn('relative z-10 w-9 text-center transition-colors', isEn ? 'text-muted-foreground' : 'text-ink-foreground')}>
         PT
       </span>
-      <span aria-hidden className={cn('relative z-10 w-9 text-center transition-colors', isEn ? 'text-black' : 'text-muted-foreground')}>
+      <span aria-hidden className={cn('relative z-10 w-9 text-center transition-colors', isEn ? 'text-ink-foreground' : 'text-muted-foreground')}>
         EN
       </span>
     </button>

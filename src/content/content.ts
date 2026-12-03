@@ -169,4 +169,9 @@ export const uiText = {
     switchTo: 'Mudar o site para inglês',
     group: 'Idioma do site',
   },
+  theme: {
+    /** Rotulos acessiveis do botao de tema: dizem para qual tema o clique leva. */
+    toLight: 'Ativar o tema claro',
+    toDark: 'Ativar o tema escuro',
+  },
 };

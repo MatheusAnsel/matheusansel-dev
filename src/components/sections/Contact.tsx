@@ -7,7 +7,7 @@ import { SplitWords } from '@/components/common/SplitWords';
 import { SERVICES_PATH } from '@/lib/route';
 
 const pill =
-  'fill-hover inline-flex max-w-full items-center gap-2 px-5 py-4 rounded-full border border-white/25 font-medium min-h-11 sm:px-6';
+  'fill-hover inline-flex max-w-full items-center gap-2 px-5 py-4 rounded-full border border-foreground/25 font-medium min-h-11 sm:px-6';
 
 /**
  * Fecho do site: uma "folha" mais clara com o topo arredondado que sobe por cima do conteudo, o
@@ -33,13 +33,13 @@ export function Contact() {
           </h2>
         </Reveal>
 
-        <div className="relative mt-20 border-t border-white/20 md:mt-28">
+        <div className="relative mt-20 border-t border-foreground/20 md:mt-28">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noreferrer"
             data-track="contato_fale_comigo"
-            className="absolute right-6 top-0 inline-flex size-32 -translate-y-1/2 items-center justify-center rounded-full bg-white text-center font-semibold text-black hover:bg-white/90 md:right-[12%] md:size-44 md:text-lg"
+            className="absolute right-6 top-0 inline-flex size-32 -translate-y-1/2 items-center justify-center rounded-full bg-ink text-center font-semibold text-ink-foreground hover:bg-ink/90 md:right-[12%] md:size-44 md:text-lg"
           >
             <span>{t.talk}</span>
             <span className="sr-only">{uiText.newTab}</span>
@@ -64,7 +64,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal>
-          <div id="curriculos" className="mt-20 scroll-mt-28 border-t border-white/10 pt-12">
+          <div id="curriculos" className="mt-20 scroll-mt-28 border-t border-foreground/10 pt-12">
             <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">{cvs.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{cvs.description}</p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -74,7 +74,7 @@ export function Contact() {
                     href={cv.href}
                     download
                     data-track={`contato_cv_${cv.id}`}
-                    className="group flex h-full min-h-11 flex-col gap-3 rounded-2xl border border-white/15 p-5 transition-colors hover:border-white"
+                    className="group flex h-full min-h-11 flex-col gap-3 rounded-2xl border border-foreground/15 p-5 transition-colors hover:border-foreground"
                   >
                     <FileText aria-hidden className="size-5 shrink-0 text-muted-foreground group-hover:text-signal" />
                     <span className="block font-semibold">{cv.label}</span>
@@ -89,7 +89,7 @@ export function Contact() {
           </div>
         </Reveal>
 
-        <p className="mt-14 border-t border-white/10 pt-8 text-sm text-muted-foreground">
+        <p className="mt-14 border-t border-foreground/10 pt-8 text-sm text-muted-foreground">
           {contactContent.services.text}{' '}
           <a href={SERVICES_PATH} data-track="contato_servicos" className="link-underline font-medium text-foreground">
             {contactContent.services.link}

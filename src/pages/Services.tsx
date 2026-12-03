@@ -8,9 +8,9 @@ import { formatPrice, isRange } from '@/content/services';
 import { cn } from '@/lib/utils';
 
 const primary =
-  'group inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-black hover:bg-white/85';
+  'group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-ink-foreground hover:bg-ink/85';
 const secondary =
-  'fill-hover inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-medium';
+  'fill-hover inline-flex min-h-12 items-center gap-2 rounded-full border border-foreground/25 px-6 py-3 font-medium';
 
 /**
  * /servicos: para o dono de negocio, nao para o recrutador. Mensagem, pacotes com preco de partida,
@@ -117,7 +117,7 @@ export default function Services() {
               return (
                 <article key={c.projectId} id={`caso-${c.projectId}`} aria-labelledby={`caso-${c.projectId}-title`} className="grid gap-6 lg:grid-cols-12 lg:gap-10">
                   {shot && (
-                    <Reveal as="figure" variant="clip" className="tile-media overflow-hidden rounded-2xl border border-white/10 lg:col-span-7">
+                    <Reveal as="figure" variant="clip" className="tile-media overflow-hidden rounded-2xl border border-foreground/10 lg:col-span-7">
                       <img src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" decoding="async" className="block h-full w-full object-cover object-top" />
                     </Reveal>
                   )}
@@ -168,7 +168,7 @@ export default function Services() {
           <SectionHeading id="duvidas-title" title={s.faq.title} />
           <div className="grid">
             {s.faq.items.map((f) => (
-              <details key={f.q} className="group border-t border-white/15 last:border-b">
+              <details key={f.q} className="group border-t border-foreground/15 last:border-b">
                 <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <span aria-hidden className="text-xl text-muted-foreground transition-transform group-open:rotate-45">+</span>

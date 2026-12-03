@@ -247,6 +247,10 @@ export const uiTextEn: typeof uiText = {
     switchTo: 'Switch the site to Portuguese',
     group: 'Site language',
   },
+  theme: {
+    toLight: 'Switch to light theme',
+    toDark: 'Switch to dark theme',
+  },
 };
 
 /** Nomes do menu em ingles, pelo href (os hrefs nao mudam). */

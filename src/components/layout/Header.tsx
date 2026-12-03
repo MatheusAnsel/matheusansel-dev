@@ -5,6 +5,7 @@ import { navSectionIds, navHrefFor } from '@/content';
 import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
 import { LanguageToggle } from '@/components/common/LanguageToggle';
+import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { usePage } from '@/hooks/usePage';
 import { SERVICES_PATH } from '@/lib/route';
 import { cn } from '@/lib/utils';
@@ -87,7 +88,7 @@ export function Header() {
               <a
                 href={SERVICES_PATH}
                 data-track="header_servicos"
-                className="ml-1 border-l border-white/20 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className="ml-1 border-l border-foreground/20 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {uiText.servicesLink}
               </a>
@@ -98,18 +99,19 @@ export function Header() {
             <a
               href={topButton.href}
               data-track={topButton.track}
-              className={cn('hidden min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-black hover:bg-white/85 sm:inline-flex', fade, hide && gone)}
+              className={cn('hidden min-h-11 items-center rounded-full bg-ink px-4 py-2 text-sm font-semibold text-ink-foreground hover:bg-ink/85 sm:inline-flex', fade, hide && gone)}
             >
               {topButton.label}
             </a>
             <LanguageToggle />
+            <ThemeToggle />
             <button
               ref={button}
               type="button"
               onClick={() => setOpen(!open)}
               className={cn(
                 'menu-button relative z-[60] inline-flex size-12 items-center justify-center rounded-full',
-                open ? 'bg-black text-white' : 'bg-white text-black',
+                open ? 'bg-ink-foreground text-ink' : 'bg-ink text-ink-foreground',
                 !isScrolled && !open && 'lg:pointer-events-none lg:invisible lg:scale-0',
               )}
               aria-label={open ? t.closeMenu : t.openMenu}
@@ -132,9 +134,9 @@ export function Header() {
         id="menu-lateral"
         aria-hidden={!open}
         {...(open ? {} : { inert: '' })}
-        className={cn('side-panel fixed inset-y-0 right-0 z-[45] flex w-full flex-col bg-white px-8 pb-10 pt-28 text-black sm:w-[30rem] sm:px-14', open && 'is-open')}
+        className={cn('side-panel fixed inset-y-0 right-0 z-[45] flex w-full flex-col bg-ink px-8 pb-10 pt-28 text-ink-foreground sm:w-[30rem] sm:px-14', open && 'is-open')}
       >
-        <p className="border-b border-black/15 pb-4 text-xs font-medium uppercase tracking-widest text-black/50">{t.navigation}</p>
+        <p className="border-b border-ink-foreground/15 pb-4 text-xs font-medium uppercase tracking-widest text-ink-foreground/50">{t.navigation}</p>
         <nav aria-label={t.navigation} className="mt-8 flex flex-col gap-1">
           {navLinks.map((l, i) => (
             <a
@@ -154,14 +156,14 @@ export function Header() {
               onClick={() => setOpen(false)}
               data-track="header_servicos_mobile"
               style={{ '--i': navLinks.length } as CSSProperties}
-              className="panel-link mt-4 border-t border-black/15 pt-4 text-2xl font-semibold tracking-tight text-black/70 sm:text-3xl"
+              className="panel-link mt-4 border-t border-ink-foreground/15 pt-4 text-2xl font-semibold tracking-tight text-ink-foreground/70 sm:text-3xl"
             >
               {uiText.servicesLink}
             </a>
           )}
         </nav>
         <div className="mt-auto">
-          <p className="text-xs font-medium uppercase tracking-widest text-black/50">{t.socials}</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-ink-foreground/50">{t.socials}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium">
             {socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noreferrer" data-track={s.track} className="link-underline">
