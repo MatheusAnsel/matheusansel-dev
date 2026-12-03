@@ -91,7 +91,7 @@ function projectEn(p: Project): Project {
 }
 
 function buildEn(): SiteContent {
-  const hero = en.heroContentEn(qualityStats.total);
+  const hero = en.heroContentEn(qualityStats.totalFloor);
   return {
     lang: 'en',
     developerInfo: { ...developerInfo, ...en.developerInfoEn },

@@ -184,7 +184,7 @@ describe('coerencia com LinkedIn e GitHub', () => {
     expect(qualityStats.parts.reduce((s, p) => s + p.value, 0)).toBe(qualityStats.total);
     const syre = String(qualityStats.syreTotal);
     expect(projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(syre))).toBe(true);
-    const global = String(qualityStats.total);
+    const global = String(qualityStats.totalFloor);
     expect(heroContent.proof.some((x) => x.text.includes(global))).toBe(true);
   });
 
