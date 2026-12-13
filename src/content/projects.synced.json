@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T21:24:44.254Z",
+  "generatedAt": "2026-12-13T04:35:28.235Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Versão de portfólio, com modo demo e dados fictícios. O sistema está em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados, mas a versão de produção fica em um repositório privado de entrega, com código fechado. Este repositório mostra a arquitetura, a gestão e as decisões técnicas do projeto.",
@@ -17,7 +17,7 @@
         "Vercel"
       ],
       "demo": "https://parada799.vercel.app/",
-      "readme": "3e5e6f5",
+      "readme": "2e2cc83",
       "shots": [
         {
           "src": "/synced/oficina-1-073c99e5.png",
@@ -187,6 +187,18 @@
   },
   "discovered": [
     {
+      "id": "prosperar",
+      "repo": "MatheusAnsel/prosperar",
+      "title": "Prosperar Refrigeração — site",
+      "pitch": "Site institucional e de captação da Prosperar Refrigeração (assistência técnica autorizada Electrolux, Parada de Lucas, Rio de Janeiro).",
+      "status": "Repositório público",
+      "stack": [],
+      "demo": "https://prosperar-ecru.vercel.app/",
+      "language": "TypeScript",
+      "createdAt": "2026-12-13T02:02:59Z",
+      "readme": "cb4fd81"
+    },
+    {
       "id": "budgeting-ai-voice",
       "repo": "MatheusAnsel/budgeting-ai-voice",
       "title": "Budgeting AI Voice",
@@ -342,6 +354,6 @@
         }
       }
     ],
-    "readme": "85d078e"
+    "readme": "424d51f"
   }
 }
