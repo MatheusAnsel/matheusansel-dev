@@ -155,6 +155,8 @@ const allProjectsTotal = t.total + itsmApprox + brasilEcon;
 export const qualityStats = {
   /** Total somado nos projetos (Syre + ITSM + brasil-econ-dashboard). */
   total: allProjectsTotal,
+  /** Piso em dezenas do total: o ITSM e aproximado ("mais de 190" na API), entao o site diz "mais de". */
+  totalFloor: Math.floor(allProjectsTotal / 10) * 10,
   /** Numero do Syre isolado, usado nos pontos do projeto. */
   syreTotal: t.total,
   parts: [

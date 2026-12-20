@@ -72,7 +72,7 @@ describe('conteudo em ingles', () => {
     expect(en.qualityStats.syreTotal).toBe(pt.qualityStats.syreTotal);
     const syre = String(en.qualityStats.syreTotal);
     expect(en.projects.find((p) => p.id === 'syre')!.points.some((pt) => pt.text.includes(syre))).toBe(true);
-    const global = String(en.qualityStats.total);
+    const global = String(en.qualityStats.totalFloor);
     expect(en.heroContent.proof.some((x) => x.text.includes(global))).toBe(true);
   });
 });
