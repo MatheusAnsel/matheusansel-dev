@@ -232,7 +232,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
     <article ref={ref} id={`project-${p.id}`} aria-labelledby={titleId} className="project-row border-t border-foreground/15">
       <div
         onClick={onHeadClick}
-        className="mx-auto grid max-w-6xl gap-6 px-6 py-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8 lg:px-8 lg:py-14"
+        className="mx-auto grid max-w-[980px] gap-6 px-[22px] py-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-8 lg:py-14"
       >
         <Reveal className="lg:col-span-7">
           <Heading p={p} index={index} total={total} titleId={titleId} />
@@ -257,7 +257,7 @@ export function ProjectStage({ project: p, index, total }: Props) {
         </Reveal>
       </div>
 
-      <details ref={details} open={openByDefault} className="group mx-auto max-w-6xl px-6 lg:px-8">
+      <details ref={details} open={openByDefault} className="group mx-auto max-w-[980px] px-[22px]">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 border-t border-foreground/10 py-4 text-sm font-medium text-muted-foreground hover:text-foreground [&::-webkit-details-marker]:hidden">
           <span>{openByDefault ? labels.detailsFindings : labels.details}</span>
           <ChevronDown aria-hidden className="size-4 shrink-0 transition-transform group-open:rotate-180" />

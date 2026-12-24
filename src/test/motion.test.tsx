@@ -64,15 +64,12 @@ describe('foto, contadores e vitrine', () => {
     expect(css).toMatch(/\.count-up\.is-counting::after\s*{[^}]*content: attr\(data-count\) \/ ''/);
   });
 
-  it('o topo traz o retrato com texto alternativo e tamanho definido (sem layout shift)', async () => {
+  it('o topo mantem um h1 unico e pode preservar o retrato desativado', async () => {
     const { renderHome } = await import('@/prerender');
     const html = renderHome();
     const hero = html.slice(html.indexOf('id="hero"'), html.indexOf('id="projects"'));
-    const img = hero.match(/<img[^>]*matheus-ansel-1254\.webp"[^>]*>/)![0];
-    expect(img).toContain('alt="Retrato de Matheus Ansel"');
-    expect(img).toContain('width="1254"');
-    expect(img).toContain('height="1254"');
-    // Um unico h1; as repeticoes do nome na faixa sao decorativas.
+    expect(hero).not.toContain('matheus-ansel-1254.webp');
+    expect(hero).toContain('Faça seu melhor como engenheiro de software.');
     expect(html.match(/<h1/g)).toHaveLength(1);
   });
 

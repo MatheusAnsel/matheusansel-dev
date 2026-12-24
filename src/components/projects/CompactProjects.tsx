@@ -17,7 +17,7 @@ export function CompactProjects({ items }: { items: Project[] }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby="compact-projects-title" className="relative py-16 md:py-24">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+      <div className="mx-auto max-w-[980px] px-[22px]">
         <Reveal className="mb-10 max-w-2xl">
           <h3 id="compact-projects-title" className="text-3xl font-bold tracking-tight text-balance md:text-4xl">{c.title}</h3>
           <p className="mt-3 leading-relaxed text-muted-foreground">{c.description}</p>

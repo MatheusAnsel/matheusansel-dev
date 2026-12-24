@@ -1,103 +1,56 @@
 import { ArrowUpRight, FileText, Github, Linkedin } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
-import { useMotionText } from '@/hooks/useMotionText';
 import { Reveal } from '@/components/common/Reveal';
-import { CountUp } from '@/components/common/CountUp';
 
 const secondary =
   'fill-hover inline-flex items-center gap-2 px-5 py-3 rounded-full border border-foreground/25 font-medium min-h-11';
 
-// GitHub e LinkedIn sao ligacoes secundarias: icones de 44 px, que tambem estao no menu e no rodape.
 const iconLink =
   'inline-flex items-center justify-center size-11 rounded-full text-muted-foreground hover:text-signal hover:bg-secondary transition-colors';
 
-/**
- * Topo: no desktop o retrato ocupa o lado direito e se dissolve no preto, o texto fica a esquerda e o
- * nome fica grande e parado na base. Abaixo de 1024 px o retrato vira uma faixa baixa,
- * para cargo, resumo e "Explorar projetos" caberem na primeira tela. O topo fala so com quem
- * contrata: o convite de orcamento de site/sistema fica em /servicos. O nome e o <h1>.
- */
 export function Hero() {
   const { developerInfo, heroContent, uiText } = useContent();
-  const t = useMotionText();
-  const { ctas, proof } = heroContent;
+  const { ctas } = heroContent;
   const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
+
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="relative flex flex-col lg:min-h-svh">
-        <Reveal className="hero-photo pointer-events-none relative mx-auto mb-4 mt-20 aspect-square w-[min(64vw,17rem)] sm:w-72 lg:absolute lg:right-[3vw] lg:top-[12svh] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(70svh,42vw)]">
-          <img
-            src="/about/matheus-ansel-1254.webp"
-            srcSet="/about/matheus-ansel-640.webp 640w, /about/matheus-ansel-1254.webp 1254w"
-            sizes="(min-width: 1024px) 42vw, 288px"
-            alt={t.portrait(developerInfo.name)}
-            width={1254}
-            height={1254}
-            {...{ fetchpriority: 'high' }}
-            decoding="async"
-            className="block h-full w-full object-cover object-[50%_30%]"
-          />
+      <div className="mx-auto max-w-[980px] px-[22px] pb-20 pt-24 sm:pb-24 sm:pt-28 lg:min-h-[520px] lg:pb-28 lg:pt-32">
+        <Reveal delay={100} className="max-w-3xl">
+          <p className="eyebrow mb-6">{developerInfo.role}</p>
+          <h1 id="hero-title" className="text-balance text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+            <span className="sr-only">{name} — </span>
+            Faça seu melhor como engenheiro de software.
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            {developerInfo.heroIntro}
+          </p>
+          <p className="mt-4 text-sm font-medium text-muted-foreground">{developerInfo.stackLine.join(' · ')}</p>
         </Reveal>
 
-        <div className="relative order-3 mx-auto w-full max-w-6xl flex-1 px-6 pb-6 pt-4 lg:order-2 lg:px-8 lg:pb-4 lg:pt-28">
-          <div className="max-w-xl">
-            <Reveal delay={100}>
-              <p className="mb-4 flex items-center gap-2 text-sm text-muted-foreground">
-                <span aria-hidden className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-foreground/60" />
-                  <span className="relative inline-flex size-2 rounded-full bg-foreground" />
-                </span>
-                {t.location}
-              </p>
-              <p className="text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">{developerInfo.role}</p>
-              <p className="mt-3 text-base text-muted-foreground">{developerInfo.stackLine.join(' · ')}</p>
-            </Reveal>
-
-            <Reveal delay={200}>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">{developerInfo.heroIntro}</p>
-            </Reveal>
-
-            <Reveal delay={300} className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={ctas.projects.href}
-                data-track="hero_explorar_projetos"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-ink-foreground hover:bg-ink/85"
-              >
-                {ctas.projects.label}
-                <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-              <a href={ctas.cv.href} data-track="hero_cv" className={secondary}>
-                <FileText aria-hidden className="size-4" /> {ctas.cv.label}
-              </a>
-              <span className="flex items-center gap-1 sm:ml-1">
-                <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label}${uiText.newTab}`}>
-                  <Github aria-hidden className="size-5" />
-                </a>
-                <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={iconLink} aria-label={`${ctas.linkedin.label}${uiText.newTab}`}>
-                  <Linkedin aria-hidden className="size-5" />
-                </a>
-              </span>
-            </Reveal>
-          </div>
-        </div>
-
-        {/* Nome grande e parado, alinhado ao texto (sem a faixa em movimento). */}
-        <Reveal delay={250} className="name-static relative order-2 mx-auto -mt-12 w-full max-w-6xl px-6 lg:order-3 lg:mt-0 lg:px-8 lg:pb-6">
-          <h1 id="hero-title">{name}</h1>
+        <Reveal delay={200} className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={ctas.projects.href}
+            data-track="hero_explorar_projetos"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 py-3 font-semibold text-ink-foreground hover:bg-ink/85"
+          >
+            {ctas.projects.label}
+            <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+          <a href={ctas.cv.href} data-track="hero_cv" className={secondary}>
+            <FileText aria-hidden className="size-4" /> {ctas.cv.label}
+          </a>
+          <span className="flex items-center gap-1 sm:ml-1">
+            <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label}${uiText.newTab}`}>
+              <Github aria-hidden className="size-5" />
+            </a>
+            <a href={ctas.linkedin.href} target="_blank" rel="noreferrer" data-track="hero_linkedin" className={iconLink} aria-label={`${ctas.linkedin.label}${uiText.newTab}`}>
+              <Linkedin aria-hidden className="size-5" />
+            </a>
+          </span>
         </Reveal>
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-10 lg:px-8 md:pb-20">
-        <Reveal as="ul" delay={500} aria-label={uiText.heroProof} className="grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4">
-          {proof.map((item) => (
-            <li key={item.label}>
-              <a href={item.href} className="group block h-full border-t border-border pr-2 pt-4 transition-colors hover:border-signal/60">
-                <span className="eyebrow transition-colors group-hover:!text-signal">{item.label}</span>
-                <CountUp text={item.text} className="mt-2 block text-sm leading-snug text-foreground/90 sm:text-[0.9375rem]" />
-              </a>
-            </li>
-          ))}
-        </Reveal>
+        {/* Retrato preservado desativado nesta composição:
+        <img src="/about/matheus-ansel-1254.webp" alt={t.portrait(developerInfo.name)} /> */}
       </div>
     </section>
   );
