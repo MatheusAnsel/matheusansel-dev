@@ -8,6 +8,7 @@ import { pageFor } from '@/lib/route';
 
 const pages = {
   home: lazy(() => import('./pages/Home')),
+  projects: lazy(() => import('./pages/Projects')),
   services: lazy(() => import('./pages/Services')),
   notFound: lazy(() => import('./pages/NotFound')),
 };

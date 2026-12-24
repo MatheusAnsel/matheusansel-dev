@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { act, render, within } from '@testing-library/react';
 import Home from '@/pages/Home';
+import ProjectsPage from '@/pages/Projects';
 import { Contact } from '@/components/sections/Contact';
 import { Hero } from '@/components/sections/Hero';
 import { renderHome } from '@/prerender';
@@ -68,14 +69,14 @@ describe('projetos em cartoes compactos', () => {
   const compact = projects;
 
   it('todos os projetos trazem a arquitetura recolhida, para a pagina ser lida rapido', () => {
-    const { container } = render(<Home />);
+    const { container } = render(<ProjectsPage />);
     compact.forEach((p) => {
       expect(container.querySelector(`#project-${p.id} details`), p.id).not.toBeNull();
     });
   });
 
   it('o conteudo recolhido continua no HTML (pontos, arquitetura e achados)', () => {
-    const { container } = render(<Home />);
+    const { container } = render(<ProjectsPage />);
     compact.forEach((p) => {
       const art = container.querySelector<HTMLElement>(`#project-${p.id}`)!;
       expect(art.textContent, p.id).toContain(p.points[0].text);
@@ -85,13 +86,13 @@ describe('projetos em cartoes compactos', () => {
   });
 
   it('o detalhe dos cartoes compactos comeca recolhido', () => {
-    const { container } = render(<Home />);
+    const { container } = render(<ProjectsPage />);
     const first = container.querySelector<HTMLDetailsElement>('article[id^="project-"] details')!;
     expect(first.open).toBe(false);
   });
 
   it('cada cartao compacto tem as acoes principais a vista, fora do bloco recolhido', () => {
-    const { container } = render(<Home />);
+    const { container } = render(<ProjectsPage />);
     compact.forEach((p) => {
       const art = container.querySelector<HTMLElement>(`#project-${p.id}`)!;
       const outside = [...art.querySelectorAll('a[href]')].filter((a) => !a.closest('details'));
@@ -108,7 +109,7 @@ describe('pre-render do build', () => {
     expect(html).toContain('<h1');
     expect(html).toContain(`href="${developerInfo.cvUrl}"`);
     expect(html).toContain('href="/servicos"');
-    ['projects', 'stack', 'about', 'experience', 'contact', ...projects.map((p) => `project-${p.id}`)].forEach((id) => {
+    ['projects', 'about', 'contact', ...projects.slice(0, 3).map((p) => `project-${p.id}`)].forEach((id) => {
       expect(html, id).toContain(`id="${id}"`);
     });
   });
@@ -134,7 +135,7 @@ describe('pre-render da Home em ingles', () => {
 });
 
 describe('prova de producao da oficina', () => {
-  it('o dominio do site do cliente na nota do projeto e um link clicavel, em PT e EN', () => {
+  it('o dominio do site do cliente na nota do projeto e um link clicavel, em PT e EN', async () => {
     const oficina = projects.find((p) => p.id === 'oficina');
     expect(oficina?.noteLink?.href).toBe('https://oficinaparada799.com.br');
     for (const lang of ['pt', 'en'] as const) {
@@ -142,6 +143,7 @@ describe('prova de producao da oficina', () => {
       expect(p?.note, lang).toContain(p?.noteLink?.text);
     }
     act(() => setLang('pt'));
-    expect(renderHome()).toMatch(/<a href="https:\/\/oficinaparada799\.com\.br"[^>]*target="_blank"[^>]*rel="noreferrer"/);
+    const { renderProjects } = await import('@/prerender');
+    expect(renderProjects()).toMatch(/<a href="https:\/\/oficinaparada799\.com\.br"[^>]*target="_blank"[^>]*rel="noreferrer"/);
   });
 });

@@ -17,10 +17,19 @@ export const SERVICES_PATH = '/servicos';
 export const isServicesPath = (pathname: string) =>
   pathname === SERVICES_PATH || pathname === `${SERVICES_PATH}/` || pathname === `${SERVICES_PATH}.html`;
 
-export type Page = 'home' | 'services' | 'notFound';
+export const PROJECTS_PATH = '/projetos';
+export const EN_PROJECTS_PATH = '/en/projetos';
+
+export const isProjectsPath = (pathname: string) =>
+  pathname === PROJECTS_PATH || pathname === `${PROJECTS_PATH}/` || pathname === `${PROJECTS_PATH}.html`;
+
+export const isEnProjectsPath = (pathname: string) =>
+  pathname === EN_PROJECTS_PATH || pathname === `${EN_PROJECTS_PATH}/` || pathname === `${EN_PROJECTS_PATH}.html`;
+
+export type Page = 'home' | 'projects' | 'services' | 'notFound';
 
 export const pageFor = (pathname: string): Page =>
-  isHomePath(pathname) ? 'home' : isServicesPath(pathname) ? 'services' : 'notFound';
+  isHomePath(pathname) ? 'home' : isProjectsPath(pathname) || isEnProjectsPath(pathname) ? 'projects' : isServicesPath(pathname) ? 'services' : 'notFound';
 
 /** Pagina atual. No servidor (pre-render) devolve a Home; o pre-render passa a pagina explicitamente. */
 export const currentPage = (): Page => (typeof window === 'undefined' ? 'home' : pageFor(window.location.pathname));

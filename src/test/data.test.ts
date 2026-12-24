@@ -98,8 +98,8 @@ describe('dados do portfolio', () => {
     branded.filter((b) => shown.has(b)).forEach((b) => expect(techIcons[b], b).toBeDefined());
   });
 
-  it('links do menu sao ancoras', () => {
-    navLinks.forEach((l) => expect(l.href).toMatch(/^#[\w-]+$/));
+  it('links do menu sao ancoras ou a rota de projetos', () => {
+    navLinks.forEach((l) => expect(l.href).toMatch(/^#[\w-]+$|^\/projetos$/));
   });
 
 });

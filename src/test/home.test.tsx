@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent, within } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
-import { cvOptions, developerInfo, discovered, navLinks, projects, stackLayers } from '@/content';
+import { cvOptions, developerInfo, navLinks, projects } from '@/content';
 
 const repos = [
   { id: 1, name: 'syre', description: 'Sistema financeiro', html_url: 'https://github.com/MatheusAnsel/syre', language: 'TypeScript', stargazers_count: 2, forks_count: 0, pushed_at: '2026-09-19T00:00:00Z', fork: false },
@@ -38,9 +38,9 @@ describe('Home', () => {
   it('o conteudo essencial esta no HTML, sem depender de animacao ou hover', () => {
     mockGithub(true);
     const { container } = renderHome();
-    projects.forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument());
-    const stack = within(container.querySelector<HTMLElement>('#stack')!);
-    stackLayers.forEach((l) => expect(stack.getByText(l.label, { selector: 'h3' })).toBeInTheDocument());
+    projects.slice(0, 3).forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument());
+    expect(container.querySelector('#stack')).toBeNull();
+    expect(container.querySelector('#experience')).toBeNull();
     expect(screen.getByRole('link', { name: new RegExp(developerInfo.email) })).toHaveAttribute('href', `mailto:${developerInfo.email}`);
   });
 
@@ -48,28 +48,15 @@ describe('Home', () => {
     mockGithub(true);
     const { container } = renderHome();
     navLinks.forEach(({ href }) => {
+      if (!href.startsWith('#')) return;
       expect(container.querySelector(href), href).not.toBeNull();
-    });
-  });
-
-  it('mostra os repositorios descobertos automaticamente, com links seguros', () => {
-    mockGithub(true);
-    const { container } = renderHome();
-    const section = container.querySelector<HTMLElement>('[aria-labelledby="more-projects-title"]');
-    if (!discovered.length) return expect(section).toBeNull();
-    expect(section).not.toBeNull();
-    discovered.forEach((d) => {
-      const code = section!.querySelector<HTMLAnchorElement>(`a[href="https://github.com/${d.repo}"]`);
-      expect(code, d.repo).not.toBeNull();
-      expect(code!.rel).toContain('noreferrer');
-      expect(within(section!).getByText(d.title)).toBeInTheDocument();
     });
   });
 
   it('tem uma ancora por projeto, e seguranca e testes nao sao mais secoes separadas', () => {
     mockGithub(true);
     const { container } = renderHome();
-    projects.map((p) => `#project-${p.id}`).forEach((id) => {
+    projects.slice(0, 3).map((p) => `#project-${p.id}`).forEach((id) => {
       expect(container.querySelector(id), id).not.toBeNull();
     });
     expect(container.querySelector('#security')).toBeNull();
@@ -80,7 +67,7 @@ describe('Home', () => {
     mockGithub(true);
     const { container } = renderHome();
     const hero = container.querySelector<HTMLElement>('#hero')!;
-    expect(hero.querySelector('a[href^="https://wa.me/"]')).toBeNull();
+    expect(hero.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
     expect(container.querySelector('#contact a[href="/servicos"]')).not.toBeNull();
   });
 
@@ -88,8 +75,10 @@ describe('Home', () => {
     mockGithub(true);
     const { container } = renderHome();
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
-    const menuIds = navLinks.map((l) => l.href.slice(1)).filter((id) => id !== 'hero' || ids.includes('hero'));
-    expect(ids.filter((id) => menuIds.includes(id))).toEqual(menuIds);
+    expect(ids).toContain('hero');
+    expect(ids).toContain('projects');
+    expect(ids).toContain('about');
+    expect(ids).toContain('contact');
   });
 
   it('links externos abrem em nova aba com rel seguro e avisam leitores de tela', () => {
@@ -105,17 +94,6 @@ describe('Home', () => {
     const { container } = renderHome();
     expect(container.querySelectorAll('[role="progressbar"], progress, meter').length).toBe(0);
     expect(container.textContent).not.toMatch(/\b\d{2}\s?%/);
-  });
-
-  it('selecionar uma tecnologia mostra onde foi usada e com o que conecta', () => {
-    mockGithub(true);
-    const { container } = renderHome();
-    const stack = within(container.querySelector<HTMLElement>('#stack')!);
-    fireEvent.click(stack.getByRole('button', { name: /^PostgreSQL/ }));
-    expect(stack.getByRole('button', { name: /^PostgreSQL/ })).toHaveAttribute('aria-pressed', 'true');
-    const panel = within(container.querySelector<HTMLElement>('#stack [aria-live="polite"]')!);
-    expect(panel.getByText('Conecta com')).toBeInTheDocument();
-    expect(panel.getByText(/Prisma/)).toBeInTheDocument();
   });
 
   it('o contato fica enxuto: e-mail, LinkedIn e os curriculos, sem formulario', () => {
@@ -144,10 +122,11 @@ describe('NotFound', () => {
 
 describe('pagina 404 e tela de erro', () => {
   it('so a raiz e a Home; o resto e 404', async () => {
-    const { isHomePath } = await import('@/lib/route');
+    const { isHomePath, isProjectsPath } = await import('@/lib/route');
     expect(isHomePath('/')).toBe(true);
     expect(isHomePath('/index.html')).toBe(true);
     expect(isHomePath('/projetos')).toBe(false);
+    expect(isProjectsPath('/projetos')).toBe(true);
     expect(isHomePath('/cv.pdf')).toBe(false);
   });
 
