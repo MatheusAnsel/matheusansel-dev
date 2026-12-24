@@ -27,9 +27,6 @@ export const syncSources: SyncSource[] = [
   { id: 'jotajogadbd', repo: 'MatheusAnsel/streamer-landing-page', demo: 'homepage' },
   { id: 'itsm', repo: 'MatheusAnsel/ITSM', demo: 'homepage' },
   { id: 'brasil-econ', repo: 'MatheusAnsel/brasil-econ-dashboard', demo: 'homepage' },
-  // Silva Pneus nao esta aqui: o repositorio (borrachariasilva) e do cliente e ficou privado.
-  // Em desenvolvimento: sem demo no portfólio até a loja ficar pronta.
-  { id: 'ecanbuy', repo: 'MatheusAnsel/Ecanbuy', demo: 'none' },
 ];
 
 /**

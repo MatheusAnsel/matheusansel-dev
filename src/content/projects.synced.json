@@ -156,33 +156,6 @@
         }
       ],
       "readme": "0a3baad"
-    },
-    "ecanbuy": {
-      "pitch": "Loja de dropshipping headless construída com Next.js (App Router) e Shopify Storefront API, com tema claro e carrinho, cupom e checkout integrados à Shopify.",
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Shopify Storefront API",
-        "GraphQL"
-      ],
-      "demo": "https://ecanbuy.vercel.app/",
-      "readme": "f2be77b",
-      "shots": [
-        {
-          "src": "/synced/ecanbuy-1-b6a48cab.png",
-          "alt": "Página inicial com banner e chamada para a coleção",
-          "width": 1440,
-          "height": 900
-        },
-        {
-          "src": "/synced/ecanbuy-2-6546ff79.png",
-          "alt": "Catálogo com filtros por categoria e ordenação",
-          "width": 1440,
-          "height": 900
-        }
-      ]
     }
   },
   "discovered": [

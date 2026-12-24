@@ -155,15 +155,6 @@ const pt = {
         live: true,
       },
       {
-        projectId: 'silva-pneus',
-        client: 'Silva Pneus',
-        segment: 'Borracharia móvel · três bases no Rio',
-        live: false,
-        situation: 'O dono dependia de anúncios pagos no Google para ser encontrado.',
-        solution: 'Um site para as três fichas do Google Business, com os bairros de cada base, telefone com toque para ligar e WhatsApp.',
-        result: 'Site pronto, com as avaliações reais do Google atualizadas todo dia e sem custo fixo de servidor.',
-      },
-      {
         projectId: 'jotajogadbd',
         client: 'JotaJogaDBD',
         segment: 'Criador de conteúdo · feito em colaboração com Marina Barbs',
@@ -319,15 +310,6 @@ const en: ServicesContent = {
         result: 'In use, tracking more than 20 vehicles, with the website verified in Google Search Console.',
         href: 'https://oficinaparada799.com.br',
         live: true,
-      },
-      {
-        projectId: 'silva-pneus',
-        client: 'Silva Pneus',
-        segment: 'Mobile tire service · three bases in Rio',
-        live: false,
-        situation: 'The owner depended on paid Google ads to be found.',
-        solution: 'One website for all three Google Business listings, with the neighborhoods of each base, tap-to-call and WhatsApp.',
-        result: 'Website ready, with real Google reviews refreshed every day and no fixed server cost.',
       },
       {
         projectId: 'jotajogadbd',

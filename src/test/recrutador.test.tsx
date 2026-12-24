@@ -86,8 +86,8 @@ describe('projetos em cartoes compactos', () => {
 
   it('o detalhe dos cartoes compactos comeca recolhido', () => {
     const { container } = render(<Home />);
-    const barbio = container.querySelector<HTMLDetailsElement>('#project-barbearia details')!;
-    expect(barbio.open).toBe(false);
+    const first = container.querySelector<HTMLDetailsElement>('article[id^="project-"] details')!;
+    expect(first.open).toBe(false);
   });
 
   it('cada cartao compacto tem as acoes principais a vista, fora do bloco recolhido', () => {

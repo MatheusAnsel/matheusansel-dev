@@ -54,7 +54,7 @@ describe('dados do portfolio', () => {
   });
 
   it('projetos seguem a ordem da vitrine do perfil do GitHub e os de fora dela vem depois', () => {
-    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd', 'silva-pneus', 'ecanbuy', 'barbearia']);
+    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd']);
   });
 
   it('demos usam https, ids e titulos nao se repetem e cada projeto traz arquitetura ou achados', () => {
@@ -79,20 +79,10 @@ describe('dados do portfolio', () => {
     });
   });
 
-  it('o projeto de codigo privado e apresentado como nao publico e sem link de repositorio', () => {
-    const b = projects.find((p) => p.id === 'barbearia')!;
-    expect(b.repo).toBeUndefined();
-    expect(b.status.toLowerCase()).toContain('não público');
-  });
-
   it('nenhum projeto ou cartao linka repositorio privado (o visitante veria 404)', () => {
     const links = [...projects.map((p) => p.repo ?? ''), ...moreProjects.map((p) => p.repo)].join(' ').toLowerCase();
     PRIVATE_REPOS.forEach((r) => expect(links, r).not.toContain(r.toLowerCase()));
-    const silva = projects.find((p) => p.id === 'silva-pneus')!;
-    expect(silva.repo).toBeUndefined();
-    expect(silva.status.toLowerCase()).toContain('não público');
-    expect(silva.shots?.[0].src).toMatch(/^\/shots\//);
-    expect(existsSync(resolve(root, 'public', silva.shots![0].src.replace(/^\//, '')))).toBe(true);
+    expect(projects.some((p) => ['silva-pneus', 'ecanbuy', 'barbearia'].includes(p.id))).toBe(false);
   });
 
   it('o Telecall nao aparece no site (repositorio privado) nem em destaque', () => {

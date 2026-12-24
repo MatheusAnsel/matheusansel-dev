@@ -6,17 +6,14 @@ import itsmPainel from '@/assets/projects/itsm-painel.webp';
 import itsmChamados from '@/assets/projects/itsm-chamados.webp';
 import econSelic from '@/assets/projects/brasil-econ-selic.webp';
 import econJuro from '@/assets/projects/brasil-econ-juro.webp';
-import barbioPreview from '@/assets/projects/barbio-preview.webp';
 import jotaHero from '@/assets/projects/jotajogadbd-hero.webp';
 import jotaAgenda from '@/assets/projects/jotajogadbd-agenda.webp';
-import ecanbuyHome from '@/assets/projects/ecanbuy-home.webp';
-import ecanbuyProdutos from '@/assets/projects/ecanbuy-produtos.webp';
 import { profileFeatured, synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
 import type { DiscoveredProject, SyncedShot } from '@/lib/readmeSync';
 import { discovered } from './synced';
 
-// Fonte: README de cada repositorio (a Barbearia e privada: README do repo barbearia-entrega).
+// Fonte: README de cada repositorio publico.
 // A ORDEM, o titulo, a descricao e as tecnologias seguem a tabela "Projetos em destaque" do README
 // do perfil do GitHub (sincronizada); os projetos fora dela vem depois, na ordem desta lista.
 
@@ -228,87 +225,6 @@ const baseProjects: Project[] = [
     shotsCaption: 'Capturas reais da demonstração.',
     repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
     demo: 'https://streamer-landing-page-sigma.vercel.app',
-  },
-  {
-    id: 'silva-pneus',
-    title: 'Silva Pneus',
-    kicker: 'Borracharia móvel · cliente real',
-    status: 'Pronto · aguardando entrega · código não público',
-    pitch:
-      'Site de uma borracharia móvel com três bases no Rio (Parada de Lucas, Padre Miguel e Barra da Tijuca). O dono dependia de anúncios pagos no Google para ser encontrado; o site foi feito para atender as três fichas do Google Business, lista os bairros de cada base e mostra as avaliações reais, atualizadas todo dia. Está pronto e aguarda a entrega ao cliente.',
-    layersLabel: 'Arquitetura',
-    layers: [
-      { label: 'Conteúdo', tech: ['lib/dados.ts'], note: 'Telefone, horário, serviços, bases, bairros, fotos e perguntas num único arquivo, separado do layout.' },
-      { label: 'Site', tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4'], note: 'Exportação estática: só HTML, CSS e JS, sem servidor e sem banco.' },
-      { label: 'Avaliações', tech: ['Google Places API'], note: 'Buscadas durante o build. A chave fica no servidor de build e não chega ao visitante; se o Google falhar, entram as avaliações salvas no código.' },
-      { label: 'Entrega', tech: ['GitHub Actions', 'Cloudflare Pages', 'Vercel'], note: 'Um workflow diário dispara um novo build para atualizar as avaliações. A demonstração fica na Vercel; a hospedagem final será no Cloudflare Pages, no nome do cliente.' },
-    ],
-    points: [
-      { tag: 'Produto', text: 'Telefone grande com toque para ligar, botão de WhatsApp e barra fixa no rodapé do celular, porque quem procura borracharia está com o pneu furado.' },
-      { tag: 'Produto', text: 'Fotos reais de atendimentos, com rostos de terceiros e placas desfocados.' },
-      { tag: 'Dados', text: 'Dados estruturados do tipo AutoRepair, área atendida e os bairros de cada base para a busca local.' },
-      { tag: 'Infra', text: 'Site estático sem custo fixo de servidor, com fonte auto-hospedada e sem chamadas ao Google Fonts.' },
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Google Places API'],
-    shotKind: 'single',
-    // Repositorio do cliente e privado: sem link de codigo e fora da sincronizacao (sync.ts).
-    // A captura fica em public/shots, que a sincronizacao nao apaga.
-    shots: [{ src: '/shots/silva-pneus-1-3a3a6c03.jpg', alt: 'Topo do site no desktop', width: 1440, height: 860 }],
-    shotsCaption: 'Captura real da demonstração.',
-    demo: 'https://borrachariasilva.vercel.app',
-  },
-  {
-    id: 'ecanbuy',
-    title: 'EcanBuy',
-    kicker: 'Loja de dropshipping headless · em desenvolvimento',
-    status: 'Em desenvolvimento · código não público',
-    pitch:
-      'Front-end de uma loja de dropshipping integrado à Shopify pela Storefront API: catálogo, carrinho, cupons e checkout vêm da Shopify, e o DropshipBot importa os produtos e cumpre os pedidos.',
-    layersLabel: 'Fluxo de compra',
-    layers: [
-      { label: 'Cliente', tech: ['Next.js 16', 'React 19', 'Tailwind CSS 4'], note: 'Catálogo, página de produto por handle, carrinho e cupom.' },
-      { label: 'Servidor', tech: ['Server Components', 'Server Actions'], note: 'Entradas das Server Actions validadas, erros genéricos para o cliente e headers de segurança.' },
-      { label: 'Shopify', tech: ['Storefront API (GraphQL)'], note: 'Carrinho persistido na Shopify e cupons validados por ela.' },
-      { label: 'Checkout', tech: ['Checkout hospedado pela Shopify'] },
-      { label: 'Fulfillment', tech: ['DropshipBot'], note: 'Importação de produtos e envio dos pedidos aos fornecedores.' },
-    ],
-    points: [
-      { tag: 'Segurança', text: 'Entradas validadas nas Server Actions, headers de segurança e dependências sem vulnerabilidades conhecidas no npm audit.' },
-      { tag: 'Produto', text: 'Modo demonstração com catálogo local, para desenvolver a interface sem a Shopify configurada.' },
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Shopify Storefront API'],
-    shotKind: 'desktop',
-    shots: [
-      { src: ecanbuyHome, alt: 'Página inicial da EcanBuy com chamada Vista o seu ritmo e um tênis ilustrado ao fundo', width: 1200, height: 750 },
-      { src: ecanbuyProdutos, alt: 'Listagem de produtos da EcanBuy com filtros por categoria e cartões com preço', width: 1200, height: 750 },
-    ],
-    shotsCaption: 'Prévia da loja em desenvolvimento, em modo demonstração. O código não é público.',
-  },
-  {
-    id: 'barbearia',
-    title: 'Barbearia do Barbio',
-    kicker: 'Site com SEO local · em desenvolvimento',
-    status: 'Em desenvolvimento · código não público',
-    pitch:
-      'Site institucional para uma barbearia em Brás de Pina, na Zona Norte do Rio, feito para ser encontrado no Google por quem está na Penha e na Vila da Penha. Uma página por serviço, com preço e duração, e cada botão "Agendar" abre o Trinks, a agenda que a barbearia já usa, direto no serviço escolhido. Ainda não está no ar: falta fechar domínio, horário e fotos com o dono.',
-    layersLabel: 'Arquitetura',
-    layers: [
-      { label: 'Conteúdo', tech: ['src/data/site.ts'], note: 'Endereço, horário, serviços, preços e perguntas frequentes num único arquivo, separado do layout.' },
-      { label: 'Site', tech: ['Next.js 14', 'TypeScript', 'Tailwind CSS'], note: 'Exportação estática: só HTML, CSS e JS, sem servidor e sem banco.' },
-      { label: 'SEO local', tech: ['JSON-LD', 'sitemap.xml'], note: 'BarberShop, Service, FAQPage e BreadcrumbList; título e descrição com o bairro em cada página.' },
-      { label: 'Agendamento', tech: ['Trinks'], note: 'Cada serviço guarda o código do Trinks; o botão abre a agenda já no serviço.' },
-      { label: 'Entrega', tech: ['Cloudflare Pages'], note: 'Preparado para hospedagem gratuita, com o domínio no nome do cliente.' },
-    ],
-    points: [
-      { tag: 'Produto', text: 'O agendamento continua no Trinks, que a barbearia já usa: o site leva o cliente ao serviço certo sem criar uma segunda agenda.' },
-      { tag: 'Produto', text: 'Uma página por serviço, com preço, duração e link direto para agendar.' },
-      { tag: 'Dados', text: 'O horário só entra nos dados estruturados depois de confirmado com o dono, para o Google não mostrar informação errada.' },
-      { tag: 'Infra', text: 'Site estático sem custo fixo de servidor, com fontes auto-hospedadas.' },
-    ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Trinks'],
-    shotKind: 'single',
-    shots: [{ src: barbioPreview, alt: 'Topo do site da Barbearia do Barbio, com os serviços mais pedidos e os preços', width: 1200, height: 585 }],
-    shotsCaption: 'Captura da versão atual do site, ainda não publicada. O código não é público.',
   },
 ];
 
