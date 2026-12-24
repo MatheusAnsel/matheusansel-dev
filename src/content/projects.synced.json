@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T04:35:28.235Z",
+  "generatedAt": "2026-12-24T06:17:24.037Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Versão de portfólio, com modo demo e dados fictícios. O sistema está em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados, mas a versão de produção fica em um repositório privado de entrega, com código fechado. Este repositório mostra a arquitetura, a gestão e as decisões técnicas do projeto.",
@@ -229,6 +229,24 @@
       "language": "Java",
       "createdAt": "2026-11-21T18:31:50Z",
       "readme": "eb5995f"
+    },
+    {
+      "id": "borrachariademo",
+      "repo": "MatheusAnsel/borrachariademo",
+      "title": "Demo Pneus: template de site para borracharia móvel",
+      "pitch": "Next.js 15 + Tailwind, export estático. Todos os dados são fictícios.",
+      "status": "Repositório público",
+      "stack": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "TypeScript",
+        "Vercel"
+      ],
+      "demo": "https://borrachariademo.vercel.app/",
+      "language": "TypeScript",
+      "createdAt": "2026-11-09T17:30:00Z",
+      "readme": "da21a9d"
     },
     {
       "id": "suporte-ti-lab",
