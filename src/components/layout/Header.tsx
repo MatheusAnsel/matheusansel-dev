@@ -62,8 +62,8 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky inset-x-0 top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-[52px] max-w-[980px] items-center justify-between gap-3 px-[22px]">
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-6 py-4 lg:px-8">
           <a href={isServices ? '/' : '#hero'} className={cn('text-sm font-bold tracking-tight sm:text-base', fade, hide && gone)}>
             {developerInfo.name}
           </a>

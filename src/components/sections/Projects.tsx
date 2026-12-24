@@ -10,8 +10,8 @@ const FEATURED = 3;
 export function Projects() {
   const { projects, projectsContent } = useContent();
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative border-t border-border/70 py-[72px] sm:py-[100px]">
-      <div className="mx-auto max-w-[980px] px-[22px]">
+    <section id="projects" aria-labelledby="projects-title" className="relative pt-24 md:pt-32">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading id="projects-title" title={projectsContent.title} description={projectsContent.description} />
       </div>
       <div className="project-list border-b border-foreground/15">

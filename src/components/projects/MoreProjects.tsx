@@ -16,7 +16,7 @@ export function MoreProjects() {
   if (!moreProjects.length) return null;
   return (
     <section aria-labelledby="more-projects-title" className="relative border-t border-border py-16 md:py-24">
-      <div className="mx-auto max-w-[980px] px-[22px]">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
         <Reveal className="max-w-2xl mb-10">
           <h3 id="more-projects-title" className="text-3xl md:text-4xl font-bold tracking-tight text-balance">{c.title}</h3>
           <p className="mt-3 text-muted-foreground leading-relaxed">{c.description}</p>
