@@ -36,7 +36,6 @@ Matheus Ansel é analista de sistemas e desenvolvedor full stack, com especialid
 
 - [Projetos](https://matheusansel.com/#projects): Portfólio completo com capturas, stack e links
 - [Como construo](https://matheusansel.com/#stack): Tecnologias por camada e onde cada uma foi usada; segurança e testes estão em cada projeto
-- [Sobre](https://matheusansel.com/#about): Trajetória profissional e formação
 - [Experiência](https://matheusansel.com/#experience): Linha do tempo de experiência
 - [Contato](https://matheusansel.com/#contact): E-mail, WhatsApp, LinkedIn e currículos
 - [Serviços](https://matheusansel.com/servicos): Sites e sistemas para pequenos negócios, com pacotes, preços de partida e casos reais

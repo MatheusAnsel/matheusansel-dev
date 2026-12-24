@@ -67,7 +67,6 @@ const required = [
   'id="projects"',
   'id="project-oficina"',
   'id="project-itsm"',
-  'id="about"',
   'id="contact"',
   'href="/servicos"',
 ];
