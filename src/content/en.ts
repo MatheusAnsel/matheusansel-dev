@@ -111,14 +111,14 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
     { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
     { label: 'Tests', text: `About ${tests} automated tests across projects, running in CI on every push`, href: '#project-syre' },
     { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#project-itsm' },
-    { label: 'Clients', text: 'Websites and systems built for an auto repair shop, a mobile tire service and a content creator', href: '#projects' },
+    { label: 'Clients', text: 'System built for a real auto repair shop in production', href: '#projects' },
   ],
 });
 
 export const projectsContentEn: typeof projectsContent = {
   title: 'Projects',
   description:
-    'Three were built for real clients: the auto repair shop in Irajá, already in production, and the websites for a mobile tire service and a content creator, ready and awaiting delivery. For each project I show the architecture, how I secured it and how I tested it.',
+    'The Irajá auto repair shop system is live and in use in the operation. For each project I show the architecture, how I secured it and how I tested it.',
   indexLabel: 'Go to project',
   labels: {
     architecture: 'Architecture',

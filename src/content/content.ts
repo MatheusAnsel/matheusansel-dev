@@ -17,14 +17,14 @@ export const heroContent = {
     { label: 'Em produção', text: 'Sistema de gestão em uso numa oficina mecânica real, com mais de 20 veículos cadastrados', href: '#project-oficina' },
     { label: 'Testes', text: `Cerca de ${qualityStats.total} testes automatizados nos projetos, rodando no CI a cada push`, href: '#project-syre' },
     { label: 'Segurança', text: 'Refresh token rotativo com detecção de reuso e isolamento entre usuários', href: '#project-itsm' },
-    { label: 'Clientes', text: 'Sites e sistemas feitos para uma oficina, uma borracharia móvel e um criador de conteúdo', href: '#projects' },
+    { label: 'Clientes', text: 'Sistema feito para uma oficina mecânica real em produção', href: '#projects' },
   ],
 };
 
 export const projectsContent = {
   title: 'Projetos',
   description:
-    'Três foram feitos para clientes de verdade: a oficina em Irajá, já em produção, e os sites de uma borracharia móvel e de um criador de conteúdo, prontos e aguardando entrega. Em cada projeto mostro a arquitetura, como protegi e como testei.',
+    'O sistema da oficina em Irajá está em produção e em uso na operação. Em cada projeto mostro a arquitetura, como protegi e como testei.',
   indexLabel: 'Ir para o projeto',
   labels: {
     architecture: 'Arquitetura',
