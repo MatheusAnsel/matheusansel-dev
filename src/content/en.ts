@@ -289,9 +289,9 @@ export const projectsEn: Record<string, ProjectEn> = {
     title: 'Auto Repair Shop System',
     kicker: 'Parada 799 · real client',
     status: 'In production',
-    result: 'In use at the shop, with more than 20 vehicles registered and the website verified in Google Search Console.',
+    result: 'Contracted system in use in the operation, with 41 work orders, 41 vehicles and 23 customers registered through Dec 2026. I support the solution after deployment.',
     pitch:
-      'The shop did not show up in searches and did not know whose car was whose or what was wrong with it. I built it on my own, from requirements gathering to deployment: a website on its own domain with local SEO and a management system with work orders, customers, vehicles and a revenue dashboard, already tracking more than 20 vehicles. The automated WhatsApp quote flow is already built but not yet switched on with Meta: for now the buttons open a chat directly with the shop.',
+      'The shop did not show up in searches and did not know whose car was whose or what was wrong with it. I built it on my own, from requirements gathering to deployment: a website on its own domain with local SEO and a management system with work orders, customers, vehicles and a revenue dashboard. The system was contracted and is in use in the operation. The automated WhatsApp quote flow is already built but not yet switched on with Meta: for now the buttons open a chat directly with the shop.',
     layersLabel: 'System flow',
     layers: [
       { label: 'Entry', tech: ['Google', 'Instagram', 'Next.js 15 site'], note: 'Customers arrive from Google or Instagram and start the request on the website.' },
@@ -307,6 +307,8 @@ export const projectsEn: Record<string, ProjectEn> = {
       { tag: 'Dados', text: 'Order total calculated on the server, soft delete to preserve financial history and revenue in the America/Sao_Paulo time zone.' },
       { tag: 'Testes', text: 'Status rules, totals, periods, CSV and RLS covered by node:test tests running in CI.' },
       { tag: 'Produto', text: 'CSV export designed for Excel in Portuguese, with protection against CSV injection.' },
+      { tag: 'Produto', text: 'I implemented local SEO on the shop\'s first website, which reached an average position of 6.5 on Google with 803 impressions from Oct through Dec 2026.' },
+      { tag: 'Produto', text: 'Contracted system maintained after deployment: 41 work orders, 41 vehicles and 23 customers registered through Dec 2026.' },
     ],
     shotsCaption: 'Real screenshots of the live website.',
     note: 'The client\'s website is live at oficinaparada799.com.br. "View live" opens the demo, with fictional data; the public repository is a copy for review, separate from the delivered version.',

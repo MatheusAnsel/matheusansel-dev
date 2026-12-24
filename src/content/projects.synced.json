@@ -234,7 +234,7 @@
       {
         "repo": "MatheusAnsel/Sistema-para-oficina",
         "title": "Sistema para Oficina Mecânica",
-        "pitch": "Cliente real, em produção. A oficina, em Irajá (RJ), não aparecia nas pesquisas e não tinha registro centralizado dos veículos. Fiz sozinho, do levantamento com o dono ao deploy: site com domínio próprio, páginas por serviço e SEO local verificado no Google Search Console, e gestão de ordens de serviço, clientes e veículos com Row Level Security, testes e CI.",
+        "pitch": "Cliente real, em produção. A oficina, em Irajá (RJ), não aparecia nas pesquisas e não tinha registro centralizado dos veículos. Fiz sozinho, do levantamento com o dono ao deploy: site com domínio próprio, páginas por serviço e SEO local, e gestão de ordens de serviço, clientes e veículos com Row Level Security, testes e CI. Sistema vendido por contrato e em uso na operação.",
         "stack": [
           "Next.js",
           "React",

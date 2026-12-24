@@ -64,9 +64,9 @@ const baseProjects: Project[] = [
     title: 'Sistema para Oficina Mecânica',
     kicker: 'Parada 799 · cliente real',
     status: 'Em produção',
-    result: 'Em uso pela oficina, com mais de 20 veículos cadastrados e o site verificado no Google Search Console.',
+    result: 'Sistema vendido por contrato e em uso na operação, com 41 ordens de serviço, 41 veículos e 23 clientes registrados até dez/2026. Sustento a solução após a implantação.',
     pitch:
-      'A oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele. Fiz sozinho, do levantamento de requisitos ao deploy: site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento, já com mais de 20 veículos cadastrados. O fluxo de orçamento automático pelo WhatsApp já está implementado, mas ainda não foi ativado com a Meta: por enquanto os botões abrem a conversa direto com a oficina.',
+      'A oficina não aparecia nas pesquisas e não sabia de quem era cada carro nem qual era o problema dele. Fiz sozinho, do levantamento de requisitos ao deploy: site com domínio próprio e SEO local, e um sistema de gestão com ordens de serviço, clientes, veículos e dashboard de faturamento. O sistema foi vendido por contrato e está em uso na operação. O fluxo de orçamento automático pelo WhatsApp já está implementado, mas ainda não foi ativado com a Meta: por enquanto os botões abrem a conversa direto com a oficina.',
     layersLabel: 'Fluxo do sistema',
     layers: [
       { label: 'Entrada', tech: ['Google', 'Instagram', 'Site Next.js 15'], note: 'O cliente chega pelo Google ou Instagram e começa o pedido pelo site.' },
@@ -82,6 +82,8 @@ const baseProjects: Project[] = [
       { tag: 'Dados', text: 'Total da ordem calculado no servidor, exclusão lógica para preservar o histórico financeiro e faturamento no fuso America/Sao_Paulo.' },
       { tag: 'Testes', text: 'Regras de status, totais, períodos, CSV e RLS cobertas por testes com node:test, rodando no CI.' },
       { tag: 'Produto', text: 'Exportação CSV pensada para o Excel em português, com proteção contra CSV injection.' },
+      { tag: 'Produto', text: 'Implementei SEO local no primeiro site da oficina, que alcançou posição média 6,5 no Google, com 803 impressões entre out. e dez./2026.' },
+      { tag: 'Produto', text: 'Sistema vendido por contrato e sustentado após a implantação: 41 ordens de serviço, 41 veículos e 23 clientes registrados até dez/2026.' },
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'WhatsApp Cloud API', 'Supabase', 'Vercel'],
     shotKind: 'desktop',
