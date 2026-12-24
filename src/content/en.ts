@@ -88,6 +88,7 @@ export const educationEn = {
 };
 
 export const certificationsEn: Certification[] = [
+  { title: 'Itaú Java with Artificial Intelligence Bootcamp', issuer: 'DIO', year: '2026' },
   { title: 'Data Analytics Essentials', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Data Science Essentials with Python', issuer: 'Cisco Networking Academy', year: '2026' },
   { title: 'Networking Basics', issuer: 'Cisco Networking Academy', year: '2026' },

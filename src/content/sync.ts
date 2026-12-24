@@ -49,7 +49,7 @@ export const discovery = {
   // ConnectCall (Telecall) e privado; fica no ignore para nao voltar sozinho se for reaberto.
   // Exercícios de bootcamp (DIO) ficam fora: ao lado dos sistemas completos, puxam o nível para baixo.
   // O proprio portfolio nao aparece como projeto dentro dele mesmo.
-  ignore: ['ConnectCall', 'dio-processo-seletivo-java', 'desafio-banco-terminal', 'matheusansel-dev'] as string[],
+  ignore: ['ConnectCall', 'prosperar', 'dio-processo-seletivo-java', 'desafio-banco-terminal', 'matheusansel-dev'] as string[],
   optOutTopic: 'portfolio-ignore',
   max: 12,
 };

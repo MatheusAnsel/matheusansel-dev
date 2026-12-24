@@ -134,18 +134,6 @@
   },
   "discovered": [
     {
-      "id": "prosperar",
-      "repo": "MatheusAnsel/prosperar",
-      "title": "Prosperar Refrigeração — site",
-      "pitch": "Site institucional e de captação da Prosperar Refrigeração (assistência técnica autorizada Electrolux, Parada de Lucas, Rio de Janeiro).",
-      "status": "Repositório público",
-      "stack": [],
-      "demo": "https://prosperar-ecru.vercel.app/",
-      "language": "TypeScript",
-      "createdAt": "2026-12-13T02:02:59Z",
-      "readme": "cb4fd81"
-    },
-    {
       "id": "budgeting-ai-voice",
       "repo": "MatheusAnsel/budgeting-ai-voice",
       "title": "Budgeting AI Voice",
