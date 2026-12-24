@@ -256,9 +256,7 @@ export const uiTextEn: typeof uiText = {
 /** Nomes do menu em ingles, pelo href (os hrefs nao mudam). */
 export const navNamesEn: Record<NavLink['href'], string> = {
   '#hero': 'Home',
-  '#projects': 'Projects',
-  '#stack': 'How I build',
-  '#about': 'About',
+  '#more-info': 'More information',
   '#contact': 'Contact',
 };
 

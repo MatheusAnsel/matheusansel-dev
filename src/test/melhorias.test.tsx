@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { navHrefFor, navLinks, navSectionIds } from '@/content';
-import { Hero } from '@/components/sections/Hero';
+import { CountdownHome } from '@/components/sections/CountdownHome';
 
 afterEach(() => {
   localStorage.clear();
@@ -10,29 +10,23 @@ afterEach(() => {
 
 describe('menu', () => {
   it('tem quatro destinos e Experiencia conta para o item certo', () => {
-    expect(navLinks.map((l) => l.name)).toEqual(['Início', 'Projetos', 'Como construo', 'Sobre e trajetória', 'Contato']);
-    expect(navHrefFor('experience')).toBe('#about');
+    expect(navLinks.map((l) => l.name)).toEqual(['Início', 'Mais informações', 'Contato']);
+    expect(navHrefFor('experience')).toBe('#more-info');
     expect(navHrefFor('contact')).toBe('#contact');
     expect(navHrefFor('inexistente')).toBeUndefined();
   });
 
   it('acompanha todas as secoes do menu sem repetir id', () => {
     expect(new Set(navSectionIds).size).toBe(navSectionIds.length);
-    expect(navSectionIds).toEqual(['hero', 'projects', 'stack', 'about', 'experience', 'contact']);
+    expect(navSectionIds).toEqual(['hero', 'more-info', 'projects', 'stack', 'about', 'experience', 'contact']);
   });
 });
 
 describe('topo', () => {
-  it('mantem o botao principal e o CV, e GitHub e LinkedIn viram icones com nome acessivel', () => {
-    render(<Hero />);
-    expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute('href', '#projects');
-    expect(screen.getByRole('link', { name: /Ver currículos/i })).toHaveAttribute('href', '#curriculos');
-    const gh = screen.getByRole('link', { name: /Ver GitHub \(abre em nova aba\)/i });
-    const li = screen.getByRole('link', { name: /LinkedIn \(abre em nova aba\)/i });
-    [gh, li].forEach((a) => {
-      expect(a).toHaveAttribute('target', '_blank');
-      expect(a.getAttribute('rel')).toContain('noreferrer');
-    });
+  it('mostra a contagem regressiva na pagina inicial', () => {
+    render(<CountdownHome />);
+    expect(screen.getByRole('heading', { name: 'Contagem regressiva' })).toBeInTheDocument();
+    expect(screen.getByText('14 de janeiro de 2027')).toBeInTheDocument();
   });
 });
 
