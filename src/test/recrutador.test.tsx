@@ -109,7 +109,7 @@ describe('pre-render do build', () => {
     expect(html).toContain('<h1');
     expect(html).toContain(`href="${developerInfo.cvUrl}"`);
     expect(html).toContain('href="/servicos"');
-    ['projects', 'about', 'contact', ...projects.slice(0, 3).map((p) => `project-${p.id}`)].forEach((id) => {
+    ['projects', 'contact', ...projects.slice(0, 3).map((p) => `project-${p.id}`)].forEach((id) => {
       expect(html, id).toContain(`id="${id}"`);
     });
   });

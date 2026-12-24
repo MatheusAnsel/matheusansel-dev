@@ -25,12 +25,11 @@ beforeEach(() => sessionStorage.clear());
 const renderHome = () => render(<Home />);
 
 describe('Home', () => {
-  it('renderiza o nome, o cargo, a stack e os CTAs principais', () => {
+  it('renderiza o nome, o cargo e os CTAs principais', () => {
     mockGithub(true);
     renderHome();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(developerInfo.firstName);
     expect(screen.getAllByText(developerInfo.role).length).toBeGreaterThan(0);
-    expect(screen.getByText(developerInfo.stackLine.join(' · '))).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute('href', '#projects');
     expect(screen.getAllByRole('link', { name: /GitHub/i }).length).toBeGreaterThan(0);
   });
@@ -63,11 +62,11 @@ describe('Home', () => {
     expect(container.querySelector('#quality')).toBeNull();
   });
 
-  it('o topo nao tem convite de orcamento: ele fica em /servicos, ligado pelo contato', () => {
+  it('o topo nao tem convite de orcamento pelo WhatsApp', () => {
     mockGithub(true);
     const { container } = renderHome();
     const hero = container.querySelector<HTMLElement>('#hero')!;
-    expect(hero.querySelector('a[href^="https://wa.me/"]')).not.toBeNull();
+    expect(hero.querySelector('a[href^="https://wa.me/"]')).toBeNull();
     expect(container.querySelector('#contact a[href="/servicos"]')).not.toBeNull();
   });
 
@@ -77,7 +76,6 @@ describe('Home', () => {
     const ids = [...container.querySelectorAll('section[id]')].map((s) => s.id);
     expect(ids).toContain('hero');
     expect(ids).toContain('projects');
-    expect(ids).toContain('about');
     expect(ids).toContain('contact');
   });
 

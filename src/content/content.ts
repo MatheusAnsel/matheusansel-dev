@@ -110,8 +110,6 @@ export const aboutContent = {
 
 export const contactContent = {
   title: 'Contato',
-  description:
-    'Procuro vaga de Analista de Sistemas, Desenvolvedor Full Stack ou Back-end, no Rio de Janeiro ou remoto.',
   services: { text: 'Tem um negócio e precisa de site ou sistema?', link: 'Veja os serviços e preços' },
   buttons: {
     linkedin: { label: 'LinkedIn' },

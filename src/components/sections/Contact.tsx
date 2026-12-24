@@ -47,7 +47,6 @@ export function Contact() {
         </div>
 
         <Reveal className="pt-24 md:pt-28">
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">{contactContent.description}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href={`mailto:${developerInfo.email}`} data-track="contato_email" className={pill}>
               <Mail aria-hidden className="size-4 shrink-0" /> {developerInfo.email}

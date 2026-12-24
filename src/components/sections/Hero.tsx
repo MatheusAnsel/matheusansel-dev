@@ -18,7 +18,7 @@ const iconLink =
  * contrata: o convite de orcamento de site/sistema fica em /servicos. O nome e o <h1>.
  */
 export function Hero() {
-  const { developerInfo, heroContent, uiText, whatsappHref } = useContent();
+  const { developerInfo, heroContent, uiText } = useContent();
   const t = useMotionText();
   const { ctas, proof } = heroContent;
   const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
@@ -50,11 +50,6 @@ export function Hero() {
                 {t.location}
               </p>
               <p className="text-3xl font-semibold leading-[1.1] tracking-tight md:text-5xl">{developerInfo.role}</p>
-              <p className="mt-3 text-base text-muted-foreground">{developerInfo.stackLine.join(' · ')}</p>
-            </Reveal>
-
-            <Reveal delay={200}>
-              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground md:text-lg">{developerInfo.heroIntro}</p>
             </Reveal>
 
             <Reveal delay={300} className="mt-7 flex flex-wrap items-center gap-3">
@@ -68,9 +63,6 @@ export function Hero() {
               </a>
               <a href={ctas.cv.href} data-track="hero_cv" className={secondary}>
                 <FileText aria-hidden className="size-4" /> {ctas.cv.label}
-              </a>
-              <a href={whatsappHref} target="_blank" rel="noreferrer" data-track="hero_whatsapp" className={secondary}>
-                Pedir orçamento no WhatsApp
               </a>
               <span className="flex items-center gap-1 sm:ml-1">
                 <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label}${uiText.newTab}`}>

@@ -200,8 +200,6 @@ export const aboutContentEn: typeof aboutContent = { title: 'About me' };
 
 export const contactContentEn: typeof contactContent = {
   title: 'Contact',
-  description:
-    'I am looking for a Systems Analyst, Full Stack or Back-end Developer role, in Rio de Janeiro or remote.',
   services: { text: 'Own a business and need a website or system?', link: 'See services and prices' },
   buttons: {
     linkedin: { label: 'LinkedIn' },

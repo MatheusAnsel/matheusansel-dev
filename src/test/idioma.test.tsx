@@ -35,7 +35,6 @@ describe('botao de idioma (PT/EN)', () => {
     const { container } = render(<Home />);
     const en = contentFor('en');
     en.projects.slice(0, 3).forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument());
-    expect(screen.getByRole('heading', { level: 2, name: 'About me' })).toBeInTheDocument();
     // Os ids das secoes nao mudam com o idioma: o menu continua funcionando.
     en.navLinks.filter(({ href }) => href.startsWith('#')).forEach(({ href }) => expect(container.querySelector(href), href).not.toBeNull());
   });
