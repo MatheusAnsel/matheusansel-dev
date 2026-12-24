@@ -21,4 +21,18 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://matheusansel.com/projetos</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheusansel.com/projetos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://matheusansel.com/en/projetos" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://matheusansel.com/en/projetos</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheusansel.com/projetos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://matheusansel.com/en/projetos" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

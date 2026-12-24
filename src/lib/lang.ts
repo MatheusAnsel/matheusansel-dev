@@ -2,7 +2,7 @@
 // Store minima para useSyncExternalStore: sem provider, funciona igual no pre-render (sempre pt).
 
 import { servicesContent } from '@/content/services';
-import { currentPage, EN_HOME_PATH, isEnHomePath } from './route';
+import { currentPage, EN_HOME_PATH, isEnHomePath, isEnProjectsPath } from './route';
 
 export type Lang = 'pt' | 'en';
 
@@ -25,7 +25,7 @@ const path = () => (typeof window === 'undefined' ? '' : window.location.pathnam
  * E o valor que o React usa na hidratacao (getServerSnapshot), para casar com o HTML recebido; logo
  * depois ele troca para o idioma atual. No pre-render (Node) o script do build escolhe com setRenderLang.
  */
-let renderLang: Lang = isEnHomePath(path()) ? 'en' : 'pt';
+let renderLang: Lang = isEnHomePath(path()) || isEnProjectsPath(path()) ? 'en' : 'pt';
 export const currentRenderLang = () => renderLang;
 export function setRenderLang(lang: Lang) {
   renderLang = lang;
@@ -51,18 +51,23 @@ const meta = {
     title: 'Matheus Ansel | Analista de Sistemas e Desenvolvedor Full Stack',
     description:
       'Matheus Ansel, analista de sistemas e desenvolvedor full stack com especialidade em back-end, no Rio de Janeiro. Node.js, TypeScript, React e PostgreSQL, com sistema em produção para cliente real, testes e CI. Projetos, currículos e contato.',
+    projectsTitle: 'Projetos | Matheus Ansel',
+    projectsDescription: 'Projetos públicos de Matheus Ansel em desenvolvimento de software, dados, infraestrutura e suporte de TI.',
   },
   en: {
     htmlLang: 'en',
     title: 'Matheus Ansel | Systems Analyst and Full Stack Developer',
     description:
       'Matheus Ansel, systems analyst and full stack developer specialized in back-end, based in Rio de Janeiro. Node.js, TypeScript, React and PostgreSQL, with a system in production for a real client, tests and CI. Projects, résumés and contact.',
+    projectsTitle: 'Projects | Matheus Ansel',
+    projectsDescription: 'Public software, data, infrastructure and IT support projects by Matheus Ansel.',
   },
 } as const;
 
 /** Titulo e descricao da pagina no idioma pedido (a Home ou /servicos). */
-export function metaFor(lang: Lang, page = currentPage()) {
+export function metaFor(lang: Lang, page: 'home' | 'projects' | 'services' | 'notFound' = currentPage()) {
   const base = meta[lang];
+  if (page === 'projects') return { htmlLang: base.htmlLang, title: base.projectsTitle, description: base.projectsDescription };
   return page === 'services' ? { ...base, ...servicesContent[lang].meta } : base;
 }
 

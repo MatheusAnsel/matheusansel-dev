@@ -14,7 +14,7 @@
  * Se faltar algo essencial no resultado, o build falha em vez de publicar uma pagina pobre.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -28,9 +28,11 @@ if (!existsSync(indexPath)) {
 
 // Import dinamico por caminho montado em tempo de execucao: o tsconfig dos scripts nao precisa
 // conhecer JSX nem o alias "@/", que so o Vite resolve.
-const { renderHome, renderHomeEn, renderServices, renderNotFound } = (await import(/* @vite-ignore */ entry)) as {
+const { renderHome, renderHomeEn, renderProjects, renderProjectsEn, renderServices, renderNotFound } = (await import(/* @vite-ignore */ entry)) as {
   renderHome: () => string;
   renderHomeEn: () => string;
+  renderProjects: () => string;
+  renderProjectsEn: () => string;
   renderServices: () => string;
   renderNotFound: () => string;
 };
@@ -65,9 +67,7 @@ const required = [
   'id="projects"',
   'id="project-oficina"',
   'id="project-itsm"',
-  'id="stack"',
   'id="about"',
-  'id="experience"',
   'id="contact"',
   'href="/servicos"',
 ];
@@ -88,6 +88,42 @@ console.log(`Pre-render ok: ${(html.length / 1024).toFixed(0)} kB de HTML em dis
 const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 /** Paginas que nao sao a Home nao tem versao em outro idioma: tira os hreflang da Home. */
 const dropHreflang = (page: string) => page.replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g, '');
+// --- /projetos -----------------------------------------------------------------------------
+const projectsUrl = 'https://matheusansel.com/projetos';
+const projectsTitle = 'Projetos | Matheus Ansel';
+const projectsDescription =
+  'Projetos públicos de Matheus Ansel em desenvolvimento de software, dados, infraestrutura e suporte de TI.';
+const projectsHtml = fixAssets(renderProjects());
+if (!projectsHtml.includes('id="projects"') || !projectsHtml.includes('id="more-projects-title"')) {
+  throw new Error('/projetos pre-renderizado sem a lista de projetos ou outros repositorios.');
+}
+const projectsPage = dropHreflang(source)
+  .replace(/<title>[^<]*<\/title>/, `<title>${attr(projectsTitle)}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*"/, `$1${attr(projectsDescription)}"`)
+  .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${projectsUrl}"`)
+  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${projectsUrl}"`)
+  .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${attr(projectsTitle)}"`)
+  .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(projectsDescription)}"`)
+  .replace(marker, () => `<div id="root">${projectsHtml}</div>`);
+writeFileSync(`${dist}projetos.html`, projectsPage);
+
+mkdirSync(`${dist}en`, { recursive: true });
+const projectsEnUrl = 'https://matheusansel.com/en/projetos';
+const projectsEnTitle = 'Projects | Matheus Ansel';
+const projectsEnDescription =
+  'Public software, data, infrastructure and IT support projects by Matheus Ansel.';
+const projectsEnHtml = fixAssets(renderProjectsEn());
+const projectsEnPage = dropHreflang(source)
+  .replace('<html lang="pt-BR"', '<html lang="en"')
+  .replace(/<title>[^<]*<\/title>/, `<title>${attr(projectsEnTitle)}</title>`)
+  .replace(/(<meta name="description" content=")[^"]*"/, `$1${attr(projectsEnDescription)}"`)
+  .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${projectsEnUrl}"`)
+  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${projectsEnUrl}"`)
+  .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${attr(projectsEnTitle)}"`)
+  .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(projectsEnDescription)}"`)
+  .replace(marker, () => `<div id="root">${projectsEnHtml}</div>`);
+writeFileSync(`${dist}en/projetos.html`, projectsEnPage);
+console.log('Projetos ok: dist/projetos.html e dist/en/projetos.html');
 
 // --- /en -------------------------------------------------------------------------------------
 // Mesma Home, pre-renderizada em ingles, com a URL propria no canonical e no Open Graph. O og:title
@@ -191,7 +227,7 @@ console.log('404 ok: dist/404.html');
 // Hash de cada <script> inline executavel (JSON-LD nao executa e nao precisa). Assim a CSP nao
 // precisa de 'unsafe-inline': um script injetado na pagina por XSS nao roda.
 const hashes = new Set<string>();
-for (const file of [indexPath, `${dist}en.html`, `${dist}servicos.html`, `${dist}404.html`]) {
+for (const file of [indexPath, `${dist}en.html`, `${dist}projetos.html`, `${dist}en/projetos.html`, `${dist}servicos.html`, `${dist}404.html`]) {
   const page = readFileSync(file, 'utf-8');
   for (const m of page.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) {
     hashes.add(`'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);

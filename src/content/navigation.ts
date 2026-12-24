@@ -13,18 +13,16 @@ export interface NavLink {
 // Seguranca e Testes viraram prova dentro de cada projeto; Experiencia fica dentro de "Sobre e trajetoria".
 export const navLinks: NavLink[] = [
   { name: 'Início',            href: '#hero' },
-  { name: 'Projetos',          href: '#projects' },
-  { name: 'Como construo',     href: '#stack' },
-  { name: 'Sobre e trajetória', href: '#about', includes: ['experience'] },
+  { name: 'Projetos',          href: '/projetos' },
   { name: 'Contato',           href: '#contact' },
 ];
 
 /** Todos os ids de secao que o menu acompanha (o proprio item mais os incluidos). */
-export const navSectionIds = navLinks.flatMap((l) => [l.href.slice(1), ...(l.includes ?? [])]);
+export const navSectionIds = navLinks.flatMap((l) => (l.href.startsWith('#') ? [l.href.slice(1), ...(l.includes ?? [])] : []));
 
 /** Href do item de menu que deve aparecer ativo para a secao informada. */
 export const navHrefFor = (sectionId: string): string | undefined =>
-  navLinks.find((l) => l.href.slice(1) === sectionId || l.includes?.includes(sectionId))?.href;
+  navLinks.find((l) => (l.href.startsWith('#') && l.href.slice(1) === sectionId) || l.includes?.includes(sectionId))?.href;
 
 // O botao do topo leva para a escolha entre os curriculos.
 export const headerCv = { label: 'Baixar CV', href: '#curriculos' };

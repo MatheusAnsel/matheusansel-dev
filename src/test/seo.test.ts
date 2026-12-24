@@ -105,7 +105,8 @@ describe('versao em ingles indexavel (/en)', () => {
   });
 
   it('curriculos em PDF continuam publicos, mas com noindex', () => {
-    expect(read('public/_headers')).toMatch(/^\/cv-\*\n\s+X-Robots-Tag: noindex$/m);
+    const headers = read('public/_headers');
+    expect(headers).toMatch(/\/cv-\*\r?\n\s+X-Robots-Tag: noindex/m);
     expect(existsSync(resolve(root, 'public/cv-matheus-ansel.pdf'))).toBe(true);
   });
 });

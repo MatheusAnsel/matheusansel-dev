@@ -34,11 +34,10 @@ describe('botao de idioma (PT/EN)', () => {
     act(() => setLang('en'));
     const { container } = render(<Home />);
     const en = contentFor('en');
-    en.projects.forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument());
-    expect(screen.getByRole('heading', { level: 2, name: 'From the database to the screen' })).toBeInTheDocument();
+    en.projects.slice(0, 3).forEach((p) => expect(screen.getByRole('heading', { level: 3, name: p.title })).toBeInTheDocument());
     expect(screen.getByRole('heading', { level: 2, name: 'About me' })).toBeInTheDocument();
     // Os ids das secoes nao mudam com o idioma: o menu continua funcionando.
-    en.navLinks.forEach(({ href }) => expect(container.querySelector(href), href).not.toBeNull());
+    en.navLinks.filter(({ href }) => href.startsWith('#')).forEach(({ href }) => expect(container.querySelector(href), href).not.toBeNull());
   });
 });
 

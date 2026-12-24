@@ -18,7 +18,7 @@ const iconLink =
  * contrata: o convite de orcamento de site/sistema fica em /servicos. O nome e o <h1>.
  */
 export function Hero() {
-  const { developerInfo, heroContent, uiText } = useContent();
+  const { developerInfo, heroContent, uiText, whatsappHref } = useContent();
   const t = useMotionText();
   const { ctas, proof } = heroContent;
   const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
@@ -68,6 +68,9 @@ export function Hero() {
               </a>
               <a href={ctas.cv.href} data-track="hero_cv" className={secondary}>
                 <FileText aria-hidden className="size-4" /> {ctas.cv.label}
+              </a>
+              <a href={whatsappHref} target="_blank" rel="noreferrer" data-track="hero_whatsapp" className={secondary}>
+                Pedir orçamento no WhatsApp
               </a>
               <span className="flex items-center gap-1 sm:ml-1">
                 <a href={ctas.github.href} target="_blank" rel="noreferrer" data-track="hero_github" className={iconLink} aria-label={`${ctas.github.label}${uiText.newTab}`}>

@@ -5,6 +5,7 @@ import { SkipToContent } from '@/components/ui/SkipToContent';
 import { LoadingFallback } from '@/components/ui/LoadingFallback';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import Home from '@/pages/Home';
+import ProjectsPage from '@/pages/Projects';
 import Services from '@/pages/Services';
 import { PageContext } from '@/hooks/usePage';
 import type { Page } from '@/lib/route';
@@ -35,6 +36,17 @@ function page(name: Page, children: ReactNode): string {
 }
 
 export const renderHome = (): string => page('home', <Home />);
+
+export const renderProjects = (): string => page('projects', <ProjectsPage />);
+
+export function renderProjectsEn(): string {
+  setRenderLang('en');
+  try {
+    return page('projects', <ProjectsPage />);
+  } finally {
+    setRenderLang('pt');
+  }
+}
 
 /** Home em ingles (dist/en.html, servida em /en). Volta para portugues depois, mesmo se falhar. */
 export function renderHomeEn(): string {
