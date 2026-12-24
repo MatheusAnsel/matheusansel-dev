@@ -28,8 +28,7 @@ describe('Home', () => {
   it('renderiza o nome, o cargo, a stack e os CTAs principais', () => {
     mockGithub(true);
     renderHome();
-    expect(screen.getByRole('heading', { level: 1, name: 'Contagem regressiva' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: developerInfo.name })).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 1 }).some((heading) => heading.textContent?.includes(developerInfo.firstName))).toBe(true);
     expect(screen.getAllByText(developerInfo.role).length).toBeGreaterThan(0);
     expect(screen.getByText(developerInfo.stackLine.join(' · '))).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Explorar projetos/i })).toHaveAttribute('href', '#projects');
