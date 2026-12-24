@@ -23,7 +23,7 @@ export function Hero() {
   const { ctas, proof } = heroContent;
   const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
   return (
-    <section id="more-info-hero" aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="relative flex flex-col lg:min-h-svh">
         <Reveal className="hero-photo pointer-events-none relative mx-auto mb-4 mt-20 aspect-square w-[min(64vw,17rem)] sm:w-72 lg:absolute lg:right-[3vw] lg:top-[12svh] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(70svh,42vw)]">
           <img
@@ -83,7 +83,7 @@ export function Hero() {
 
         {/* Nome grande e parado, alinhado ao texto (sem a faixa em movimento). */}
         <Reveal delay={250} className="name-static relative order-2 mx-auto -mt-12 w-full max-w-6xl px-6 lg:order-3 lg:mt-0 lg:px-8 lg:pb-6">
-          <h2 id="hero-title">{name}</h2>
+          <h1 id="hero-title">{name}</h1>
         </Reveal>
       </div>
 

@@ -13,7 +13,9 @@ export interface NavLink {
 // Seguranca e Testes viraram prova dentro de cada projeto; Experiencia fica dentro de "Sobre e trajetoria".
 export const navLinks: NavLink[] = [
   { name: 'Início',            href: '#hero' },
-  { name: 'Mais informações',  href: '#more-info', includes: ['projects', 'stack', 'about', 'experience'] },
+  { name: 'Projetos',          href: '#projects' },
+  { name: 'Como construo',     href: '#stack' },
+  { name: 'Sobre e trajetória', href: '#about', includes: ['experience'] },
   { name: 'Contato',           href: '#contact' },
 ];
 

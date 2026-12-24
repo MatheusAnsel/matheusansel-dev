@@ -1,4 +1,3 @@
-import { CountdownHome } from '@/components/sections/CountdownHome';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
 import { StackMap } from '@/components/stack/StackMap';
@@ -13,15 +12,12 @@ import { Contact } from '@/components/sections/Contact';
 export default function Home() {
   return (
     <div className="relative">
-      <CountdownHome />
-      <section id="more-info">
-        <Hero />
-        <Projects />
-        <StackMap />
-        <About />
-        <Experience />
-        <Contact />
-      </section>
+      <Hero />
+      <Projects />
+      <StackMap />
+      <About />
+      <Experience />
+      <Contact />
     </div>
   );
 }
