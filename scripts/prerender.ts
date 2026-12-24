@@ -105,6 +105,8 @@ const projectsPage = dropHreflang(source)
   .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(projectsDescription)}"`)
   .replace(marker, () => `<div id="root">${projectsHtml}</div>`);
 writeFileSync(`${dist}projetos.html`, projectsPage);
+mkdirSync(`${dist}projetos`, { recursive: true });
+writeFileSync(`${dist}projetos/index.html`, projectsPage);
 
 mkdirSync(`${dist}en`, { recursive: true });
 const projectsEnUrl = 'https://matheusansel.com/en/projetos';
@@ -122,6 +124,8 @@ const projectsEnPage = dropHreflang(source)
   .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${attr(projectsEnDescription)}"`)
   .replace(marker, () => `<div id="root">${projectsEnHtml}</div>`);
 writeFileSync(`${dist}en/projetos.html`, projectsEnPage);
+mkdirSync(`${dist}en/projetos`, { recursive: true });
+writeFileSync(`${dist}en/projetos/index.html`, projectsEnPage);
 console.log('Projetos ok: dist/projetos.html e dist/en/projetos.html');
 
 // --- /en -------------------------------------------------------------------------------------
