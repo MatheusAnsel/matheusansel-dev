@@ -108,7 +108,7 @@ export const heroContentEn = (tests: number): Omit<typeof heroContent, 'ctas'> &
     cv: 'View resumes',
   },
   proof: [
-    { label: 'In production', text: 'Management system in use at a real auto repair shop, tracking more than 20 vehicles', href: '#project-oficina' },
+    { label: 'In production', text: 'System in use with 41 work orders, 41 vehicles and 23 customers registered through Dec 2026', href: '#project-oficina' },
     { label: 'Tests', text: `About ${tests} automated tests across projects, running in CI on every push`, href: '#project-syre' },
     { label: 'Security', text: 'Rotating refresh tokens with reuse detection and per-user isolation', href: '#project-itsm' },
     { label: 'Clients', text: 'System built for a real auto repair shop in production', href: '#projects' },
