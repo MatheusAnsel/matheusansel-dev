@@ -24,7 +24,7 @@ export function Contact() {
       <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
         <p className="eyebrow mb-6">{contactContent.title}</p>
         <Reveal variant="mask">
-          <h2 id="contact-title" className="text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl">
+          <h2 id="contact-title" className="text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-7xl">
             <span className="flex items-center gap-4 md:gap-6">
               <img src="/about/matheus-ansel-160.webp" alt="" width={160} height={160} loading="lazy" decoding="async" className="size-[0.85em] shrink-0 rounded-full object-cover" />
               <SplitWords text={t.contactTitle[0]} />
