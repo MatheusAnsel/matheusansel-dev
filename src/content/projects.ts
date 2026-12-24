@@ -6,8 +6,6 @@ import itsmPainel from '@/assets/projects/itsm-painel.webp';
 import itsmChamados from '@/assets/projects/itsm-chamados.webp';
 import econSelic from '@/assets/projects/brasil-econ-selic.webp';
 import econJuro from '@/assets/projects/brasil-econ-juro.webp';
-import jotaHero from '@/assets/projects/jotajogadbd-hero.webp';
-import jotaAgenda from '@/assets/projects/jotajogadbd-agenda.webp';
 import { profileFeatured, synced, syncedTests, testsPoint } from './synced';
 import { syncSources } from './sync';
 import type { DiscoveredProject, SyncedShot } from '@/lib/readmeSync';
@@ -196,35 +194,6 @@ const baseProjects: Project[] = [
     repo: 'https://github.com/MatheusAnsel/brasil-econ-dashboard',
     demo: 'https://brasil-econ-dashboard-apps.vercel.app',
     note: 'A API fica em plano gratuito e dorme sem uso: o primeiro acesso pode levar até um minuto.',
-  },
-  {
-    id: 'jotajogadbd',
-    title: 'JotaJogaDBD',
-    kicker: 'Site de criador de conteúdo · cliente real',
-    status: 'Pronto · aguardando entrega',
-    pitch:
-      'Site institucional feito para um streamer de Dead by Daylight, em colaboração com Marina Barbs. Está pronto e aguarda a entrega ao cliente. Todo o conteúdo fica em arquivos de configuração, para ele atualizar links e imagens sem depender de programador.',
-    layersLabel: 'Arquitetura',
-    layers: [
-      { label: 'Conteúdo editável', tech: ['/config', 'socials.ts', 'site.ts'], note: 'Links, textos, estatísticas, agenda e clipes isolados em arquivos de configuração.' },
-      { label: 'Seções', tech: ['React 18', 'TypeScript', 'Tailwind CSS'], note: 'Uma seção por arquivo: Hero, Estatísticas, Sobre, Conteúdos, Clipes, Agenda, Comunidade e Apoie.' },
-      { label: 'Framework', tech: ['Next.js 15', 'App Router', 'Server Components'], note: 'SEO com sitemap e robots.' },
-      { label: 'Movimento', tech: ['Framer Motion'], note: 'Reveals de scroll, hover 3D e tela de loading.' },
-      { label: 'Entrega', tech: ['Vercel'] },
-    ],
-    points: [
-      { tag: 'Produto', text: 'Arquitetura pensada para quem vai manter: nenhum link ou texto fica fixo dentro dos componentes.' },
-      { tag: 'Produto', text: 'Seções implementadas na ordem do briefing do cliente.' },
-    ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    shotKind: 'desktop',
-    shots: [
-      { src: jotaHero, alt: 'Início do site JotaJogaDBD, com título em laranja sobre fundo preto, botões Assistir Agora e Entrar no Discord e o streamer à direita', width: 1200, height: 750 },
-      { src: jotaAgenda, alt: 'Seção Agenda de Lives do site JotaJogaDBD, com seis cartões de dias da semana e horário das 18h', width: 1200, height: 750 },
-    ],
-    shotsCaption: 'Capturas reais da demonstração.',
-    repo: 'https://github.com/MatheusAnsel/streamer-landing-page',
-    demo: 'https://streamer-landing-page-sigma.vercel.app',
   },
 ];
 

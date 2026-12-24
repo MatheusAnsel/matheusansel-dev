@@ -71,32 +71,6 @@
         }
       ]
     },
-    "jotajogadbd": {
-      "pitch": "Projeto real para cliente: landing page institucional para o streamer de Dead by Daylight JotaJogaDBD, construída em colaboração com Marina Barbs. O site está pronto e aguarda a entrega ao cliente.",
-      "stack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion"
-      ],
-      "demo": "https://streamer-landing-page-sigma.vercel.app/",
-      "readme": "bd3feaf",
-      "shots": [
-        {
-          "src": "/synced/jotajogadbd-1-cff40f00.png",
-          "alt": "Seção inicial com título, chamadas para a live e para o Discord",
-          "width": 1440,
-          "height": 900
-        },
-        {
-          "src": "/synced/jotajogadbd-2-49243220.png",
-          "alt": "Seção de reações do streamer",
-          "width": 1440,
-          "height": 900
-        }
-      ]
-    },
     "itsm": {
       "pitch": "Sistema web para registrar, acompanhar e resolver chamados de suporte de TI, controlar o parque de equipamentos e medir o atendimento por SLA, com painel gerencial e trilha de auditoria. É um projeto completo de ponta a ponta: API, banco, interface, testes automatizados, contêineres, pipeline de CI e publicação.",
       "stack": [

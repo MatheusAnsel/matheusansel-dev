@@ -24,7 +24,6 @@ export interface SyncSource {
 export const syncSources: SyncSource[] = [
   { id: 'oficina', repo: 'MatheusAnsel/Sistema-para-oficina', demo: 'homepage' },
   { id: 'syre', repo: 'MatheusAnsel/syre', demo: 'homepage', tests: true },
-  { id: 'jotajogadbd', repo: 'MatheusAnsel/streamer-landing-page', demo: 'homepage' },
   { id: 'itsm', repo: 'MatheusAnsel/ITSM', demo: 'homepage' },
   { id: 'brasil-econ', repo: 'MatheusAnsel/brasil-econ-dashboard', demo: 'homepage' },
 ];

@@ -23,11 +23,10 @@ export const stackLayers: StackLayer[] = [
     label: 'Frontend',
     caption: 'Interfaces responsivas, tipadas e acessíveis',
     nodes: [
-      { id: 'react', label: 'React',       usedIn: ['oficina', 'syre', 'itsm', 'jotajogadbd'] },
-      { id: 'nextjs', label: 'Next.js',       usedIn: ['oficina', 'itsm', 'brasil-econ', 'jotajogadbd'], note: 'App Router, Server Components e Server Actions' },
-      { id: 'typescript', label: 'TypeScript',       usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd'] },
-      { id: 'tailwind', label: 'Tailwind CSS',       usedIn: ['itsm', 'jotajogadbd'] },
-      { id: 'framer', label: 'Framer Motion', usedIn: ['jotajogadbd'] },
+      { id: 'react', label: 'React',       usedIn: ['oficina', 'syre', 'itsm'] },
+      { id: 'nextjs', label: 'Next.js',       usedIn: ['oficina', 'itsm', 'brasil-econ'], note: 'App Router, Server Components e Server Actions' },
+      { id: 'typescript', label: 'TypeScript',       usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ'] },
+      { id: 'tailwind', label: 'Tailwind CSS',       usedIn: ['itsm'] },
     ],
   },
   {
@@ -76,7 +75,7 @@ export const stackLayers: StackLayer[] = [
       { id: 'docker', label: 'Docker', usedIn: ['itsm', 'brasil-econ'] },
       { id: 'compose', label: 'Docker Compose', usedIn: ['itsm', 'brasil-econ'] },
       { id: 'actions', label: 'GitHub Actions', usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ'] },
-      { id: 'vercel', label: 'Vercel',       usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd'] },
+      { id: 'vercel', label: 'Vercel',       usedIn: ['oficina', 'syre', 'itsm', 'brasil-econ'] },
       { id: 'render', label: 'Render', usedIn: ['syre', 'itsm', 'brasil-econ'] },
       { id: 'supabase', label: 'Supabase', usedIn: ['oficina', 'syre', 'brasil-econ'] },
     ],
@@ -85,7 +84,7 @@ export const stackLayers: StackLayer[] = [
 
 /** Conexoes entre tecnologias (bidirecionais). So pares que existem de fato nos projetos. */
 export const stackRelations: [string, string][] = [
-  ['react', 'nextjs'], ['react', 'typescript'], ['nextjs', 'typescript'], ['nextjs', 'tailwind'], ['react', 'framer'],
+  ['react', 'nextjs'], ['react', 'typescript'], ['nextjs', 'typescript'], ['nextjs', 'tailwind'],
   ['nextjs', 'vercel'], ['nextjs', 'hmac'], ['nextjs', 'jwt'],
   ['node', 'express'], ['express', 'rest'], ['express', 'jwt'], ['express', 'zod'],
   ['express', 'ratelimit'], ['jwt', 'refresh'], ['refresh', 'perfis'], ['node', 'render'],

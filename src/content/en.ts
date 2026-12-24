@@ -384,25 +384,6 @@ export const projectsEn: Record<string, ProjectEn> = {
     shotsCaption: 'Real screenshots of the demo, with Central Bank data.',
     note: 'The API runs on a free plan and sleeps when idle: the first request can take up to a minute.',
   },
-  jotajogadbd: {
-    kicker: 'Content creator website · real client',
-    status: 'Ready · awaiting delivery',
-    pitch:
-      'Institutional website built for a Dead by Daylight streamer, together with Marina Barbs. It is ready and awaiting delivery to the client. All content lives in configuration files, so he can update links and images without depending on a developer.',
-    layersLabel: 'Architecture',
-    layers: [
-      { label: 'Editable content', tech: ['/config', 'socials.ts', 'site.ts'], note: 'Links, texts, stats, schedule and clips isolated in configuration files.' },
-      { label: 'Sections', tech: ['React 18', 'TypeScript', 'Tailwind CSS'], note: 'One section per file: Hero, Stats, About, Content, Clips, Schedule, Community and Support.' },
-      { label: 'Framework', tech: ['Next.js 15', 'App Router', 'Server Components'], note: 'SEO with sitemap and robots.' },
-      { label: 'Motion', tech: ['Framer Motion'], note: 'Scroll reveals, 3D hover and a loading screen.' },
-      { label: 'Delivery', tech: ['Vercel'] },
-    ],
-    points: [
-      { tag: 'Produto', text: 'Architecture designed for whoever maintains it: no link or text is hard-coded inside the components.' },
-      { tag: 'Produto', text: "Sections built in the order of the client's brief." },
-    ],
-    shotsCaption: 'Real screenshots of the demo.',
-  },
   'silva-pneus': {
     kicker: 'Mobile tire service · real client',
     status: 'Ready · awaiting delivery · private code',
@@ -495,9 +476,6 @@ export const altEn: Record<string, string> = {
   'Fila de chamados do ITSM com filtros, busca e indicador de SLA': 'ITSM ticket queue with filters, search and SLA indicator',
   'Manchete com a Selic, o IPCA em 12 meses e o juro real atuais, e o gráfico de Selic e IPCA': 'Headline with the current Selic, 12-month IPCA and real interest rate, and the Selic and IPCA chart',
   'Gráfico de juro real e início do gráfico de dólar e Selic': 'Real interest rate chart and the start of the dollar and Selic chart',
-  'Início do site JotaJogaDBD, com título em laranja sobre fundo preto, botões Assistir Agora e Entrar no Discord e o streamer à direita':
-    'JotaJogaDBD website home, with an orange title on a black background, Watch Now and Join Discord buttons and the streamer on the right',
-  'Seção Agenda de Lives do site JotaJogaDBD, com seis cartões de dias da semana e horário das 18h': 'Stream schedule section of the JotaJogaDBD website, with six weekday cards at 6 PM',
   'Página inicial da EcanBuy com chamada Vista o seu ritmo e um tênis ilustrado ao fundo': 'EcanBuy home page with a headline and an illustrated sneaker in the background',
   'Listagem de produtos da EcanBuy com filtros por categoria e cartões com preço': 'EcanBuy product list with category filters and priced cards',
   'Topo do site da Barbearia do Barbio, com os serviços mais pedidos e os preços': 'Top of the Barbearia do Barbio website, with the most requested services and prices',
@@ -506,8 +484,6 @@ export const altEn: Record<string, string> = {
   'Seção de serviços: o cliente escolhe o problema e o WhatsApp abre com o serviço indicado': 'Services section: the customer picks the problem and WhatsApp opens with that service',
   'Dashboard com KPIs, vendas dos últimos 6 meses e produtos mais vendidos': 'Dashboard with KPIs, sales for the last 6 months and best-selling products',
   'Contas a receber com filtros por status e recebimento parcial': 'Accounts receivable with status filters and partial payment',
-  'Seção inicial com título, chamadas para a live e para o Discord': 'Opening section with the title and calls to the stream and Discord',
-  'Seção de reações do streamer': "Streamer's reactions section",
   'Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Painel': 'ITSM screenshot: dashboard',
   'Captura de tela de ITSM: Sistema de Gestão de Chamados e Ativos de TI: Fila de chamados': 'ITSM screenshot: ticket queue',
   'Manchete com os números atuais e o gráfico de Selic e IPCA em 12 meses': 'Headline with current figures and the Selic and 12-month IPCA chart',
@@ -518,7 +494,6 @@ export const altEn: Record<string, string> = {
   'Painel gerencial do ITSM com SLA e volume de chamados': 'ITSM management dashboard with SLA and ticket volume',
   'Dashboard com Selic, IPCA e juro real': 'Dashboard with Selic, IPCA and real interest rate',
   'Página inicial da loja Ecanbuy': 'Ecanbuy store home page',
-  'Página inicial do site do JotaJogaDBD': 'JotaJogaDBD website home page',
   'Captura de tela de Agendamento API: Escolha do serviço': 'Scheduling API screenshot: choosing the service',
   'Profissional, dia, horário e dados': 'Professional, day, time and details',
 };

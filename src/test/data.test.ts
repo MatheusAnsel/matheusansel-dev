@@ -11,7 +11,7 @@ const root = resolve(__dirname, '../..');
 
 // Repositorios publicos da conta no GitHub. Se um projeto apontar para outro nome,
 // o link publicado no portfolio quebra (404) para quem visita.
-const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'ITSM', 'brasil-econ-dashboard', 'streamer-landing-page', 'Ecanbuy'];
+const PUBLIC_REPOS = ['syre', 'Sistema-para-oficina', 'ITSM', 'brasil-econ-dashboard', 'Ecanbuy'];
 // Ficaram privados em 18/11/2026: nenhum link do site pode apontar para eles.
 const PRIVATE_REPOS = ['borrachariasilva', 'ConnectCall'];
 
@@ -54,7 +54,7 @@ describe('dados do portfolio', () => {
   });
 
   it('projetos seguem a ordem da vitrine do perfil do GitHub e os de fora dela vem depois', () => {
-    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ', 'jotajogadbd']);
+    expect(projects.map((p) => p.id)).toEqual(['oficina', 'syre', 'itsm', 'brasil-econ']);
   });
 
   it('demos usam https, ids e titulos nao se repetem e cada projeto traz arquitetura ou achados', () => {
