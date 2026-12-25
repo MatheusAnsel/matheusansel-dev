@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <title>Matheus Ansel | Analista de Sistemas e Desenvolvedor Full Stack</title>
     <meta name="description" content="Matheus Ansel, analista de sistemas e desenvolvedor full stack com especialidade em back-end, no Rio de Janeiro. Node.js, TypeScript, React e PostgreSQL, com sistema em produção para cliente real, testes e CI. Projetos, currículos e contato." />
     <meta name="author" content="Matheus de Almeida Ansel" />
@@ -23,15 +23,9 @@
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
-        // Tema claro escolhido numa visita anterior: aplica antes da primeira pintura, sem piscar.
-        try {
-          if (localStorage.getItem('theme') === 'light') {
-            root.classList.remove('dark');
-            root.classList.add('light');
-            document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
-          }
-        } catch (e) {}
+        // O site sempre abre no claro. O tema pode ser trocado durante a visita pelo botao.
+        root.classList.remove('dark');
+        root.classList.add('light');
         try {
           var lite = /[?&]perf=lite/.test(location.search);
           // /servicos nunca mostra a abertura: entra direto, com a transicao entre paginas.

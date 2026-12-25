@@ -7,7 +7,7 @@ import { setTheme } from '@/lib/theme';
 afterEach(() => {
   cleanup();
   act(() => setLang('pt'));
-  act(() => setTheme('dark'));
+  act(() => setTheme('light'));
   localStorage.clear();
   vi.restoreAllMocks();
 });

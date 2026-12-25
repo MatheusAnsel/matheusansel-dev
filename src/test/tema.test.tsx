@@ -9,17 +9,9 @@ import { act } from 'react';
 const button = () => screen.getByRole('button', { name: /tema (claro|escuro)|(light|dark) theme/ });
 
 describe('botao de tema claro/escuro', () => {
-  it('comeca no escuro, troca para o claro, guarda a escolha e volta', () => {
+  it('comeca no claro, permite trocar de tema e volta para o claro', () => {
     render(<Header />);
-    expect(currentTheme()).toBe('dark');
-    expect(button()).toHaveAccessibleName('Ativar o tema claro');
-    expect(button()).toHaveAttribute('aria-pressed', 'false');
-
-    fireEvent.click(button());
     expect(currentTheme()).toBe('light');
-    expect(localStorage.getItem('theme')).toBe('light');
-    expect(document.documentElement).toHaveClass('light');
-    expect(document.documentElement).not.toHaveClass('dark');
     expect(button()).toHaveAccessibleName('Ativar o tema escuro');
     expect(button()).toHaveAttribute('aria-pressed', 'true');
 
@@ -27,10 +19,18 @@ describe('botao de tema claro/escuro', () => {
     expect(currentTheme()).toBe('dark');
     expect(localStorage.getItem('theme')).toBe('dark');
     expect(document.documentElement).toHaveClass('dark');
+    expect(button()).toHaveAccessibleName('Ativar o tema claro');
+    expect(button()).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(button());
+    expect(currentTheme()).toBe('light');
+    expect(localStorage.getItem('theme')).toBe('light');
+    expect(document.documentElement).toHaveClass('light');
   });
 
   it('atualiza color-scheme e theme-color do navegador', () => {
     document.head.insertAdjacentHTML('beforeend', '<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">');
+    act(() => setTheme('dark'));
     act(() => setTheme('light'));
     expect(document.querySelector('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
     expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
@@ -38,9 +38,10 @@ describe('botao de tema claro/escuro', () => {
     expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   });
 
-  it('o index.html aplica o tema salvo antes da primeira pintura', () => {
+  it('o index.html abre no tema claro antes da primeira pintura', () => {
     const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
-    expect(html).toMatch(/localStorage\.getItem\('theme'\) === 'light'/);
+    expect(html).toMatch(/<html lang="pt-BR" class="light"/);
+    expect(html).toMatch(/root\.classList\.add\('light'\)/);
   });
 
   it('os componentes nao usam branco ou preto fixos (exceto o botao do WhatsApp e o veu do menu)', async () => {
