@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const TARGET = new Date(2027, 0, 14, 0, 0, 0);
+const TARGET = new Date(2027, 0, 14, 8, 0, 0);
 
 const remainingParts = (now: number) => {
   const remaining = Math.max(0, TARGET.getTime() - now);
@@ -28,7 +28,7 @@ export function Countdown() {
 
   return (
     <div
-      aria-label="Contagem regressiva até 14 de janeiro"
+      aria-label="Contagem regressiva até 14 de janeiro às 8 horas"
       className="pointer-events-none absolute left-1/2 top-[46%] z-20 -translate-x-1/2 -translate-y-1/2 tabular-nums text-foreground"
     >
       <div className="flex items-center gap-[0.18em] whitespace-nowrap text-[clamp(2rem,5vw,5.25rem)] font-semibold leading-none tracking-[-0.05em]">
