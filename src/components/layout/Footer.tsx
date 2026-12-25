@@ -30,14 +30,14 @@ export function Footer() {
   return (
     <footer className="contact-footer relative z-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-end md:justify-between lg:px-8">
-        <div className="flex gap-12">
-          <div>
+        <div className="grid grid-cols-2 gap-6 md:flex md:gap-12">
+          <div className="min-w-0">
             <p className={label}>{t.place}</p>
             <p className="mt-2 text-sm">{developerInfo.location}</p>
           </div>
-          <div>
+          <div className="min-w-0">
             <p className={label}>{t.localTime}</p>
-            <p className="mt-2 min-h-5 text-sm tabular-nums">{time}</p>
+            <p className="mt-2 min-h-5 whitespace-nowrap text-sm tabular-nums">{time}</p>
           </div>
         </div>
         <div>
@@ -50,7 +50,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className="mx-auto max-w-6xl px-6 pb-8 text-xs text-muted-foreground lg:px-8">
+      <p className="mx-auto max-w-6xl text-balance px-6 pb-8 text-xs text-muted-foreground lg:px-8">
         © {year} {developerInfo.fullName}. {footerText.copyrightSuffix}
       </p>
     </footer>

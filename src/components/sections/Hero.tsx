@@ -79,7 +79,7 @@ export function Hero() {
         </div>
 
         {/* Nome grande e parado, alinhado ao texto (sem a faixa em movimento). */}
-        <Reveal delay={250} className="name-static relative order-2 mx-auto -mt-12 w-full max-w-6xl px-6 lg:order-3 lg:mt-0 lg:px-8 lg:pb-6">
+        <Reveal delay={250} className="name-static relative order-2 mx-auto w-full max-w-6xl px-6 lg:order-3 lg:mt-0 lg:px-8 lg:pb-6">
           <h1 id="hero-title">{name}</h1>
         </Reveal>
       </div>
