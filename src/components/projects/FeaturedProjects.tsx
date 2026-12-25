@@ -1,14 +1,32 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
+import { useLang } from '@/hooks/useLang';
+import { EN_PROJECTS_PATH, PROJECTS_PATH } from '@/lib/route';
 import { testsOf } from '@/content/me';
 import { projects as ptProjects } from '@/content/projects';
 
 export function FeaturedProjects() {
   const { projects, projectsContent } = useContent();
+  const lang = useLang();
   return (
     <section id="projects" aria-labelledby="featured-projects-title" className="border-t border-foreground/15 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <h2 id="featured-projects-title" className="text-3xl font-bold tracking-tight md:text-5xl">{projectsContent.title}</h2>
+        <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="featured-projects-title" className="text-3xl font-bold tracking-tight md:text-5xl">{projectsContent.title}</h2>
+          <a
+            href={lang === 'en' ? EN_PROJECTS_PATH : PROJECTS_PATH}
+            data-track="home_projetos_ver_mais"
+            className="inline-flex items-center gap-3 rounded-full border border-foreground/25 px-5 py-3 font-semibold transition-colors hover:border-signal/70 hover:text-signal"
+          >
+            <span className="flex flex-col items-start leading-tight">
+              <span>{lang === 'en' ? 'View more projects' : 'Ver mais projetos'}</span>
+              <span className="mt-1 text-xs font-normal text-muted-foreground">
+                {lang === 'en' ? 'Full project catalog' : 'Catálogo completo'}
+              </span>
+            </span>
+            <ArrowUpRight aria-hidden className="size-5" />
+          </a>
+        </div>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {projects.slice(0, 3).map((project) => {
             const pt = ptProjects.find((p) => p.id === project.id);
