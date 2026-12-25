@@ -153,7 +153,14 @@ describe('abertura e transicao entre paginas', () => {
     const code = html.match(/<script>([\s\S]*?)<\/script>/)![1];
     const store = new Map<string, string>(seen ? [['intro-seen', '1']] : []);
     const classes = new Set<string>();
-    const fakeDocument = { documentElement: { classList: { add: (c: string) => classes.add(c) } } };
+    const fakeDocument = {
+      documentElement: {
+        classList: {
+          add: (c: string) => classes.add(c),
+          remove: (c: string) => classes.delete(c),
+        },
+      },
+    };
     const fakeSession = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
     new Function('document', 'location', 'sessionStorage', code)(fakeDocument, { pathname, search: '' }, fakeSession);
     return { intro: classes.has('intro'), seen: store.get('intro-seen') === '1' };
