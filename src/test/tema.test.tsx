@@ -38,10 +38,11 @@ describe('botao de tema claro/escuro', () => {
     expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   });
 
-  it('o index.html abre no tema claro antes da primeira pintura', () => {
+  it('o index.html restaura o tema salvo antes da primeira pintura', () => {
     const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
     expect(html).toMatch(/<html lang="pt-BR" class="light"/);
-    expect(html).toMatch(/root\.classList\.add\('light'\)/);
+    expect(html).toMatch(/localStorage\.getItem\('theme'\)/);
+    expect(html).toMatch(/theme === 'dark'/);
   });
 
   it('os componentes nao usam branco ou preto fixos (exceto o botao do WhatsApp e o veu do menu)', async () => {

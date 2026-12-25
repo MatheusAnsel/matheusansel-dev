@@ -23,9 +23,19 @@
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
-        // O site sempre abre no claro. O tema pode ser trocado durante a visita pelo botao.
-        root.classList.remove('dark');
-        root.classList.add('light');
+        // Restaura a escolha feita pelo visitante; sem escolha, o padrao continua claro.
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark') {
+            root.classList.remove('light');
+            root.classList.add('dark');
+            document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
+          } else {
+            root.classList.remove('dark');
+            root.classList.add('light');
+          }
+        } catch (e) {}
         try {
           var lite = /[?&]perf=lite/.test(location.search);
           // /servicos nunca mostra a abertura: entra direto, com a transicao entre paginas.

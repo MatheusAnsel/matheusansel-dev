@@ -1,4 +1,4 @@
-// Tema do site (escuro ou claro). O site sempre abre no claro; a pessoa pode trocar durante a visita.
+// Tema do site (escuro ou claro). A escolha fica guardada e vale nas proximas visitas; sem escolha, o padrao e claro.
 // O script inline do index.html aplica a classe antes da primeira pintura (sem piscar); esta store
 // mantem o React e o <html> em sincronia depois disso. Sem provider: no pre-render vale sempre 'light'.
 
@@ -11,7 +11,15 @@ const listeners = new Set<() => void>();
 export const THEME_COLOR: Record<Theme, string> = { dark: '#000000', light: '#ffffff' };
 
 function readInitial(): Theme {
-  return 'light';
+  if (typeof document !== 'undefined') {
+    if (document.documentElement.classList.contains('dark')) return 'dark';
+    if (document.documentElement.classList.contains('light')) return 'light';
+  }
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
 }
 
 let current: Theme = readInitial();
