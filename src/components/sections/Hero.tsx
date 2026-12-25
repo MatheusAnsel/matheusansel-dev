@@ -25,7 +25,6 @@ export function Hero() {
   const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <Countdown />
       <div className="relative flex flex-col lg:min-h-svh">
         <Reveal className="hero-photo pointer-events-none relative mx-auto mb-4 mt-20 aspect-square w-[min(64vw,17rem)] sm:w-72 lg:absolute lg:right-[3vw] lg:top-[12svh] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(70svh,42vw)]">
           <img
@@ -40,6 +39,7 @@ export function Hero() {
             className="block h-full w-full object-cover object-[50%_30%]"
           />
         </Reveal>
+        <Countdown />
 
         <div className="relative order-3 mx-auto w-full max-w-6xl flex-1 px-6 pb-6 pt-4 lg:order-2 lg:px-8 lg:pb-4 lg:pt-28">
           <div className="max-w-xl">
