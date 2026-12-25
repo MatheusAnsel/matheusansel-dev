@@ -38,11 +38,12 @@ describe('botao de tema claro/escuro', () => {
     expect(document.querySelector('meta[name="theme-color"]')).toHaveAttribute('content', '#000000');
   });
 
-  it('o index.html restaura o tema salvo antes da primeira pintura', () => {
+  it('o tema usa um bootstrap externo permitido pela CSP', () => {
     const html = readFileSync(resolve(__dirname, '../../index.html'), 'utf8');
     expect(html).toMatch(/<html lang="pt-BR" class="light"/);
-    expect(html).toMatch(/localStorage\.getItem\('theme'\)/);
-    expect(html).toMatch(/theme === 'dark'/);
+    expect(html).toMatch(/<script src="\/theme-bootstrap\.js"><\/script>/);
+    const bootstrap = readFileSync(resolve(__dirname, '../../public/theme-bootstrap.js'), 'utf8');
+    expect(bootstrap).toMatch(/localStorage\.getItem\('theme'\)/);
   });
 
   it('os componentes nao usam branco ou preto fixos (exceto o botao do WhatsApp e o veu do menu)', async () => {

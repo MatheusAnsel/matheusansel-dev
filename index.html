@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light" />
+    <script src="/theme-bootstrap.js"></script>
     <title>Matheus Ansel | Analista de Sistemas e Desenvolvedor Full Stack</title>
     <meta name="description" content="Matheus Ansel, analista de sistemas e desenvolvedor full stack com especialidade em back-end, no Rio de Janeiro. Node.js, TypeScript, React e PostgreSQL, com sistema em produção para cliente real, testes e CI. Projetos, currículos e contato." />
     <meta name="author" content="Matheus de Almeida Ansel" />
@@ -23,22 +24,6 @@
       (function () {
         var root = document.documentElement;
         root.classList.add('js');
-        // Restaura a escolha feita pelo visitante; sem escolha, o padrao continua claro.
-        try {
-          var theme = localStorage.getItem('theme');
-          if (theme === 'dark') {
-            root.classList.remove('light');
-            root.classList.add('dark');
-            document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'dark');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#000000');
-          } else {
-            root.classList.remove('dark');
-            root.classList.add('light');
-            document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
-            if (theme !== 'light') localStorage.setItem('theme', 'light');
-          }
-        } catch (e) {}
         try {
           var lite = /[?&]perf=lite/.test(location.search);
           // /servicos nunca mostra a abertura: entra direto, com a transicao entre paginas.
