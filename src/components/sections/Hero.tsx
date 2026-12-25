@@ -3,6 +3,7 @@ import { useContent } from '@/hooks/useContent';
 import { useMotionText } from '@/hooks/useMotionText';
 import { Reveal } from '@/components/common/Reveal';
 import { CountUp } from '@/components/common/CountUp';
+import { Countdown } from '@/components/common/Countdown';
 
 const secondary =
   'fill-hover inline-flex items-center gap-2 px-5 py-3 rounded-full border border-foreground/25 font-medium min-h-11';
@@ -24,6 +25,7 @@ export function Hero() {
   const name = `${developerInfo.firstName} ${developerInfo.lastName}`;
   return (
     <section id="hero" aria-labelledby="hero-title" className="relative overflow-hidden">
+      <Countdown />
       <div className="relative flex flex-col lg:min-h-svh">
         <Reveal className="hero-photo pointer-events-none relative mx-auto mb-4 mt-20 aspect-square w-[min(64vw,17rem)] sm:w-72 lg:absolute lg:right-[3vw] lg:top-[12svh] lg:mx-0 lg:mb-0 lg:mt-0 lg:w-[min(70svh,42vw)]">
           <img
