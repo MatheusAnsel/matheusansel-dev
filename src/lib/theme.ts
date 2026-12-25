@@ -11,10 +11,6 @@ const listeners = new Set<() => void>();
 export const THEME_COLOR: Record<Theme, string> = { dark: '#000000', light: '#ffffff' };
 
 function readInitial(): Theme {
-  if (typeof document !== 'undefined') {
-    if (document.documentElement.classList.contains('dark')) return 'dark';
-    if (document.documentElement.classList.contains('light')) return 'light';
-  }
   try {
     return typeof localStorage !== 'undefined' && localStorage.getItem(KEY) === 'dark' ? 'dark' : 'light';
   } catch {

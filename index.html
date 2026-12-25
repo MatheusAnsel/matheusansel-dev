@@ -34,6 +34,9 @@
           } else {
             root.classList.remove('dark');
             root.classList.add('light');
+            document.querySelector('meta[name="color-scheme"]').setAttribute('content', 'light');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff');
+            if (theme !== 'light') localStorage.setItem('theme', 'light');
           }
         } catch (e) {}
         try {
