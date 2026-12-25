@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:17:24.037Z",
+  "generatedAt": "2026-12-25T06:17:56.835Z",
   "projects": {
     "oficina": {
       "pitch": "Abrir a demo ao vivo (dados fictícios) · Entrar na gestão com o acesso demo Versão de portfólio, com modo demo e dados fictícios. O sistema está em uso por uma oficina mecânica real, já com mais de 20 veículos cadastrados, mas a versão de produção fica em um repositório privado de entrega, com código fechado. Este repositório mostra a arquitetura, a gestão e as decisões técnicas do projeto.",
@@ -234,7 +234,7 @@
       {
         "repo": "MatheusAnsel/Sistema-para-oficina",
         "title": "Sistema para Oficina Mecânica",
-        "pitch": "Cliente real, em produção. A oficina, em Irajá (RJ), não aparecia nas pesquisas e não tinha registro centralizado dos veículos. Fiz sozinho, do levantamento com o dono ao deploy: site com domínio próprio, páginas por serviço e SEO local, e gestão de ordens de serviço, clientes e veículos com Row Level Security, testes e CI. Sistema vendido por contrato e em uso na operação.",
+        "pitch": "Cliente real, em produção. A oficina, em Irajá (RJ), não aparecia nas pesquisas e não tinha registro centralizado dos veículos. Fiz sozinho, do levantamento com o dono ao deploy: site com domínio próprio, páginas por serviço e SEO local verificado no Google Search Console, e gestão de ordens de serviço, clientes e veículos com Row Level Security, testes e CI.",
         "stack": [
           "Next.js",
           "React",
